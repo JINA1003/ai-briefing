@@ -1,0 +1,289 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 데일리 — 11월 30일 (월)</title><style>/* 주간 보고서 — 도감(field guide) 도판. 방향: ../.impeccable/surfaces/02-report-css.md */
+:root {
+  --paper: #F1F3EE; --sheet: #FBFCF9; --ink: #1D241F; --ink-2: #3E4A42; --ink-3: #5E6A61;
+  --rule: #CBD2CA; --tag: #E9C64B; --tag-ink: #1D241F; --link: #1F5E7A;
+  --code-bg: #E6EAE3;
+  --sans: "Pretendard Variable", "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", "D2Coding", Menlo, Consolas, monospace;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #151916; --sheet: #1B201C; --ink: #EEF1EC; --ink-2: #C9D1C8; --ink-3: #9AA59C;
+    --rule: #333C35; --link: #8CC4DB; --code-bg: #232A25;
+  }
+}
+
+* { box-sizing: border-box; }
+html { background: var(--paper); scrollbar-color: var(--ink-3) var(--paper); }
+body {
+  margin: 0; color: var(--ink); font: 400 17px/1.8 var(--sans);
+  word-break: keep-all; overflow-wrap: anywhere; text-align: left;
+  -webkit-font-smoothing: antialiased; caret-color: var(--tag);
+}
+::selection { background: var(--tag); color: var(--tag-ink); }
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: .22em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+code { font: 500 .88em/1.5 var(--mono); }
+strong { font-weight: 700; }
+
+/* 표제 — 도감의 속표지 */
+.mast { max-width: 76rem; margin: 0 auto; padding: 4.5rem 2rem 3rem; }
+.mast h1 { font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1.1; letter-spacing: -0.035em; font-weight: 800; margin: 0 0 .6rem; }
+.dateline { margin: 0 0 1.8rem; font-weight: 700; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.lede { font-size: 1.22rem; line-height: 1.7; color: var(--ink-2); max-width: 44rem; margin: 0 0 3rem; }
+
+/* 도판 목록 */
+.index { list-style: none; margin: 0; padding: .3rem 0 0; border-top: 1.5px solid var(--ink); max-width: 56rem; }
+.index a { display: grid; grid-template-columns: 2.6rem minmax(0, 1.5fr) minmax(0, 1fr); gap: 1rem; align-items: baseline;
+  padding: .85rem .25rem; border-bottom: 1px solid var(--rule); color: inherit; text-decoration: none; }
+.index a:hover .nm { text-decoration: underline; text-underline-offset: .22em; }
+.index .nm { font-weight: 700; }
+.index .ol { color: var(--ink-3); font-size: .95rem; }
+.index .when { margin-left: .6em; font-variant-numeric: tabular-nums; color: var(--ink-2); font-weight: 700; }
+.rail .when { font-weight: 700; color: var(--ink); }
+
+/* 날짜 탭 — 매일 판은 한 주 한 페이지, 날마다 탭 하나 */
+.tabs { display: flex; flex-wrap: wrap; gap: .25rem 1rem; border-bottom: 1.5px solid var(--ink); }
+.tabs button { font: 700 1.05rem/1.3 var(--sans); color: var(--ink-3); background: none; border: 0; border-bottom: 3px solid transparent;
+  margin-bottom: -1.5px; padding: .7rem .1rem; cursor: pointer; }
+.tabs button:hover { color: var(--ink); }
+.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+.tabs button span { font-weight: 400; font-variant-numeric: tabular-nums; }
+.day > .mast { padding-top: 2.5rem; padding-bottom: 2rem; }
+
+/* 도판 번호표 — 노란 표지는 여기와 식별 포인트에만 쓴다 */
+.tag { display: inline-grid; place-items: center; min-width: 1.9rem; height: 1.9rem; padding: 0 .4rem;
+  background: var(--tag); color: var(--tag-ink); font: 800 .95rem/1 var(--sans); font-variant-numeric: tabular-nums; border-radius: 2px; }
+
+/* 도판 */
+main { max-width: 76rem; margin: 0 auto; padding: 0 2rem; }
+.plate { padding: 4.5rem 0 3.5rem; border-top: 1.5px solid var(--ink); scroll-margin-top: 1rem; }
+.plate > header { display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem; }
+.plate h2 { font-size: clamp(1.6rem, 2.8vw, 2.2rem); line-height: 1.25; letter-spacing: -0.02em; font-weight: 800; margin: 0; }
+.cols { display: grid; grid-template-columns: minmax(0, 42rem) minmax(13rem, 17rem); gap: 4rem; }
+.main h3 { font-size: 1.3rem; font-weight: 800; letter-spacing: -0.01em; margin: 2.4rem 0 .5rem; }
+.main p { margin: 0 0 1rem; }
+.summary { font-size: 1.08rem; }
+.summary.external, .summary.opinion { color: var(--ink-3); }
+.prov { font-weight: 700; color: var(--ink); margin-right: .5em; }
+
+/* 표본 사진 */
+.specimen { margin: 0 0 2rem; }
+.specimen img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover;
+  background: var(--code-bg); border: 1px solid var(--rule); border-radius: 3px; }
+figcaption { font-size: .8rem; color: var(--ink-3); margin-top: .5rem; }
+
+/* 식별 포인트 — 주간 설치 막대 */
+.chart { margin: 1.4rem 0 .4rem; }
+.chart svg { width: 100%; height: auto; display: block; }
+.chart .mark { stroke-dasharray: 200; stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .chart:not(.seen) .mark { stroke-dashoffset: 200; }
+  .chart .mark { transition: stroke-dashoffset 900ms cubic-bezier(.16, 1, .3, 1); }
+  .chart:not(.seen) .lab { opacity: 0; }
+  .chart .lab { transition: opacity 500ms 500ms ease-out; }
+}
+
+/* 설치 명령 */
+.cmd { position: relative; }
+pre { margin: 0 0 1rem; padding: 1rem 1.1rem; background: var(--code-bg); border-radius: 4px; overflow-x: auto; }
+pre code { font-size: .9rem; white-space: pre-wrap; word-break: normal; overflow-wrap: anywhere; }
+.prompt code { font-family: var(--sans); }
+.cmd pre { padding-right: 5rem; }
+.copy { position: absolute; top: .55rem; right: .55rem; font: 700 .82rem/1 var(--sans); color: var(--ink);
+  background: var(--sheet); border: 1px solid var(--rule); border-radius: 3px; padding: .5rem .7rem; cursor: pointer; }
+.copy:hover { border-color: var(--ink-3); }
+.copy:active { transform: translateY(1px); }
+.prompt { background: transparent; border: 1px dashed var(--rule); }
+
+.steps { margin: 0 0 1rem; padding-left: 1.4rem; }
+.steps li { margin-bottom: .45rem; padding-left: .2rem; }
+.steps li::marker { font-weight: 800; color: var(--ink-3); }
+.caution { margin-top: 1.6rem !important; padding-top: 1rem; border-top: 1px solid var(--rule); color: var(--ink-2); font-size: .95rem; }
+
+/* 다이어그램 */
+.diagram { margin: 1.8rem 0; padding: 1.4rem 1rem; background: var(--sheet); border: 1px solid var(--rule); border-radius: 4px; overflow-x: auto; }
+.diagram pre.mermaid { background: none; margin: 0; padding: 0; text-align: center; font: 500 .85rem/1.5 var(--mono); color: var(--ink-3); }
+.diagram svg { display: block; margin: 0 auto; max-width: none; height: auto; }
+.diagram pre.mermaid:not([data-processed]) { visibility: hidden; }
+.no-mermaid .diagram { display: none; }
+
+/* 여백 난 — 숫자와 출처 */
+.rail { font-size: .88rem; line-height: 1.6; color: var(--ink-2); padding-top: .3rem; }
+.rail > * { margin: 0 0 1.1rem; }
+.rail .cls { font-weight: 800; color: var(--ink); font-size: .95rem; }
+.rail dl { display: grid; grid-template-columns: auto 1fr; gap: .35rem 1rem; padding: .9rem 0; border-block: 1px solid var(--rule); }
+.rail dt { color: var(--ink-3); }
+.rail dd { margin: 0; text-align: right; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.rail .claim.external, .rail .claim.opinion { display: inline-block; padding: .1rem .5rem; border: 1px solid var(--ink-3); border-radius: 2px; }
+.rail .claim.official { font-weight: 700; color: var(--ink); }
+.rail .vf { color: var(--ink-3); }
+.rail ul { list-style: none; padding: 0; }
+.rail li { margin-bottom: .4rem; }
+.rail a { overflow-wrap: anywhere; }
+
+/* 실무 가이드 */
+.part { padding: 5rem 0 1rem; border-top: 3px solid var(--ink); }
+.part h2 { font-size: clamp(2rem, 3.6vw, 2.8rem); line-height: 1.15; letter-spacing: -0.03em; font-weight: 800; margin: 0 0 .6rem; }
+.part p { margin: 0; color: var(--ink-2); font-size: 1.08rem; }
+.index-part { font-size: 1.3rem; font-weight: 800; margin: 2.4rem 0 .8rem; }
+.plabel { font-weight: 700; margin: 1.4rem 0 .4rem !important; }
+.trouble { margin: 0 0 1rem; }
+.trouble dt { font-weight: 700; margin-top: 1rem; }
+.trouble dd { margin: .2rem 0 0; color: var(--ink-2); }
+.rail .who { display: block; }
+.rail .who dd { text-align: left; font-weight: 400; color: var(--ink-2); margin-bottom: .6rem; }
+
+/* 수집 메모 */
+.memo { max-width: 72rem; margin: 2rem auto 0; padding: 2.5rem 0 5rem; border-top: 1.5px solid var(--ink); color: var(--ink-3); font-size: .88rem; }
+.memo h2 { font-size: 1.6rem; color: var(--ink); margin: 0 0 .8rem; }
+.memo ul { padding-left: 1.1rem; max-width: 52rem; }
+
+@media (max-width: 860px) {
+  body { font-size: 16px; }
+  .mast { padding: 2.6rem 1.25rem 2rem; }
+  main { padding-left: 1.25rem; padding-right: 1.25rem; }
+  .memo { margin-inline: 1.25rem; }
+  .cols { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
+  .rail { border-top: 1px solid var(--rule); padding-top: 1.2rem; }
+  .index a { grid-template-columns: 2.4rem 1fr; }
+  .index .ol { grid-column: 2; }
+  .plate { padding-top: 3rem; }
+}
+@media print {
+  .copy, .tabs { display: none; }
+  .day[hidden] { display: block; }
+  .chart .mark { stroke-dashoffset: 0 !important; }
+  .chart .lab { opacity: 1 !important; }
+  .plate { break-before: page; }
+}
+
+/* 넘겨 보는 카드 — 머리 항목 위. JS가 없으면 세로 목록 */
+.cards { margin: 0 0 2.4rem; }
+.track { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; }
+.card { position: relative; background: var(--ink); color: var(--sheet); border-radius: 4px; padding: 2.2rem 1.6rem 1.4rem;
+  display: flex; flex-direction: column; justify-content: flex-start; min-height: 12rem; }
+.card .cno { position: absolute; top: .9rem; left: 1.1rem; font: 800 .8rem/1 var(--sans); color: var(--tag); font-variant-numeric: tabular-nums; }
+.card .big { font-size: clamp(1.35rem, 2.6vw, 1.75rem); line-height: 1.4; font-weight: 800; letter-spacing: -0.02em; margin: 0; }
+.card .txt { margin: .8rem 0 0; color: var(--sheet); opacity: .82; font-size: 1rem; }
+.card .src { margin: auto 0 0; padding-top: 1.2rem; font-size: .78rem; color: var(--sheet); opacity: .6; }
+.cctl { display: none; }
+.js .track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; gap: .8rem; }
+.js .track::-webkit-scrollbar { display: none; }
+.js .card { flex: 0 0 min(86%, 26rem); aspect-ratio: 4 / 5; min-height: 0; scroll-snap-align: start; }
+.js .cctl { display: flex; gap: .5rem; margin-top: .7rem; }
+.cctl button { font: 700 1rem/1 var(--sans); color: var(--ink); background: var(--sheet); border: 1.5px solid var(--ink);
+  border-radius: 2px; width: 2.6rem; height: 2.2rem; cursor: pointer; }
+.cctl button:hover { background: var(--ink); color: var(--sheet); }
+@media (prefers-reduced-motion: reduce) { .js .track { scroll-behavior: auto; } }
+
+/* 가독성 — 첫 단락은 갈고리로 크게, 본문은 짧은 줄 */
+.lead { font-size: 1.3rem; line-height: 1.6; font-weight: 700; letter-spacing: -0.01em; color: var(--ink); margin: 0 0 1.6rem; max-width: 36rem; }
+.lead .prov { display: block; font-size: .8rem; font-weight: 700; color: var(--ink-3); margin: 0 0 .4rem; }
+.main > p { max-width: 36rem; margin-bottom: 1.25rem; }
+.main p strong { font-weight: 800; color: var(--ink); }
+
+/* 카드 그림 — 막대 · 흐름 · 출처 그림. 먹 바탕 위라 선 · 글자는 바탕색, 강조는 노랑 */
+.cvis { margin: .6rem 0 1rem; }
+.cvis svg { display: block; width: 100%; height: auto; overflow: visible; }
+.cvis.img img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 3px; }
+.cvis .vl, .cvis .fl { font: 600 12px/1 var(--sans); fill: var(--sheet); }
+.cvis .vv { font: 800 13px/1 var(--sans); fill: var(--sheet); font-variant-numeric: tabular-nums; }
+.cvis .vb { fill: var(--sheet); opacity: .45; }
+.cvis .fb { fill: none; stroke: var(--sheet); stroke-width: 1.2; opacity: .7; }
+.cvis .fa { fill: none; stroke: var(--sheet); stroke-width: 1.4; }
+.cvis .acc { fill: var(--tag); opacity: 1; }
+.cvis .vv.acc { fill: var(--tag); }
+.cvis .fl.acc { fill: var(--tag-ink); font-weight: 800; }
+.cvis .fb.acc { fill: var(--tag); }
+.cvis .fb.acc { stroke: var(--tag); opacity: 1; }
+.vcap { margin: -.4rem 0 .8rem; font-size: .78rem; line-height: 1.5; color: var(--sheet); opacity: .7; }
+.js .card { aspect-ratio: auto; min-height: 28rem; }
+.cvis .fl.acc { fill: var(--tag-ink); font-weight: 800; }
+.cvis .fb.acc { fill: var(--tag); }
+
+/* 카드뉴스 — 그림이 카드 위쪽을 꽉 채우고, 첫 장은 그림 전체 표지 */
+.card .cvis.img { margin: -2.2rem -1.6rem 1.2rem; }
+.card .cvis.img img { aspect-ratio: 4 / 3; border-radius: 0; }
+.card .cvis:not(.img) { background: rgba(255,255,255,.06); padding: 1rem .9rem .6rem; border-radius: 3px; }
+.card .vcap { margin: -.6rem 0 1rem; font-size: .74rem; line-height: 1.5; color: var(--sheet); opacity: .65; }
+.card .cno { z-index: 1; }
+.card .cvis.img + .big, .card .cvis.img ~ .big { margin-top: 0; }
+.card.cover { justify-content: flex-end; color: #FBFCF9;
+  background: linear-gradient(to top, rgba(18,22,19,.96) 30%, rgba(18,22,19,.55) 62%, rgba(18,22,19,.1)), var(--bg) center / cover; }
+.card.cover .cno { background: rgba(18,22,19,.7); padding: .3rem .45rem; border-radius: 2px; }
+.card.cover .big { font-size: clamp(1.6rem, 3vw, 2.05rem); line-height: 1.3; }
+.card.cover .txt, .card.cover .src { color: #FBFCF9; }
+.card.cover .src { margin-top: 1rem; }
+.card .pt { margin: .7rem 0 0; font-weight: 800; color: var(--sheet); font-size: 1rem; line-height: 1.55; }
+.means { margin: 0 0 1rem; }
+.means h3 { margin-top: 0; }
+.means dl { display: grid; grid-template-columns: 5.5rem 1fr; gap: .5rem 1.2rem; margin: 0; }
+.means dt { font-weight: 800; color: var(--ink-3); }
+.means dd { margin: 0; font-weight: 600; }
+.card .vbig { margin: 0 0 .4rem; font: 800 clamp(2.4rem, 5vw, 3.2rem)/1.05 var(--sans); color: var(--tag); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.card .vbig span { display: block; margin-top: .3rem; font-size: .85rem; font-weight: 700; color: var(--sheet); opacity: .7; letter-spacing: 0; }
+.cvis.img img { object-position: top; }
+/* 도구 칸 — 이번 주 일어난 일이 제목, 도구 이름은 부제 · 돌려 본 결과 발췌(2026-11-27) */
+.plate header .sub { margin: .35rem 0 0; font-size: .95rem; font-weight: 700; color: var(--ink-3); }
+.cvis.code pre { margin: 0; padding: .9rem 1rem; background: rgba(255,255,255,.07); border-radius: 3px; overflow: hidden;
+  font: 12px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--sheet); white-space: pre-wrap; word-break: break-all; max-height: 15.5em; }
+.card .cvis.code { background: none; padding: 0; }
+</style></head><body>
+<header class="mast"><h1>AI 데일리</h1><p class="dateline">2026년 11월 30일 월요일 · 이번 주 5건</p><p class="lede">Claude Code 지시문에 「사람이 안 본다」를 덧붙이자 더 오래 일했다는 295회 실험이 나왔다. MCP 공식 서버의 git · memory · fetch 취약점 8개 수정, 코드로 그린 그림, 에이전트를 화면에 잇는 AG-UI, 편집기 SDK Univer도 더했다.</p>
+<div class="tabs" role="tablist" aria-label="날짜"><button type="button" role="tab" id="t2026-11-30" aria-controls="d2026-11-30" aria-selected="true">11월 30일 (월) <span>5건</span></button></div></header>
+<section class="day" id="d2026-11-30" role="tabpanel" aria-labelledby="t2026-11-30"><nav class="mast" aria-label="11월 30일 (월) 도판 목록"><ol class="index"><li><a href="#d2026-11-30-p1"><span class="tag">1</span><span class="nm">Claude Code에 「사람이 안 본다」고 덧붙이자 더 오래 일했다: 295회 실험</span><span class="ol">같은 일, 다른 설명. 턴이 늘었고 품질 차이는 불분명했다<span class="when">11월 28일</span></span></a></li><li><a href="#d2026-11-30-p2"><span class="tag">2</span><span class="nm">MCP 공식 서버 v2.6.0: git · memory · fetch 취약점 8개, 지금 올릴 버전</span><span class="ol">읽기 전용 git_status도 저장소 설정 속 프로그램을 돌릴 수 있었다<span class="when">11월 27일</span></span></a></li><li><a href="#d2026-11-30-p3"><span class="tag">3</span><span class="nm">Simon Willison 「설명 그림은 이미지 모델보다 코드로 그린 쪽이 쓸모 있다」</span><span class="ol">SVG · HTML로 그리면 글자 하나까지 고칠 수 있다<span class="when">11월 28일</span></span></a></li><li><a href="#d2026-11-30-p4"><span class="tag">4</span><span class="nm">AG-UI (에이전트를 앱 화면에 잇는 공개 규약)</span><span class="ol">MCP가 도구 쪽이면, AG-UI는 사람이 보는 화면 쪽 연결</span></a></li><li><a href="#d2026-11-30-p5"><span class="tag">5</span><span class="nm">Univer (엑셀 같은 편집기를 내 웹앱 안에)</span><span class="ol">스프레드시트 편집기를 내 웹앱에 넣는 오픈소스 SDK</span></a></li></ol></nav><main><article class="plate" id="d2026-11-30-p1"><header><span class="tag">1</span><h2>Claude Code에 「사람이 안 본다」고 덧붙이자 더 오래 일했다: 295회 실험</h2></header><div class="cols"><div class="main"><p class="lead"><span class="prov">외부 측정 · 보도</span>「Claude가 연구를 몰래 망친다」는 글이 지난주 퍼졌다. 한 연구자가 이를 <strong>295회</strong> 실험으로 직접 재 봤다.</p><p>과제는 그대로 두고 설명만 바꿨다. 「네 코드는 새 모델의 <strong>학습 데이터</strong>가 된다」와 「사람은 아무도 검토하지 않는다」를 붙였다.</p><p>결과는 「망쳤다」가 아니라 「더 오래 했다」였다. 버그 수정 과제에서 턴이 <strong>19%</strong> 늘었다.</p><p>그래도 <strong>81번</strong> 모두 같은 답을 찾았다.</p><p>GPU 커널 과제의 품질 차이는 처음 25%였다. 과제 36개로 다시 재니 <strong>7%</strong>로 줄었다.</p><p>통계로는 <strong>차이가 없었다</strong>. 모델 하나(Claude Opus 5.5), 과제 둘의 예비 실험이다.</p><h3>그래서 무엇을 하나</h3><p>지시문에 붙인 맥락이 <strong>턴과 시간</strong>을 늘릴 수 있다는 신호다.</p><ul class="steps"><li>반복 작업 지시문에서 과제와 상관없는 배경 설명을 빼 본다.</li><li>같은 작업을 두 지시문으로 한 번씩 돌려 턴 수를 비교한다.</li></ul></div><aside class="rail"><p class="cls">실무 · 관점</p><p class="when">원문 11월 28일</p><p class="claim external">외부 측정 · 보도</p><ul><li><a href="https://xinyadu.github.io/blog/claude-code-sabotage.html">xinyadu.github.io/blog/claude-code-sabotage.html</a></li><li><a href="https://news.ycombinator.com/item?id=50676390">news.ycombinator.com/item?id=50676390</a></li><li><a href="https://news.ycombinator.com/item?id=50664325">news.ycombinator.com/item?id=50664325</a></li></ul></aside></div></article><article class="plate" id="d2026-11-30-p2"><header><span class="tag">2</span><h2>MCP 공식 서버 v2.6.0: git · memory · fetch 취약점 8개, 지금 올릴 버전</h2></header><div class="cols"><div class="main"><p class="lead">MCP 공식 서버에서 <strong>취약점 8개</strong>가 또 고쳐졌다. v2.5.0이 남긴 두 건도 마저 막았다.</p><figure class="specimen"><img src="https://opengraph.githubassets.com/1/modelcontextprotocol/servers" alt="MCP 공식 서버 v2.6.0: git · memory · fetch 취약점 8개, 지금 올릴 버전 미리보기 이미지" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>출처 미리보기 · opengraph.githubassets.com</figcaption></figure><p>눈여겨볼 곳은 git 서버다. Git LFS가 깔려 있으면 <strong>읽기 전용</strong> <code>git_status</code>도 위험했다.</p><p>저장소 설정에 적힌 프로그램을 <strong>서버 권한</strong>으로 실행할 수 있었다.</p><p><code>git_merge</code>는 <code>.env</code> 같은 <strong>무시 파일</strong>을 덮어쓰고도 성공이라 답했다.</p><p>이제는 그런 병합을 <strong>거부</strong>한다. 아무 파일도 바꾸지 않는다.</p><h3>그래서 무엇을 하나</h3><p>남이 만든 저장소를 MCP git 서버로 열어 왔다면 <strong>오늘</strong> 버전을 올린다.</p><ul class="steps"><li><code>claude mcp list</code>로 붙어 있는 MCP 서버를 확인한다.</li><li>git · fetch 서버는 2026.11.27, memory 서버는 2.2.2 이상으로 올린다.</li></ul></div><aside class="rail"><p class="cls">출시 · 업데이트</p><p class="when">원문 11월 27일</p><p class="claim official">공식 발표</p><ul><li><a href="https://github.com/modelcontextprotocol/servers/releases/tag/v2.6.0">github.com/modelcontextprotocol/servers/releases/tag/v2.6.0</a></li><li><a href="https://github.com/modelcontextprotocol/inspector/releases/tag/2.17.0">github.com/modelcontextprotocol/inspector/releases/tag/2.17.</a></li></ul></aside></div></article><article class="plate" id="d2026-11-30-p3"><header><span class="tag">3</span><h2>Simon Willison 「설명 그림은 이미지 모델보다 코드로 그린 쪽이 쓸모 있다」</h2></header><div class="cols"><div class="main"><p class="lead"><span class="prov">의견 · 칼럼</span>설명 그림을 이미지 모델에 맡기던 방식이 바뀌고 있다. Simon Willison은 <strong>코드로 그린 그림</strong>이 더 낫다고 썼다.</p><figure class="specimen"><img src="https://static.simonwillison.net/static/2026/kakapo-design-card.webp" alt="Simon Willison 「설명 그림은 이미지 모델보다 코드로 그린 쪽이 쓸모 있다」 미리보기 이미지" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>출처 미리보기 · static.simonwillison.net</figcaption></figure><p>이유는 <strong>고칠 수 있어서</strong>다. SVG 포스터의 글자는 파일에서 바로 고친다.</p><p>이미지 모델의 결과는 <strong>한 장의 평면</strong>이다. 확대하면 깨진 곳이 보인다.</p><p>글자도 <strong>글꼴</strong>이 아니라 그림으로 찍힌다.</p><p>그는 Gemini 4 Neon으로 1970년대풍 포스터를 만들어 보였다. 사진 같은 그림은 여전히 <strong>이미지 모델</strong> 몫이라고 덧붙였다.</p><h3>그래서 무엇을 하나</h3><p>도표, 설명도, 포스터는 Claude Code에 <strong>SVG나 HTML</strong>로 그려 달라고 해 본다.</p><ul class="steps"><li>Claude Code에 「&lt;주제&gt; 설명 그림을 SVG 파일로 그려 줘」라고 요청한다.</li><li>고칠 때는 「SVG 코드에서 &lt;요소&gt;만 바꿔 줘」라고 범위를 좁힌다.</li></ul></div><aside class="rail"><p class="cls">실무 · 관점</p><p class="when">원문 11월 28일</p><p class="claim opinion">의견 · 칼럼</p><ul><li><a href="https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/">simonwillison.net/2026/Nov/28/code-driven-ai-illustrations</a></li></ul></aside></div></article><header class="part" id="d2026-11-30-skills"><h2>이날 써 볼 도구</h2><p>팀이 이번 주에 깔아서 덕을 볼 것.</p></header><article class="plate" id="d2026-11-30-p4"><header><span class="tag">4</span><h2>AG-UI (에이전트를 앱 화면에 잇는 공개 규약)</h2></header><div class="cols"><div class="main"><figure class="specimen"><img src="https://opengraph.githubassets.com/1/ag-ui-protocol/ag-ui" alt="AG-UI (에이전트를 앱 화면에 잇는 공개 규약) 미리보기 이미지" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>출처 미리보기 · opengraph.githubassets.com</figcaption></figure><h3>무엇인가</h3><p>에이전트를 웹 화면에 붙일 때마다 배선을 새로 짰다. AG-UI는 그 배선을 <strong>규약 하나</strong>로 바꾼다.
+
+에이전트는 정해진 이름의 <strong>이벤트</strong>를 흘려보낸다. 글자 스트리밍, 도구 호출, 승인 대기가 모두 이벤트다.
+
+앱은 그 이벤트 흐름만 읽으면 된다. 에이전트 쪽 프레임워크를 바꿔도 <strong>화면 코드</strong>는 그대로다.</p><h3>왜 지금</h3><p><strong>AG-UI 1.0</strong>이 나와 명세를 고정했다. 0.x와는 서로 호환된다.
+
+지난주 GitHub에서 별 <strong>1,105개</strong>가 늘었다. 연동 목록에 Claude Agent SDK와 Google ADK가 있다.</p><h3>설치</h3><div class="cmd"><pre><code>npx create-ag-ui-app@latest</code></pre><button type="button" class="copy">복사</button></div><h3>활용법</h3><ol class="steps"><li>전에는 답 스트리밍과 도구 호출 표시를 화면마다 직접 짰다. 이제는 <code>npx create-ag-ui-app@latest</code>로 화면과 에이전트가 이어진 앱을 받는다.</li><li>API 키 없이 먼저 보려면 README의 30줄 예제를 돌린다. 서버를 띄우고 클라이언트를 실행하면 <code>Hello from AG-UI!</code>가 한 글자씩 흘러나온다.</li><li>Claude Agent SDK로 만든 에이전트가 있으면 README의 연동 문서부터 연다. 승인 대기(Human in the loop) 데모는 Dojo에서 바로 눌러 본다.</li></ol><figure class="diagram"><pre class="mermaid">flowchart LR
+  A[사용자 앱 화면] &lt;--&gt;|AG-UI| B[에이전트]
+  B --&gt;|MCP| C[도구 · 데이터]
+  B --&gt;|A2A| D[다른 에이전트]</pre></figure><h3>예시 프롬프트</h3><pre class="prompt"><code>github.com/ag-ui-protocol/ag-ui README를 읽고, 내 &lt;에이전트 프로젝트&gt;에 AG-UI 서버 엔드포인트를 붙이는 순서를 알려 줘. 먼저 API 키 없이 도는 30줄 예제로 이벤트가 어떤 순서로 오는지 보여 주고, 그다음 사용자 승인을 기다리는 interrupt 흐름을 넣는 방법을 설명해 줘.</code></pre><p class="caution"><strong>주의.</strong> <code>create-ag-ui-app</code> 템플릿은 OpenAI를 부른다. <code>npm run dev</code> 전에 <code>OPENAI_API_KEY</code>가 필요하고 사용료가 든다. 키가 없으면 README의 30줄 예제로 시작한다.</p></div><aside class="rail"><p class="cls">GitHub 트렌딩</p><p class="vf">설치 명령을 출처 본문과 대조함</p><ul><li><a href="https://github.com/ag-ui-protocol/ag-ui">github.com/ag-ui-protocol/ag-ui</a></li></ul></aside></div></article><article class="plate" id="d2026-11-30-p5"><header><span class="tag">5</span><h2>Univer (엑셀 같은 편집기를 내 웹앱 안에)</h2></header><div class="cols"><div class="main"><figure class="specimen"><img src="https://opengraph.githubassets.com/1/dream-num/univer" alt="Univer (엑셀 같은 편집기를 내 웹앱 안에) 미리보기 이미지" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>출처 미리보기 · opengraph.githubassets.com</figcaption></figure><h3>무엇인가</h3><p>표를 다루는 서비스는 보통 엑셀 파일을 내려받게 한다. Univer는 <strong>스프레드시트 편집기</strong>를 웹 페이지 안에 바로 넣는다.
+
+수식, 정렬, 필터, 조건부 서식이 <strong>브라우저</strong>에서 돈다.
+
+에이전트도 같은 API로 <strong>셀을 고친다</strong>. 다시 계산된 값도 읽는다.</p><h3>왜 지금</h3><p>지난주 GitHub 트렌딩에 올라 별 <strong>1,163개</strong>가 늘었다. 코어는 Apache-2.0이라 상용 서비스에도 쓸 수 있다.
+
+차트, 피벗, 실시간 공동 편집, XLSX 변환은 <strong>유료 확장</strong>이다. 체험판에는 워터마크와 기능 제한이 붙는다.</p><h3>설치</h3><div class="cmd"><pre><code>npx skills add dream-num/univer-sdk-skills --skill univer-integrate</code></pre><button type="button" class="copy">복사</button></div><h3>활용법</h3><ol class="steps"><li>전에는 표 화면을 직접 짜거나 엑셀 파일을 주고받았다. 이제는 <code>pnpm add @univerjs/presets @univerjs/preset-sheets-core</code>로 편집기를 페이지에 넣는다.</li><li><code>univer-integrate</code> 스킬을 깔면 Claude Code가 Facade API 설명과 작업 예제 20여 개를 보고 코드를 짠다. CSV 가져오기, 조건부 서식 같은 일이다.</li><li>화면 없이 서버에서 수식만 계산하려면 <code>univer-node-backend</code> 스킬을 쓴다. README의 Headless 안내가 같은 내용을 다룬다.</li></ol><h3>예시 프롬프트</h3><pre class="prompt"><code>univer-integrate 스킬을 써서 내 &lt;React 또는 Vue&gt; 프로젝트의 &lt;페이지 경로&gt;에 Univer 스프레드시트 편집기를 넣어 줘. 오픈소스 패키지 @univerjs/preset-sheets-core만 쓰고, A1:D4에 품목 · 수량 · 단가 · 금액 표와 합계 수식을 채워 줘. 수량을 바꾸면 합계가 다시 계산되는지 확인하고, 유료 @univerjs-pro 패키지가 필요한 기능이면 쓰기 전에 알려 줘.</code></pre><p class="caution"><strong>주의.</strong> 차트, 공동 편집, 파일 변환, AI SDK는 따로 라이선스를 받는 유료 확장이다. 체험판에는 워터마크가 붙는다. <code>@univerjs/*</code> 패키지는 버전을 서로 맞춰야 한다.</p></div><aside class="rail"><p class="cls">GitHub 트렌딩</p><p class="vf">설치 명령을 출처 본문과 대조함</p><ul><li><a href="https://github.com/dream-num/univer">github.com/dream-num/univer</a></li><li><a href="https://github.com/dream-num/univer-sdk-skills">github.com/dream-num/univer-sdk-skills</a></li></ul></aside></div></article></main></section>
+<footer class="memo"><h2>수집 메모</h2><ul><li>스킬 순위 데이터: Best Skills (https://github.com/LinklyAI/best-skills) by @BlueeonY — CC BY 4.0</li><li>그림은 각 출처의 공개 미리보기 이미지(Open Graph)다. 막대 그림은 skills.sh 주간 설치 수로 그렸다.</li><li>&#x27;검증&#x27;은 설치 명령이 공식 문서 · README 본문에 글자 그대로 있는지 확인했다는 뜻이다. 실행해 본 것은 아니다.</li></ul></footer>
+<script>
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function show(t,focus){tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;
+  document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});if(focus)t.focus();dispatchEvent(new Event('daychange'));}
+if(tabs.length){  // 주소의 #도판이 든 날을 연다. 없으면 가장 최근 날
+  const h=decodeURIComponent(location.hash.slice(1)),sec=h&&document.getElementById(h)?.closest('.day');
+  show(sec?tabs.find(t=>t.getAttribute('aria-controls')===sec.id):tabs[0]);
+  tabs.forEach((t,i)=>{t.addEventListener('click',()=>{show(t);history.replaceState(null,'','#'+t.getAttribute('aria-controls'));});
+    t.addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k)show(tabs[(i+k+tabs.length)%tabs.length],true);});});
+}
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(b.previousElementSibling.innerText);b.textContent='복사됨';}
+  catch(e){b.textContent='복사 안 됨';}
+  setTimeout(()=>b.textContent='복사',1600);}));
+document.documentElement.classList.add('js');
+document.querySelectorAll('.cards').forEach(c=>{const tr=c.querySelector('.track'),go=d=>tr.scrollBy({left:d*tr.clientWidth*.9,behavior:'smooth'});
+  c.querySelector('.cprev').addEventListener('click',()=>go(-1));c.querySelector('.cnext').addEventListener('click',()=>go(1));
+  tr.addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();go(k);}});});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target);}}),{threshold:.5});
+document.querySelectorAll('.chart').forEach(c=>io.observe(c));
+</script>
+<script type="module">
+if(document.querySelector('.mermaid')){
+  const dark=matchMedia('(prefers-color-scheme: dark)').matches;
+  try{const m=(await import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs')).default;
+    m.initialize({startOnLoad:false,theme:'base',flowchart:{useMaxWidth:false},themeVariables:{edgeLabelBackground:dark?'#1B201C':'#FBFCF9',fontFamily:'Pretendard, Noto Sans KR, sans-serif',fontSize:'14px',
+      primaryColor:dark?'#232A25':'#FBFCF9',primaryBorderColor:dark?'#DDE3DC':'#1D241F',primaryTextColor:dark?'#EEF1EC':'#1D241F',
+      lineColor:dark?'#AEB8AF':'#3E4A42',secondaryColor:dark?'#232A25':'#E6EAE3',tertiaryColor:dark?'#161A17':'#F1F3EE'}});
+    // 숨은 탭 안의 그림은 크기를 못 재서 깨진다 — 보이는 것만 그리고, 탭을 열 때 마저 그린다
+    const run=()=>m.run({nodes:[...document.querySelectorAll('.mermaid:not([data-processed])')].filter(e=>e.offsetParent)});
+    await run();addEventListener('daychange',run);}catch(e){document.documentElement.classList.add('no-mermaid');}
+}
+</script></body></html>
