@@ -1,0 +1,298 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 데일리 — 12월 8일 (화)</title><style>/* 주간 보고서 — 도감(field guide) 도판. 방향: ../.impeccable/surfaces/02-report-css.md */
+:root {
+  --paper: #F1F3EE; --sheet: #FBFCF9; --ink: #1D241F; --ink-2: #3E4A42; --ink-3: #5E6A61;
+  --rule: #CBD2CA; --tag: #E9C64B; --tag-ink: #1D241F; --link: #1F5E7A;
+  --code-bg: #E6EAE3;
+  --sans: "Pretendard Variable", "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", "D2Coding", Menlo, Consolas, monospace;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #151916; --sheet: #1B201C; --ink: #EEF1EC; --ink-2: #C9D1C8; --ink-3: #9AA59C;
+    --rule: #333C35; --link: #8CC4DB; --code-bg: #232A25;
+  }
+}
+
+* { box-sizing: border-box; }
+html { background: var(--paper); scrollbar-color: var(--ink-3) var(--paper); }
+body {
+  margin: 0; color: var(--ink); font: 400 17px/1.8 var(--sans);
+  word-break: keep-all; overflow-wrap: anywhere; text-align: left;
+  -webkit-font-smoothing: antialiased; caret-color: var(--tag);
+}
+::selection { background: var(--tag); color: var(--tag-ink); }
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: .22em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+code { font: 500 .88em/1.5 var(--mono); }
+strong { font-weight: 700; }
+
+/* 표제 — 도감의 속표지 */
+.mast { max-width: 76rem; margin: 0 auto; padding: 4.5rem 2rem 3rem; }
+.mast h1 { font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1.1; letter-spacing: -0.035em; font-weight: 800; margin: 0 0 .6rem; }
+.dateline { margin: 0 0 1.8rem; font-weight: 700; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.lede { font-size: 1.22rem; line-height: 1.7; color: var(--ink-2); max-width: 44rem; margin: 0 0 3rem; }
+
+/* 도판 목록 */
+.index { list-style: none; margin: 0; padding: .3rem 0 0; border-top: 1.5px solid var(--ink); max-width: 56rem; }
+.index a { display: grid; grid-template-columns: 2.6rem minmax(0, 1.5fr) minmax(0, 1fr); gap: 1rem; align-items: baseline;
+  padding: .85rem .25rem; border-bottom: 1px solid var(--rule); color: inherit; text-decoration: none; }
+.index a:hover .nm { text-decoration: underline; text-underline-offset: .22em; }
+.index .nm { font-weight: 700; }
+.index .ol { color: var(--ink-3); font-size: .95rem; }
+.index .when { margin-left: .6em; font-variant-numeric: tabular-nums; color: var(--ink-2); font-weight: 700; }
+.rail .when { font-weight: 700; color: var(--ink); }
+
+/* 날짜 탭 — 매일 판은 한 주 한 페이지, 날마다 탭 하나 */
+.tabs { display: flex; flex-wrap: wrap; gap: .25rem 1rem; border-bottom: 1.5px solid var(--ink); }
+.tabs button { font: 700 1.05rem/1.3 var(--sans); color: var(--ink-3); background: none; border: 0; border-bottom: 3px solid transparent;
+  margin-bottom: -1.5px; padding: .7rem .1rem; cursor: pointer; }
+.tabs button:hover { color: var(--ink); }
+.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+.tabs button span { font-weight: 400; font-variant-numeric: tabular-nums; }
+.day > .mast { padding-top: 2.5rem; padding-bottom: 2rem; }
+
+/* 도판 번호표 — 노란 표지는 여기와 식별 포인트에만 쓴다 */
+.tag { display: inline-grid; place-items: center; min-width: 1.9rem; height: 1.9rem; padding: 0 .4rem;
+  background: var(--tag); color: var(--tag-ink); font: 800 .95rem/1 var(--sans); font-variant-numeric: tabular-nums; border-radius: 2px; }
+
+/* 도판 */
+main { max-width: 76rem; margin: 0 auto; padding: 0 2rem; }
+.plate { padding: 4.5rem 0 3.5rem; border-top: 1.5px solid var(--ink); scroll-margin-top: 1rem; }
+.plate > header { display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem; }
+.plate h2 { font-size: clamp(1.6rem, 2.8vw, 2.2rem); line-height: 1.25; letter-spacing: -0.02em; font-weight: 800; margin: 0; }
+.cols { display: grid; grid-template-columns: minmax(0, 42rem) minmax(13rem, 17rem); gap: 4rem; }
+.main h3 { font-size: 1.3rem; font-weight: 800; letter-spacing: -0.01em; margin: 2.4rem 0 .5rem; }
+.main p { margin: 0 0 1rem; }
+.summary { font-size: 1.08rem; }
+.summary.external, .summary.opinion { color: var(--ink-3); }
+.prov { font-weight: 700; color: var(--ink); margin-right: .5em; }
+
+/* 표본 사진 */
+.specimen { margin: 0 0 2rem; }
+.specimen img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover;
+  background: var(--code-bg); border: 1px solid var(--rule); border-radius: 3px; }
+figcaption { font-size: .8rem; color: var(--ink-3); margin-top: .5rem; }
+
+/* 식별 포인트 — 주간 설치 막대 */
+.chart { margin: 1.4rem 0 .4rem; }
+.chart svg { width: 100%; height: auto; display: block; }
+.chart .mark { stroke-dasharray: 200; stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .chart:not(.seen) .mark { stroke-dashoffset: 200; }
+  .chart .mark { transition: stroke-dashoffset 900ms cubic-bezier(.16, 1, .3, 1); }
+  .chart:not(.seen) .lab { opacity: 0; }
+  .chart .lab { transition: opacity 500ms 500ms ease-out; }
+}
+
+/* 설치 명령 */
+.cmd { position: relative; }
+pre { margin: 0 0 1rem; padding: 1rem 1.1rem; background: var(--code-bg); border-radius: 4px; overflow-x: auto; }
+pre code { font-size: .9rem; white-space: pre-wrap; word-break: normal; overflow-wrap: anywhere; }
+.prompt code { font-family: var(--sans); }
+.cmd pre { padding-right: 5rem; }
+.copy { position: absolute; top: .55rem; right: .55rem; font: 700 .82rem/1 var(--sans); color: var(--ink);
+  background: var(--sheet); border: 1px solid var(--rule); border-radius: 3px; padding: .5rem .7rem; cursor: pointer; }
+.copy:hover { border-color: var(--ink-3); }
+.copy:active { transform: translateY(1px); }
+.prompt { background: transparent; border: 1px dashed var(--rule); }
+
+.steps { margin: 0 0 1rem; padding-left: 1.4rem; }
+.steps li { margin-bottom: .45rem; padding-left: .2rem; }
+.steps li::marker { font-weight: 800; color: var(--ink-3); }
+.caution { margin-top: 1.6rem !important; padding-top: 1rem; border-top: 1px solid var(--rule); color: var(--ink-2); font-size: .95rem; }
+
+/* 다이어그램 */
+.diagram { margin: 1.8rem 0; padding: 1.4rem 1rem; background: var(--sheet); border: 1px solid var(--rule); border-radius: 4px; overflow-x: auto; }
+.diagram pre.mermaid { background: none; margin: 0; padding: 0; text-align: center; font: 500 .85rem/1.5 var(--mono); color: var(--ink-3); }
+.diagram svg { display: block; margin: 0 auto; max-width: none; height: auto; }
+.diagram pre.mermaid:not([data-processed]) { visibility: hidden; }
+.no-mermaid .diagram { display: none; }
+
+/* 여백 난 — 숫자와 출처 */
+.rail { font-size: .88rem; line-height: 1.6; color: var(--ink-2); padding-top: .3rem; }
+.rail > * { margin: 0 0 1.1rem; }
+.rail .cls { font-weight: 800; color: var(--ink); font-size: .95rem; }
+.rail dl { display: grid; grid-template-columns: auto 1fr; gap: .35rem 1rem; padding: .9rem 0; border-block: 1px solid var(--rule); }
+.rail dt { color: var(--ink-3); }
+.rail dd { margin: 0; text-align: right; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.rail .claim.external, .rail .claim.opinion { display: inline-block; padding: .1rem .5rem; border: 1px solid var(--ink-3); border-radius: 2px; }
+.rail .claim.official { font-weight: 700; color: var(--ink); }
+.rail .vf { color: var(--ink-3); }
+.rail ul { list-style: none; padding: 0; }
+.rail li { margin-bottom: .4rem; }
+.rail a { overflow-wrap: anywhere; }
+
+/* 실무 가이드 */
+.part { padding: 5rem 0 1rem; border-top: 3px solid var(--ink); }
+.part h2 { font-size: clamp(2rem, 3.6vw, 2.8rem); line-height: 1.15; letter-spacing: -0.03em; font-weight: 800; margin: 0 0 .6rem; }
+.part p { margin: 0; color: var(--ink-2); font-size: 1.08rem; }
+.index-part { font-size: 1.3rem; font-weight: 800; margin: 2.4rem 0 .8rem; }
+.plabel { font-weight: 700; margin: 1.4rem 0 .4rem !important; }
+.trouble { margin: 0 0 1rem; }
+.trouble dt { font-weight: 700; margin-top: 1rem; }
+.trouble dd { margin: .2rem 0 0; color: var(--ink-2); }
+.rail .who { display: block; }
+.rail .who dd { text-align: left; font-weight: 400; color: var(--ink-2); margin-bottom: .6rem; }
+
+/* 수집 메모 */
+.memo { max-width: 72rem; margin: 2rem auto 0; padding: 2.5rem 0 5rem; border-top: 1.5px solid var(--ink); color: var(--ink-3); font-size: .88rem; }
+.memo h2 { font-size: 1.6rem; color: var(--ink); margin: 0 0 .8rem; }
+.memo ul { padding-left: 1.1rem; max-width: 52rem; }
+
+@media (max-width: 860px) {
+  body { font-size: 16px; }
+  .mast { padding: 2.6rem 1.25rem 2rem; }
+  main { padding-left: 1.25rem; padding-right: 1.25rem; }
+  .memo { margin-inline: 1.25rem; }
+  .cols { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
+  .rail { border-top: 1px solid var(--rule); padding-top: 1.2rem; }
+  .index a { grid-template-columns: 2.4rem 1fr; }
+  .index .ol { grid-column: 2; }
+  .plate { padding-top: 3rem; }
+}
+@media print {
+  .copy, .tabs { display: none; }
+  .day[hidden] { display: block; }
+  .chart .mark { stroke-dashoffset: 0 !important; }
+  .chart .lab { opacity: 1 !important; }
+  .plate { break-before: page; }
+}
+
+/* 넘겨 보는 카드 — 머리 항목 위. JS가 없으면 세로 목록 */
+.cards { margin: 0 0 2.4rem; }
+.track { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; }
+.card { position: relative; background: var(--ink); color: var(--sheet); border-radius: 4px; padding: 2.2rem 1.6rem 1.4rem;
+  display: flex; flex-direction: column; justify-content: flex-start; min-height: 12rem; }
+.card .cno { position: absolute; top: .9rem; left: 1.1rem; font: 800 .8rem/1 var(--sans); color: var(--tag); font-variant-numeric: tabular-nums; }
+.card .big { font-size: clamp(1.35rem, 2.6vw, 1.75rem); line-height: 1.4; font-weight: 800; letter-spacing: -0.02em; margin: 0; }
+.card .txt { margin: .8rem 0 0; color: var(--sheet); opacity: .82; font-size: 1rem; }
+.card .src { margin: auto 0 0; padding-top: 1.2rem; font-size: .78rem; color: var(--sheet); opacity: .6; }
+.cctl { display: none; }
+.js .track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; gap: .8rem; }
+.js .track::-webkit-scrollbar { display: none; }
+.js .card { flex: 0 0 min(86%, 26rem); aspect-ratio: 4 / 5; min-height: 0; scroll-snap-align: start; }
+.js .cctl { display: flex; gap: .5rem; margin-top: .7rem; }
+.cctl button { font: 700 1rem/1 var(--sans); color: var(--ink); background: var(--sheet); border: 1.5px solid var(--ink);
+  border-radius: 2px; width: 2.6rem; height: 2.2rem; cursor: pointer; }
+.cctl button:hover { background: var(--ink); color: var(--sheet); }
+@media (prefers-reduced-motion: reduce) { .js .track { scroll-behavior: auto; } }
+
+/* 가독성 — 첫 단락은 갈고리로 크게, 본문은 짧은 줄 */
+.lead { font-size: 1.3rem; line-height: 1.6; font-weight: 700; letter-spacing: -0.01em; color: var(--ink); margin: 0 0 1.6rem; max-width: 36rem; }
+.lead .prov { display: block; font-size: .8rem; font-weight: 700; color: var(--ink-3); margin: 0 0 .4rem; }
+.main > p { max-width: 36rem; margin-bottom: 1.25rem; }
+.main p strong { font-weight: 800; color: var(--ink); }
+
+/* 카드 그림 — 막대 · 흐름 · 출처 그림. 먹 바탕 위라 선 · 글자는 바탕색, 강조는 노랑 */
+.cvis { margin: .6rem 0 1rem; }
+.cvis svg { display: block; width: 100%; height: auto; overflow: visible; }
+.cvis.img img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 3px; }
+.cvis .vl, .cvis .fl { font: 600 12px/1 var(--sans); fill: var(--sheet); }
+.cvis .vv { font: 800 13px/1 var(--sans); fill: var(--sheet); font-variant-numeric: tabular-nums; }
+.cvis .vb { fill: var(--sheet); opacity: .45; }
+.cvis .fb { fill: none; stroke: var(--sheet); stroke-width: 1.2; opacity: .7; }
+.cvis .fa { fill: none; stroke: var(--sheet); stroke-width: 1.4; }
+.cvis .acc { fill: var(--tag); opacity: 1; }
+.cvis .vv.acc { fill: var(--tag); }
+.cvis .fl.acc { fill: var(--tag-ink); font-weight: 800; }
+.cvis .fb.acc { fill: var(--tag); }
+.cvis .fb.acc { stroke: var(--tag); opacity: 1; }
+.vcap { margin: -.4rem 0 .8rem; font-size: .78rem; line-height: 1.5; color: var(--sheet); opacity: .7; }
+.js .card { aspect-ratio: auto; min-height: 28rem; }
+.cvis .fl.acc { fill: var(--tag-ink); font-weight: 800; }
+.cvis .fb.acc { fill: var(--tag); }
+
+/* 카드뉴스 — 그림이 카드 위쪽을 꽉 채우고, 첫 장은 그림 전체 표지 */
+.card .cvis.img { margin: -2.2rem -1.6rem 1.2rem; }
+.card .cvis.img img { aspect-ratio: 4 / 3; border-radius: 0; }
+.card .cvis:not(.img) { background: rgba(255,255,255,.06); padding: 1rem .9rem .6rem; border-radius: 3px; }
+.card .vcap { margin: -.6rem 0 1rem; font-size: .74rem; line-height: 1.5; color: var(--sheet); opacity: .65; }
+.card .cno { z-index: 1; }
+.card .cvis.img + .big, .card .cvis.img ~ .big { margin-top: 0; }
+.card.cover { justify-content: flex-end; color: #FBFCF9;
+  background: linear-gradient(to top, rgba(18,22,19,.96) 30%, rgba(18,22,19,.55) 62%, rgba(18,22,19,.1)), var(--bg) center / cover; }
+.card.cover .cno { background: rgba(18,22,19,.7); padding: .3rem .45rem; border-radius: 2px; }
+.card.cover .big { font-size: clamp(1.6rem, 3vw, 2.05rem); line-height: 1.3; }
+.card.cover .txt, .card.cover .src { color: #FBFCF9; }
+.card.cover .src { margin-top: 1rem; }
+.card .pt { margin: .7rem 0 0; font-weight: 800; color: var(--sheet); font-size: 1rem; line-height: 1.55; }
+.means { margin: 0 0 1rem; }
+.means h3 { margin-top: 0; }
+.means dl { display: grid; grid-template-columns: 5.5rem 1fr; gap: .5rem 1.2rem; margin: 0; }
+.means dt { font-weight: 800; color: var(--ink-3); }
+.means dd { margin: 0; font-weight: 600; }
+.card .vbig { margin: 0 0 .4rem; font: 800 clamp(2.4rem, 5vw, 3.2rem)/1.05 var(--sans); color: var(--tag); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.card .vbig span { display: block; margin-top: .3rem; font-size: .85rem; font-weight: 700; color: var(--sheet); opacity: .7; letter-spacing: 0; }
+.cvis.img img { object-position: top; }
+/* 도구 칸 — 이번 주 일어난 일이 제목, 도구 이름은 부제 · 돌려 본 결과 발췌(2026-11-27) */
+.plate header .sub { margin: .35rem 0 0; font-size: .95rem; font-weight: 700; color: var(--ink-3); }
+.cvis.code pre { margin: 0; padding: .9rem 1rem; background: rgba(255,255,255,.07); border-radius: 3px; overflow: hidden;
+  font: 12px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--sheet); white-space: pre-wrap; word-break: break-all; max-height: 15.5em; }
+.card .cvis.code { background: none; padding: 0; }
+</style></head><body>
+<header class="mast"><h1>AI 데일리</h1><p class="dateline">2026년 12월 8일 화요일 · 이번 주 8건</p><p class="lede">Claude Code 2.1.339가 auto 모드의 내장 안전 검사 종료를 미리 알렸다. Cohere는 한국어도 받아쓰는 공개 모델을 냈고, 영상 자르기 · 화면 시안 스킬 둘을 더했다.</p>
+<div class="tabs" role="tablist" aria-label="날짜"><button type="button" role="tab" id="t2026-12-08" aria-controls="d2026-12-08" aria-selected="true">12월 8일 (화) <span>4건</span></button><button type="button" role="tab" id="t2026-12-07" aria-controls="d2026-12-07" aria-selected="false">12월 7일 (월) <span>4건</span></button></div></header>
+<section class="day" id="d2026-12-08" role="tabpanel" aria-labelledby="t2026-12-08"><nav class="mast" aria-label="12월 8일 (화) 도판 목록"><ol class="index"><li><a href="#d2026-12-08-p1"><span class="tag">1</span><span class="nm">Claude Code 2.1.339: auto 모드의 내장 안전 검사가 끝난다고 미리 알린다</span><span class="ol">auto 모드 안전 검사 종료 예고, 한국어 입력 유실 수정<span class="when">12월 7일</span></span></a></li><li><a href="#d2026-12-08-p2"><span class="tag">2</span><span class="nm">Cohere가 한국어도 받아쓰는 공개 음성 인식 모델 Transcribe 2를 냈다</span><span class="ol">한국어 포함 14개 언어, 내 컴퓨터에서 도는 받아쓰기<span class="when">12월 7일</span></span></a></li><li><a href="#d2026-12-08-p3"><span class="tag">3</span><span class="nm">AutoClip (긴 영상을 짧은 영상으로 자르는 로컬 도구, v1.7.0)</span><span class="ol">긴 영상 하나로 자막 단 짧은 영상까지</span></a></li><li><a href="#d2026-12-08-p4"><span class="tag">4</span><span class="nm">UX Pilot ui-design (화면을 먼저 그려 보고 코드로 옮기는 스킬)</span><span class="ol">화면 시안은 캔버스에 먼저, 고른 것만 코드로</span></a></li></ol></nav><main><article class="plate" id="d2026-12-08-p1"><header><span class="tag">1</span><h2>Claude Code 2.1.339: auto 모드의 내장 안전 검사가 끝난다고 미리 알린다</h2></header><div class="cols"><div class="main"><p class="lead">Claude Code 2.1.339가 12월 7일 나왔다. 가장 큰 변화는 <strong>auto 모드</strong> 예고다.</p><figure class="specimen"><img src="https://opengraph.githubassets.com/1/anthropics/claude-code" alt="Claude Code 2.1.339: auto 모드의 내장 안전 검사가 끝난다고 미리 알린다 미리보기 이미지" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>출처 미리보기 · opengraph.githubassets.com</figcaption></figure><p>auto 모드의 내장 안전 검사가 곧 끝난다는 경고가 붙었다. 서버 쪽 <strong>대체 검사</strong>를 받지 못하는 세션에 뜬다.</p><p>도구 입력을 고치는 <strong>훅</strong>도 영향을 받는다. 무엇이 바뀌는지 따로 경고한다.</p><p>우리에게 바로 닿는 수정도 있다. 권한 창에서 친 <strong>한국어</strong> 글이 사라지지 않고 메시지로 간다.</p><p>쉬었다 보낸 첫 메시지가 두 번 가던 문제도 고쳤다. 그 탓에 사용량이 <strong>두 번</strong> 잡혔다.</p><h3>그래서 무엇을 하나</h3><p>업데이트 뒤 auto 모드 경고가 뜨는지 본다. 도구 입력을 고치는 훅을 쓴다면 경고 문구부터 읽는다.</p><ul class="steps"><li><code>claude update</code> 뒤 <code>claude --version</code>으로 2.1.339인지 본다.</li><li>권한 창에 한국어로 답을 쳐, 메시지로 넘어가는지 본다.</li></ul></div><aside class="rail"><p class="cls">출시 · 업데이트</p><p class="when">원문 12월 7일</p><p class="claim official">공식 발표</p><ul><li><a href="https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md">github.com/anthropics/claude-code/blob/main/CHANGELOG.md</a></li><li><a href="https://www.npmjs.com/package/@anthropic-ai/claude-code">npmjs.com/package/@anthropic-ai/claude-code</a></li></ul></aside></div></article><article class="plate" id="d2026-12-08-p2"><header><span class="tag">2</span><h2>Cohere가 한국어도 받아쓰는 공개 음성 인식 모델 Transcribe 2를 냈다</h2></header><div class="cols"><div class="main"><p class="lead">Cohere가 12월 7일 받아쓰기 모델 둘을 공개했다. 이름은 <strong>Transcribe 2</strong>와 작은 판 Nano다.</p><figure class="specimen"><img src="https://cdn.sanity.io/images/rjtqmwfu/web3-prod/37b39b4dbc602a7cf4db2d5034439fec63629787-3840x2160.png?rect=0,72,3840,2016&amp;w=1200&amp;h=630&amp;q=80&amp;fit=crop&amp;auto=format" alt="Cohere가 한국어도 받아쓰는 공개 음성 인식 모델 Transcribe 2를 냈다 미리보기 이미지" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>출처 미리보기 · cdn.sanity.io</figcaption></figure><p>큰 모델은 매개변수 20억, Nano는 4억 5천만이다. 둘 다 <strong>Apache 2.0</strong>이라 가중치를 받아 직접 돌린다.</p><p>한국어를 포함한 <strong>14개 언어</strong>를 받아쓴다. 단어마다 시각을 찍고, 어떤 언어인지 스스로 알아챈다.</p><p>회사는 공개 모델 중 정확도 1위라고 밝혔다. Open ASR 순위표 영어 평균 오류율은 <strong>4.39%</strong>다(Hugging Face).</p><h3>그래서 무엇을 하나</h3><p>회의 녹음을 밖으로 보내지 않고 받아쓰려면 후보로 둔다. 실시간 받아쓰기는 모델이 직접 지원하지 않는다.</p><ul class="steps"><li>Hugging Face 데모에 민감하지 않은 한국어 녹음 1분을 올린다.</li><li>쓸 만하면 <code>CohereLabs/cohere-transcribe-2.0</code>을 받아 직접 돌린다.</li></ul></div><aside class="rail"><p class="cls">출시 · 업데이트</p><p class="when">원문 12월 7일</p><p class="claim official">공식 발표</p><ul><li><a href="https://cohere.com/blog/transcribe-2">cohere.com/blog/transcribe-2</a></li><li><a href="https://huggingface.co/CohereLabs/cohere-transcribe-2.0">huggingface.co/CohereLabs/cohere-transcribe-2.0</a></li><li><a href="https://simonwillison.net/2026/Dec/7/transcribe-2/">simonwillison.net/2026/Dec/7/transcribe-2</a></li></ul></aside></div></article><header class="part" id="d2026-12-08-skills"><h2>이날 써 볼 도구</h2><p>팀이 이번 주에 깔아서 덕을 볼 것.</p></header><article class="plate" id="d2026-12-08-p3"><header><span class="tag">3</span><h2>AutoClip (긴 영상을 짧은 영상으로 자르는 로컬 도구, v1.7.0)</h2></header><div class="cols"><div class="main"><figure class="specimen"><img src="https://opengraph.githubassets.com/1/zhouxiaoka/autoclip" alt="AutoClip (긴 영상을 짧은 영상으로 자르는 로컬 도구, v1.7.0) 미리보기 이미지" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>출처 미리보기 · opengraph.githubassets.com</figcaption></figure><h3>무엇인가</h3><p>팟캐스트 · 인터뷰 같은 긴 영상에서 좋은 대목을 골라 자른다. 말하는 사람을 따라 세로 화면을 맞추고, 자막 · 표지 · 제목도 만든다.
+
+자르기와 렌더링은 <strong>내 컴퓨터</strong>에서 돈다. MCP 서버와 스킬이 있어 Claude Code가 직접 불러 쓴다.</p><h3>왜 지금</h3><p>12월 7일 <strong>v1.7.0</strong>이 나왔다. 모델 호출이 실패하면 다른 연결로 넘어가, 긴 작업이 끝까지 가게 했다.
+
+지난 7일 중 3일 GitHub 트렌딩에 올랐다. 한 주 동안 별이 <strong>4,162개</strong> 늘었다.</p><h3>설치</h3><div class="cmd"><pre><code>npx skills add zhouxiaoka/autoclip</code></pre><button type="button" class="copy">복사</button></div><h3>활용법</h3><ol class="steps"><li>사내 세미나 녹화 파일 하나를 주고, 1분 안팎 하이라이트 3개를 뽑게 한다.</li><li>전: 사람이 한 시간짜리 영상을 돌려 보며 구간을 고른다. 후: 후보 구간과 자막이 먼저 나오고, 사람은 고르기만 한다.</li><li>API 키 없이 Ollama나 LM Studio 같은 로컬 모델로 먼저 돌려 본다.</li></ol><h3>예시 프롬프트</h3><pre class="prompt"><code>autoclip으로 `&lt;영상 파일 경로&gt;`에서 1분 안팎 하이라이트 3개를 뽑아 줘. 한국어 자막을 넣고, 구간마다 고른 이유를 한 줄로 적어 줘.</code></pre><p class="caution"><strong>주의.</strong> MCP · 스킬로 쓰려면 Python 3.10 이상과 FFmpeg가 필요하다. 클라우드 분석 · 받아쓰기는 내 API 키 요금이 든다.
+
+데스크톱 앱은 아직 서명 전이다. macOS에서 처음 열 때 따로 허용해야 한다.</p></div><aside class="rail"><p class="cls">GitHub 트렌딩</p><p class="vf">설치 명령을 출처 본문과 대조함</p><ul><li><a href="https://github.com/zhouxiaoka/autoclip">github.com/zhouxiaoka/autoclip</a></li></ul></aside></div></article><article class="plate" id="d2026-12-08-p4"><header><span class="tag">4</span><h2>UX Pilot ui-design (화면을 먼저 그려 보고 코드로 옮기는 스킬)</h2></header><div class="cols"><div class="main"><figure class="specimen"><img src="https://opengraph.githubassets.com/1/uxpilot-ai/frontend-design-skill" alt="UX Pilot ui-design (화면을 먼저 그려 보고 코드로 옮기는 스킬) 미리보기 이미지" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>출처 미리보기 · opengraph.githubassets.com</figcaption></figure><h3>무엇인가</h3><p>에이전트가 코드를 짜기 전에 <strong>화면 시안</strong>부터 만든다. 코드베이스에서 제품 · 색 · 글꼴 · 문구를 읽어 짧은 기획서를 쓴다.
+
+그 기획서로 UX Pilot 캔버스에 실제 화면을 그린다. 사람이 시안을 고르면, 에이전트가 기존 컴포넌트로 코드를 짓는다.</p><h3>왜 지금</h3><p>skills.sh에 처음 보인 지 12일 만에 설치 <strong>25만</strong>을 넘었다. 지난주에만 118,362건이 설치됐다.
+
+GitHub 별은 210개다. 설치 수에 비해 써 본 사람의 평가는 아직 적다.</p><figure class="chart"><svg class="weeks" viewBox="0 0 520 190" role="img"><title>UX Pilot ui-design (화면을 먼저 그려 보고 코드로 옮기는 스킬) 주간 설치 8주</title><style>.bar{fill:#9AA79D}.bar.last{fill:#E9C64B;stroke:#1D241F;stroke-width:1}.avg{stroke:#1D241F;stroke-dasharray:3 4;stroke-width:1}.mark{stroke:#1D241F;stroke-width:1.4;fill:none}.cap,.lab{font:500 12px "Pretendard","Noto Sans KR",sans-serif;fill:#3E4A42}.lab{font-weight:700;fill:#1D241F}.axis{stroke:#B9C2B9}@media (prefers-color-scheme:dark){.bar{fill:#4E5A52}.bar.last{stroke:#E9C64B}.avg,.mark{stroke:#DDE3DC}.cap{fill:#AEB8AF}.lab{fill:#EEF1EC}.axis{stroke:#3A433D}}</style><line class="axis" x1="8" x2="512" y1="164" y2="164"/><rect class="bar" x="19.3" y="164.0" width="40.3" height="0.0"><title>7주 전 0</title></rect><rect class="bar" x="82.3" y="164.0" width="40.3" height="0.0"><title>6주 전 0</title></rect><rect class="bar" x="145.3" y="164.0" width="40.3" height="0.0"><title>5주 전 0</title></rect><rect class="bar" x="208.3" y="164.0" width="40.3" height="0.0"><title>4주 전 0</title></rect><rect class="bar" x="271.3" y="164.0" width="40.3" height="0.0"><title>3주 전 0</title></rect><rect class="bar" x="334.3" y="164.0" width="40.3" height="0.0"><title>2주 전 0</title></rect><rect class="bar" x="397.3" y="164.0" width="40.3" height="0.0"><title>1주 전 0</title></rect><rect class="bar last" x="460.3" y="34.0" width="40.3" height="130.0"><title>지난주 118,362</title></rect><path class="mark" d="M410.5 16 H472.5 L480.5 28.0"/><text class="lab" x="406.5" y="20" text-anchor="end">지난주 118,362</text><text class="cap" x="8" y="182">7주 전</text><text class="cap" x="512" y="182" text-anchor="end">지난주</text></svg></figure><h3>설치</h3><div class="cmd"><pre><code>npx skills add uxpilot-ai/frontend-design-skill</code></pre><button type="button" class="copy">복사</button></div><h3>활용법</h3><ol class="steps"><li><code>claude mcp add --transport http uxpilot https://mcp.uxpilot.net/mcp</code>로 연결하고, <code>/mcp</code>에서 로그인한다.</li><li>전: 에이전트가 바로 코드를 짜고, 흔해 보이는 화면이 나온다. 후: 캔버스에서 시안 몇 장을 비교하고, 고른 것만 코드로 짓는다.</li><li>다 지은 화면을 시안과 대조하게 해, 낮은 대비 · 잘린 글자를 잡는다.</li></ol><figure class="diagram"><pre class="mermaid">flowchart LR
+  A[코드베이스 읽기] --&gt; B[짧은 기획서]
+  B --&gt; C[UX Pilot 시안]
+  C --&gt; D[고른 화면만 코드로]</pre></figure><h3>예시 프롬프트</h3><pre class="prompt"><code>우리 가격 페이지를 다시 디자인해 줘. 브랜드 색은 그대로 두고, 시안을 먼저 보여 준 뒤 내가 고른 것만 코드로 만들어 줘.</code></pre><p class="caution"><strong>주의.</strong> 디자인을 돌릴 때마다 UX Pilot 크레딧이 든다. 스킬은 실행 전에 매번 묻는다.
+
+코드베이스에서 뽑은 기획서가 UX Pilot 서버로 간다. skills.sh 보안 검사 셋 중 Snyk는 「경고」였다.</p></div><aside class="rail"><p class="cls">신규 진입</p><dl><dt>지난주 설치</dt><dd>118,362</dd><dt>직전 3주 평균</dt><dd>0</dd></dl><p class="vf">설치 명령을 출처 본문과 대조함</p><ul><li><a href="https://github.com/uxpilot-ai/frontend-design-skill">github.com/uxpilot-ai/frontend-design-skill</a></li></ul></aside></div></article></main></section><section class="day" id="d2026-12-07" role="tabpanel" aria-labelledby="t2026-12-07"><nav class="mast" aria-label="12월 7일 (월) 도판 목록"><ol class="index"><li><a href="#d2026-12-07-p1"><span class="tag">1</span><span class="nm">Anthropic · OpenAI 공동 성명: 출시 전 모델이 지금 인터넷 암호의 약점을 찾았다</span><span class="ol">두 회사는 자체 암호 전환을 2027년 상반기로 당긴다<span class="when">12월 5일</span></span></a></li><li><a href="#d2026-12-07-p2"><span class="tag">2</span><span class="nm">Claude Code 2.1.337: 플러그인은 git 주소 하나로 깔고, 도는 스킬은 뒤로 보낸다</span><span class="ol"><code>/plugin install owner/repo</code>로 바로 설치한다<span class="when">12월 4일</span></span></a></li><li><a href="#d2026-12-07-p3"><span class="tag">3</span><span class="nm">MCP 공식 서버 v2.7.0: 지난주 8건에 이어 보안 권고 32건, 치명적 5건은 git 서버</span><span class="ol">git · filesystem · fetch 서버를 쓰면 지금 올린다<span class="when">12월 5일</span></span></a></li><li><a href="#d2026-12-07-p4"><span class="tag">4</span><span class="nm">Awesome DESIGN.md (화면 규칙을 md 한 장으로 에이전트에게)</span><span class="ol">유명 사이트의 디자인 규칙을 md 한 장으로 받는다</span></a></li></ol></nav><main><article class="plate" id="d2026-12-07-p1"><header><span class="tag">1</span><h2>Anthropic · OpenAI 공동 성명: 출시 전 모델이 지금 인터넷 암호의 약점을 찾았다</h2></header><div class="cols"><div class="main"><p class="lead">출시 전 모델이 인터넷을 지키는 암호의 약점을 찾았다. Anthropic과 OpenAI가 12월 5일 <strong>공동 성명</strong>으로 밝혔다.</p><figure class="specimen"><img src="https://assets.claude.com/6d4a0d28992ade92d6fa63646fd9c9d318245c6c.jpg" alt="Anthropic · OpenAI 공동 성명: 출시 전 모델이 지금 인터넷 암호의 약점을 찾았다 미리보기 이미지" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>출처 미리보기 · assets.claude.com</figcaption></figure><p>두 회사는 따로 테스트하다 각자 약점을 찾았다. 약점은 <strong>수학 자체</strong>에 원래부터 있던 것이라고 했다.</p><p>어떤 암호인지, 어떻게 찾았는지는 <strong>공개하지 않았다</strong>.</p><p>NIST의 <strong>양자내성암호</strong> 표준은 영향이 없다고 했다. 당장의 위협도 아니라고 했다.</p><p>두 회사는 자체 시스템 전환을 <strong>2027년 상반기</strong>로 당긴다. 원래는 몇 년 뒤 계획이었다.</p><p>미국 정부도 12월 2일 발표에서 이 발견을 언급했다. 지난주 화제였던 <strong>격자 암호 논문</strong>과는 별개라고 했다.</p><h3>그래서 무엇을 하나</h3><p>당장 할 일은 없다. 사내 서버 · VPN 담당자에게 양자내성암호 전환 계획이 있는지 물어 둔다.</p></div><aside class="rail"><p class="cls">실무 · 관점</p><p class="when">원문 12월 5일</p><p class="claim official">공식 발표</p><ul><li><a href="https://www.anthropic.com/news/joint-statement-cryptography">anthropic.com/news/joint-statement-cryptography</a></li><li><a href="https://openai.com/index/joint-statement-recent-advances-cryptography">openai.com/index/joint-statement-recent-advances-cryptograph</a></li><li><a href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities">cisa.gov/news-events/news/joint-statement-recent-advances-cr</a></li><li><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-V</a></li></ul></aside></div></article><article class="plate" id="d2026-12-07-p2"><header><span class="tag">2</span><h2>Claude Code 2.1.337: 플러그인은 git 주소 하나로 깔고, 도는 스킬은 뒤로 보낸다</h2></header><div class="cols"><div class="main"><p class="lead">플러그인 설치가 주소 붙여 넣기 한 번으로 줄었다. 터미널에서 <strong><code>/plugin install</code></strong> 뒤에 git 주소를 넣으면 된다.</p><figure class="specimen"><img src="https://opengraph.githubassets.com/1/anthropics/claude-code" alt="Claude Code 2.1.337: 플러그인은 git 주소 하나로 깔고, 도는 스킬은 뒤로 보낸다 미리보기 이미지" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>출처 미리보기 · opengraph.githubassets.com</figcaption></figure><p>주소는 <code>git@</code>, <code>https://</code>, <code>owner/repo</code> 셋 다 받는다. 설치한 플러그인은 그 자리에서 <strong>바로</strong> 쓴다.</p><p>오래 도는 스킬은 <strong>Run in background</strong>로 뒤로 보낼 수 있다. Desktop · 클라우드 · Remote Control 세션에서 된다.</p><p><code>claude -p</code> 스크립트는 동작이 바뀌었다. auto mode가 동작을 검사하지 못하면 <strong>exit 1</strong>로 끝난다.</p><p>한국어 키보드 사용자에게 반가운 수정도 있다. Mac 컴퓨터 사용에서 붙여 넣기가 <strong>전체 선택</strong>으로 바뀌던 문제를 고쳤다.</p><h3>그래서 무엇을 하나</h3><p>업데이트한 뒤 자주 쓰는 플러그인 하나를 git 주소로 깔아 본다. CI에서 <code>claude -p</code>를 쓰면 실패 처리가 바뀌는지 확인한다.</p><ul class="steps"><li><code>claude update</code>로 2.1.337 이상으로 올린다</li><li><code>/plugin install &lt;owner/repo&gt;</code>로 플러그인을 설치한다</li></ul></div><aside class="rail"><p class="cls">출시 · 업데이트</p><p class="when">원문 12월 4일</p><p class="claim official">공식 발표</p><ul><li><a href="https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md">github.com/anthropics/claude-code/blob/main/CHANGELOG.md</a></li><li><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.337">github.com/anthropics/claude-code/releases/tag/v2.1.337</a></li></ul></aside></div></article><article class="plate" id="d2026-12-07-p3"><header><span class="tag">3</span><h2>MCP 공식 서버 v2.7.0: 지난주 8건에 이어 보안 권고 32건, 치명적 5건은 git 서버</h2></header><div class="cols"><div class="main"><p class="lead">MCP 공식 서버 묶음이 보안 권고 <strong>32건</strong>을 한 번에 고쳤다. 치명 5, 높음 11, 중간 9, 낮음 7이다.</p><figure class="specimen"><img src="https://opengraph.githubassets.com/1/modelcontextprotocol/servers" alt="MCP 공식 서버 v2.7.0: 지난주 8건에 이어 보안 권고 32건, 치명적 5건은 git 서버 미리보기 이미지" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>출처 미리보기 · opengraph.githubassets.com</figcaption></figure><p>가장 위험한 곳은 <strong>mcp-server-git</strong>다. 치명적 5건을 포함해 20건이 여기 몰렸다.</p><p>줄기는 하나다. 저장소 안에 심어 둔 설정이 <strong>명령을 실행</strong>한다.</p><p>gpg 프로그램, 서브모듈 필터, 훅이 <code>git_add</code> · <code>git_merge</code> 때 돈다. <strong>낯선 저장소</strong>를 AI에게 맡기기만 해도 위험할 수 있다는 뜻이다.</p><p>filesystem 서버도 5건, fetch 서버도 4건을 고쳤다. 이전 버전은 <strong>모두 영향</strong>을 받는다고 했다.</p><h3>그래서 무엇을 하나</h3><p><code>claude mcp list</code>에 git · filesystem · fetch · memory 서버가 있으면 올린다.</p><ul class="steps"><li>git · fetch 서버는 <code>2026.12.5</code>로 올린다</li><li>filesystem은 <code>2.4.2</code>, memory는 <code>2.2.3</code>으로 올린다</li></ul></div><aside class="rail"><p class="cls">출시 · 업데이트</p><p class="when">원문 12월 5일</p><p class="claim official">공식 발표</p><ul><li><a href="https://github.com/modelcontextprotocol/servers/releases/tag/v2.7.0">github.com/modelcontextprotocol/servers/releases/tag/v2.7.0</a></li><li><a href="https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-3r4g-w7c3-fqrx">github.com/modelcontextprotocol/servers/security/advisories/</a></li></ul></aside></div></article><header class="part" id="d2026-12-07-skills"><h2>이날 써 볼 도구</h2><p>팀이 이번 주에 깔아서 덕을 볼 것.</p></header><article class="plate" id="d2026-12-07-p4"><header><span class="tag">4</span><h2>Awesome DESIGN.md (화면 규칙을 md 한 장으로 에이전트에게)</h2></header><div class="cols"><div class="main"><figure class="specimen"><img src="https://opengraph.githubassets.com/1/VoltAgent/awesome-design-md" alt="Awesome DESIGN.md (화면 규칙을 md 한 장으로 에이전트에게) 미리보기 이미지" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>출처 미리보기 · opengraph.githubassets.com</figcaption></figure><h3>무엇인가</h3><p><strong>DESIGN.md</strong>는 화면이 어떻게 보여야 하는지 적은 마크다운 파일이다. 색 · 글꼴 · 간격 규칙을 담아 프로젝트 맨 위에 둔다.
+
+이 저장소는 실제 사이트에서 뽑은 DESIGN.md를 <strong>130여 개</strong> 모았다. AGENTS.md가 「어떻게 만들지」라면 DESIGN.md는 「어떻게 보일지」다.</p><h3>왜 지금</h3><p>이번 주 GitHub 트렌딩에서 별이 <strong>5,939개</strong> 늘었다. 누적 별은 13만 5천 개를 넘었다.
+
+에이전트에게 「깔끔하게」 대신 따를 <strong>규칙</strong>을 건넨다. 말로 톤을 고치며 몇 번씩 다시 시키던 일이 줄어든다.</p><h3>설치</h3><div class="cmd"><pre><code>npx getdesign@latest add claude</code></pre><button type="button" class="copy">복사</button></div><h3>활용법</h3><ol class="steps"><li>프로젝트 맨 위에서 위 명령의 <code>claude</code> 자리에 원하는 사이트 이름을 넣어 DESIGN.md를 받는다</li><li>Claude Code에 「DESIGN.md를 따라 이 화면을 다시 만들어 줘」라고 시킨다</li><li>고치기 전과 후 화면을 나란히 띄워 버튼 색 · 글꼴 · 간격이 규칙대로인지 본다</li></ol><figure class="diagram"><pre class="mermaid">flowchart LR
+  A[사이트 화면] --&gt; B[DESIGN.md]
+  B --&gt; C[Claude Code]
+  C --&gt; D[규칙 맞춘 화면]</pre></figure><h3>예시 프롬프트</h3><pre class="prompt"><code>프로젝트 루트의 DESIGN.md를 읽고 &lt;페이지 경로&gt; 화면을 그 규칙대로 다시 만들어 줘. 먼저 색 · 글꼴 · 간격 중 DESIGN.md와 다른 곳을 표로 보여 줘.</code></pre><p class="caution"><strong>주의.</strong> getdesign.md는 공개된 화면을 독립적으로 분석한 자료다. 해당 브랜드와 제휴하지 않았다고 밝힌다.
+
+남의 브랜드를 그대로 베낀 화면을 밖에 내면 상표 문제가 생길 수 있다. 사이트에는 유료 Pro 상품이 있고, MCP 연결은 로그인이 필요하다.</p></div><aside class="rail"><p class="cls">GitHub 트렌딩</p><p class="vf">설치 명령을 출처 본문과 대조함</p><ul><li><a href="https://github.com/VoltAgent/awesome-design-md">github.com/VoltAgent/awesome-design-md</a></li><li><a href="https://getdesign.md/claude/design-md">getdesign.md/claude/design-md</a></li></ul></aside></div></article></main></section>
+<footer class="memo"><h2>수집 메모</h2><ul><li>스킬 순위 데이터: Best Skills (https://github.com/LinklyAI/best-skills) by @BlueeonY — CC BY 4.0</li><li>그림은 각 출처의 공개 미리보기 이미지(Open Graph)다. 막대 그림은 skills.sh 주간 설치 수로 그렸다.</li><li>&#x27;검증&#x27;은 설치 명령이 공식 문서 · README 본문에 글자 그대로 있는지 확인했다는 뜻이다. 실행해 본 것은 아니다.</li></ul></footer>
+<script>
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function show(t,focus){tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;
+  document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});if(focus)t.focus();dispatchEvent(new Event('daychange'));}
+if(tabs.length){  // 주소의 #도판이 든 날을 연다. 없으면 가장 최근 날
+  const h=decodeURIComponent(location.hash.slice(1)),sec=h&&document.getElementById(h)?.closest('.day');
+  show(sec?tabs.find(t=>t.getAttribute('aria-controls')===sec.id):tabs[0]);
+  tabs.forEach((t,i)=>{t.addEventListener('click',()=>{show(t);history.replaceState(null,'','#'+t.getAttribute('aria-controls'));});
+    t.addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k)show(tabs[(i+k+tabs.length)%tabs.length],true);});});
+}
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(b.previousElementSibling.innerText);b.textContent='복사됨';}
+  catch(e){b.textContent='복사 안 됨';}
+  setTimeout(()=>b.textContent='복사',1600);}));
+document.documentElement.classList.add('js');
+document.querySelectorAll('.cards').forEach(c=>{const tr=c.querySelector('.track'),go=d=>tr.scrollBy({left:d*tr.clientWidth*.9,behavior:'smooth'});
+  c.querySelector('.cprev').addEventListener('click',()=>go(-1));c.querySelector('.cnext').addEventListener('click',()=>go(1));
+  tr.addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();go(k);}});});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target);}}),{threshold:.5});
+document.querySelectorAll('.chart').forEach(c=>io.observe(c));
+</script>
+<script type="module">
+if(document.querySelector('.mermaid')){
+  const dark=matchMedia('(prefers-color-scheme: dark)').matches;
+  try{const m=(await import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs')).default;
+    m.initialize({startOnLoad:false,theme:'base',flowchart:{useMaxWidth:false},themeVariables:{edgeLabelBackground:dark?'#1B201C':'#FBFCF9',fontFamily:'Pretendard, Noto Sans KR, sans-serif',fontSize:'14px',
+      primaryColor:dark?'#232A25':'#FBFCF9',primaryBorderColor:dark?'#DDE3DC':'#1D241F',primaryTextColor:dark?'#EEF1EC':'#1D241F',
+      lineColor:dark?'#AEB8AF':'#3E4A42',secondaryColor:dark?'#232A25':'#E6EAE3',tertiaryColor:dark?'#161A17':'#F1F3EE'}});
+    // 숨은 탭 안의 그림은 크기를 못 재서 깨진다 — 보이는 것만 그리고, 탭을 열 때 마저 그린다
+    const run=()=>m.run({nodes:[...document.querySelectorAll('.mermaid:not([data-processed])')].filter(e=>e.offsetParent)});
+    await run();addEventListener('daychange',run);}catch(e){document.documentElement.classList.add('no-mermaid');}
+}
+</script></body></html>
