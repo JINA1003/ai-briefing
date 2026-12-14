@@ -1,0 +1,291 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 데일리 — 12월 14일 (월)</title><style>/* 주간 보고서 — 도감(field guide) 도판. 방향: ../.impeccable/surfaces/02-report-css.md */
+:root {
+  --paper: #F1F3EE; --sheet: #FBFCF9; --ink: #1D241F; --ink-2: #3E4A42; --ink-3: #5E6A61;
+  --rule: #CBD2CA; --tag: #E9C64B; --tag-ink: #1D241F; --link: #1F5E7A;
+  --code-bg: #E6EAE3;
+  --sans: "Pretendard Variable", "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", "D2Coding", Menlo, Consolas, monospace;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #151916; --sheet: #1B201C; --ink: #EEF1EC; --ink-2: #C9D1C8; --ink-3: #9AA59C;
+    --rule: #333C35; --link: #8CC4DB; --code-bg: #232A25;
+  }
+}
+
+* { box-sizing: border-box; }
+html { background: var(--paper); scrollbar-color: var(--ink-3) var(--paper); }
+body {
+  margin: 0; color: var(--ink); font: 400 17px/1.8 var(--sans);
+  word-break: keep-all; overflow-wrap: anywhere; text-align: left;
+  -webkit-font-smoothing: antialiased; caret-color: var(--tag);
+}
+::selection { background: var(--tag); color: var(--tag-ink); }
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: .22em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+code { font: 500 .88em/1.5 var(--mono); }
+strong { font-weight: 700; }
+
+/* 표제 — 도감의 속표지 */
+.mast { max-width: 76rem; margin: 0 auto; padding: 4.5rem 2rem 3rem; }
+.mast h1 { font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1.1; letter-spacing: -0.035em; font-weight: 800; margin: 0 0 .6rem; }
+.dateline { margin: 0 0 1.8rem; font-weight: 700; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.lede { font-size: 1.22rem; line-height: 1.7; color: var(--ink-2); max-width: 44rem; margin: 0 0 3rem; }
+
+/* 도판 목록 */
+.index { list-style: none; margin: 0; padding: .3rem 0 0; border-top: 1.5px solid var(--ink); max-width: 56rem; }
+.index a { display: grid; grid-template-columns: 2.6rem minmax(0, 1.5fr) minmax(0, 1fr); gap: 1rem; align-items: baseline;
+  padding: .85rem .25rem; border-bottom: 1px solid var(--rule); color: inherit; text-decoration: none; }
+.index a:hover .nm { text-decoration: underline; text-underline-offset: .22em; }
+.index .nm { font-weight: 700; }
+.index .ol { color: var(--ink-3); font-size: .95rem; }
+.index .when { margin-left: .6em; font-variant-numeric: tabular-nums; color: var(--ink-2); font-weight: 700; }
+.rail .when { font-weight: 700; color: var(--ink); }
+
+/* 날짜 탭 — 매일 판은 한 주 한 페이지, 날마다 탭 하나 */
+.tabs { display: flex; flex-wrap: wrap; gap: .25rem 1rem; border-bottom: 1.5px solid var(--ink); }
+.tabs button { font: 700 1.05rem/1.3 var(--sans); color: var(--ink-3); background: none; border: 0; border-bottom: 3px solid transparent;
+  margin-bottom: -1.5px; padding: .7rem .1rem; cursor: pointer; }
+.tabs button:hover { color: var(--ink); }
+.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+.tabs button span { font-weight: 400; font-variant-numeric: tabular-nums; }
+.day > .mast { padding-top: 2.5rem; padding-bottom: 2rem; }
+
+/* 도판 번호표 — 노란 표지는 여기와 식별 포인트에만 쓴다 */
+.tag { display: inline-grid; place-items: center; min-width: 1.9rem; height: 1.9rem; padding: 0 .4rem;
+  background: var(--tag); color: var(--tag-ink); font: 800 .95rem/1 var(--sans); font-variant-numeric: tabular-nums; border-radius: 2px; }
+
+/* 도판 */
+main { max-width: 76rem; margin: 0 auto; padding: 0 2rem; }
+.plate { padding: 4.5rem 0 3.5rem; border-top: 1.5px solid var(--ink); scroll-margin-top: 1rem; }
+.plate > header { display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem; }
+.plate h2 { font-size: clamp(1.6rem, 2.8vw, 2.2rem); line-height: 1.25; letter-spacing: -0.02em; font-weight: 800; margin: 0; }
+.cols { display: grid; grid-template-columns: minmax(0, 42rem) minmax(13rem, 17rem); gap: 4rem; }
+.main h3 { font-size: 1.3rem; font-weight: 800; letter-spacing: -0.01em; margin: 2.4rem 0 .5rem; }
+.main p { margin: 0 0 1rem; }
+.summary { font-size: 1.08rem; }
+.summary.external, .summary.opinion { color: var(--ink-3); }
+.prov { font-weight: 700; color: var(--ink); margin-right: .5em; }
+
+/* 표본 사진 */
+.specimen { margin: 0 0 2rem; }
+.specimen img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover;
+  background: var(--code-bg); border: 1px solid var(--rule); border-radius: 3px; }
+figcaption { font-size: .8rem; color: var(--ink-3); margin-top: .5rem; }
+
+/* 식별 포인트 — 주간 설치 막대 */
+.chart { margin: 1.4rem 0 .4rem; }
+.chart svg { width: 100%; height: auto; display: block; }
+.chart .mark { stroke-dasharray: 200; stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .chart:not(.seen) .mark { stroke-dashoffset: 200; }
+  .chart .mark { transition: stroke-dashoffset 900ms cubic-bezier(.16, 1, .3, 1); }
+  .chart:not(.seen) .lab { opacity: 0; }
+  .chart .lab { transition: opacity 500ms 500ms ease-out; }
+}
+
+/* 설치 명령 */
+.cmd { position: relative; }
+pre { margin: 0 0 1rem; padding: 1rem 1.1rem; background: var(--code-bg); border-radius: 4px; overflow-x: auto; }
+pre code { font-size: .9rem; white-space: pre-wrap; word-break: normal; overflow-wrap: anywhere; }
+.prompt code { font-family: var(--sans); }
+.cmd pre { padding-right: 5rem; }
+.copy { position: absolute; top: .55rem; right: .55rem; font: 700 .82rem/1 var(--sans); color: var(--ink);
+  background: var(--sheet); border: 1px solid var(--rule); border-radius: 3px; padding: .5rem .7rem; cursor: pointer; }
+.copy:hover { border-color: var(--ink-3); }
+.copy:active { transform: translateY(1px); }
+.prompt { background: transparent; border: 1px dashed var(--rule); }
+
+.steps { margin: 0 0 1rem; padding-left: 1.4rem; }
+.steps li { margin-bottom: .45rem; padding-left: .2rem; }
+.steps li::marker { font-weight: 800; color: var(--ink-3); }
+.caution { margin-top: 1.6rem !important; padding-top: 1rem; border-top: 1px solid var(--rule); color: var(--ink-2); font-size: .95rem; }
+
+/* 다이어그램 */
+.diagram { margin: 1.8rem 0; padding: 1.4rem 1rem; background: var(--sheet); border: 1px solid var(--rule); border-radius: 4px; overflow-x: auto; }
+.diagram pre.mermaid { background: none; margin: 0; padding: 0; text-align: center; font: 500 .85rem/1.5 var(--mono); color: var(--ink-3); }
+.diagram svg { display: block; margin: 0 auto; max-width: none; height: auto; }
+.diagram pre.mermaid:not([data-processed]) { visibility: hidden; }
+.no-mermaid .diagram { display: none; }
+
+/* 여백 난 — 숫자와 출처 */
+.rail { font-size: .88rem; line-height: 1.6; color: var(--ink-2); padding-top: .3rem; }
+.rail > * { margin: 0 0 1.1rem; }
+.rail .cls { font-weight: 800; color: var(--ink); font-size: .95rem; }
+.rail dl { display: grid; grid-template-columns: auto 1fr; gap: .35rem 1rem; padding: .9rem 0; border-block: 1px solid var(--rule); }
+.rail dt { color: var(--ink-3); }
+.rail dd { margin: 0; text-align: right; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.rail .claim.external, .rail .claim.opinion { display: inline-block; padding: .1rem .5rem; border: 1px solid var(--ink-3); border-radius: 2px; }
+.rail .claim.official { font-weight: 700; color: var(--ink); }
+.rail .vf { color: var(--ink-3); }
+.rail ul { list-style: none; padding: 0; }
+.rail li { margin-bottom: .4rem; }
+.rail a { overflow-wrap: anywhere; }
+
+/* 실무 가이드 */
+.part { padding: 5rem 0 1rem; border-top: 3px solid var(--ink); }
+.part h2 { font-size: clamp(2rem, 3.6vw, 2.8rem); line-height: 1.15; letter-spacing: -0.03em; font-weight: 800; margin: 0 0 .6rem; }
+.part p { margin: 0; color: var(--ink-2); font-size: 1.08rem; }
+.index-part { font-size: 1.3rem; font-weight: 800; margin: 2.4rem 0 .8rem; }
+.plabel { font-weight: 700; margin: 1.4rem 0 .4rem !important; }
+.trouble { margin: 0 0 1rem; }
+.trouble dt { font-weight: 700; margin-top: 1rem; }
+.trouble dd { margin: .2rem 0 0; color: var(--ink-2); }
+.rail .who { display: block; }
+.rail .who dd { text-align: left; font-weight: 400; color: var(--ink-2); margin-bottom: .6rem; }
+
+/* 수집 메모 */
+.memo { max-width: 72rem; margin: 2rem auto 0; padding: 2.5rem 0 5rem; border-top: 1.5px solid var(--ink); color: var(--ink-3); font-size: .88rem; }
+.memo h2 { font-size: 1.6rem; color: var(--ink); margin: 0 0 .8rem; }
+.memo ul { padding-left: 1.1rem; max-width: 52rem; }
+
+@media (max-width: 860px) {
+  body { font-size: 16px; }
+  .mast { padding: 2.6rem 1.25rem 2rem; }
+  main { padding-left: 1.25rem; padding-right: 1.25rem; }
+  .memo { margin-inline: 1.25rem; }
+  .cols { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
+  .rail { border-top: 1px solid var(--rule); padding-top: 1.2rem; }
+  .index a { grid-template-columns: 2.4rem 1fr; }
+  .index .ol { grid-column: 2; }
+  .plate { padding-top: 3rem; }
+}
+@media print {
+  .copy, .tabs { display: none; }
+  .day[hidden] { display: block; }
+  .chart .mark { stroke-dashoffset: 0 !important; }
+  .chart .lab { opacity: 1 !important; }
+  .plate { break-before: page; }
+}
+
+/* 넘겨 보는 카드 — 머리 항목 위. JS가 없으면 세로 목록 */
+.cards { margin: 0 0 2.4rem; }
+.track { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; }
+.card { position: relative; background: var(--ink); color: var(--sheet); border-radius: 4px; padding: 2.2rem 1.6rem 1.4rem;
+  display: flex; flex-direction: column; justify-content: flex-start; min-height: 12rem; }
+.card .cno { position: absolute; top: .9rem; left: 1.1rem; font: 800 .8rem/1 var(--sans); color: var(--tag); font-variant-numeric: tabular-nums; }
+.card .big { font-size: clamp(1.35rem, 2.6vw, 1.75rem); line-height: 1.4; font-weight: 800; letter-spacing: -0.02em; margin: 0; }
+.card .txt { margin: .8rem 0 0; color: var(--sheet); opacity: .82; font-size: 1rem; }
+.card .src { margin: auto 0 0; padding-top: 1.2rem; font-size: .78rem; color: var(--sheet); opacity: .6; }
+.cctl { display: none; }
+.js .track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; gap: .8rem; }
+.js .track::-webkit-scrollbar { display: none; }
+.js .card { flex: 0 0 min(86%, 26rem); aspect-ratio: 4 / 5; min-height: 0; scroll-snap-align: start; }
+.js .cctl { display: flex; gap: .5rem; margin-top: .7rem; }
+.cctl button { font: 700 1rem/1 var(--sans); color: var(--ink); background: var(--sheet); border: 1.5px solid var(--ink);
+  border-radius: 2px; width: 2.6rem; height: 2.2rem; cursor: pointer; }
+.cctl button:hover { background: var(--ink); color: var(--sheet); }
+@media (prefers-reduced-motion: reduce) { .js .track { scroll-behavior: auto; } }
+
+/* 가독성 — 첫 단락은 갈고리로 크게, 본문은 짧은 줄 */
+.lead { font-size: 1.3rem; line-height: 1.6; font-weight: 700; letter-spacing: -0.01em; color: var(--ink); margin: 0 0 1.6rem; max-width: 36rem; }
+.lead .prov { display: block; font-size: .8rem; font-weight: 700; color: var(--ink-3); margin: 0 0 .4rem; }
+.main > p { max-width: 36rem; margin-bottom: 1.25rem; }
+.main p strong { font-weight: 800; color: var(--ink); }
+
+/* 카드 그림 — 막대 · 흐름 · 출처 그림. 먹 바탕 위라 선 · 글자는 바탕색, 강조는 노랑 */
+.cvis { margin: .6rem 0 1rem; }
+.cvis svg { display: block; width: 100%; height: auto; overflow: visible; }
+.cvis.img img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 3px; }
+.cvis .vl, .cvis .fl { font: 600 12px/1 var(--sans); fill: var(--sheet); }
+.cvis .vv { font: 800 13px/1 var(--sans); fill: var(--sheet); font-variant-numeric: tabular-nums; }
+.cvis .vb { fill: var(--sheet); opacity: .45; }
+.cvis .fb { fill: none; stroke: var(--sheet); stroke-width: 1.2; opacity: .7; }
+.cvis .fa { fill: none; stroke: var(--sheet); stroke-width: 1.4; }
+.cvis .acc { fill: var(--tag); opacity: 1; }
+.cvis .vv.acc { fill: var(--tag); }
+.cvis .fl.acc { fill: var(--tag-ink); font-weight: 800; }
+.cvis .fb.acc { fill: var(--tag); }
+.cvis .fb.acc { stroke: var(--tag); opacity: 1; }
+.vcap { margin: -.4rem 0 .8rem; font-size: .78rem; line-height: 1.5; color: var(--sheet); opacity: .7; }
+.js .card { aspect-ratio: auto; min-height: 28rem; }
+.cvis .fl.acc { fill: var(--tag-ink); font-weight: 800; }
+.cvis .fb.acc { fill: var(--tag); }
+
+/* 카드뉴스 — 그림이 카드 위쪽을 꽉 채우고, 첫 장은 그림 전체 표지 */
+.card .cvis.img { margin: -2.2rem -1.6rem 1.2rem; }
+.card .cvis.img img { aspect-ratio: 4 / 3; border-radius: 0; }
+.card .cvis:not(.img) { background: rgba(255,255,255,.06); padding: 1rem .9rem .6rem; border-radius: 3px; }
+.card .vcap { margin: -.6rem 0 1rem; font-size: .74rem; line-height: 1.5; color: var(--sheet); opacity: .65; }
+.card .cno { z-index: 1; }
+.card .cvis.img + .big, .card .cvis.img ~ .big { margin-top: 0; }
+.card.cover { justify-content: flex-end; color: #FBFCF9;
+  background: linear-gradient(to top, rgba(18,22,19,.96) 30%, rgba(18,22,19,.55) 62%, rgba(18,22,19,.1)), var(--bg) center / cover; }
+.card.cover .cno { background: rgba(18,22,19,.7); padding: .3rem .45rem; border-radius: 2px; }
+.card.cover .big { font-size: clamp(1.6rem, 3vw, 2.05rem); line-height: 1.3; }
+.card.cover .txt, .card.cover .src { color: #FBFCF9; }
+.card.cover .src { margin-top: 1rem; }
+.card .pt { margin: .7rem 0 0; font-weight: 800; color: var(--sheet); font-size: 1rem; line-height: 1.55; }
+.means { margin: 0 0 1rem; }
+.means h3 { margin-top: 0; }
+.means dl { display: grid; grid-template-columns: 5.5rem 1fr; gap: .5rem 1.2rem; margin: 0; }
+.means dt { font-weight: 800; color: var(--ink-3); }
+.means dd { margin: 0; font-weight: 600; }
+.card .vbig { margin: 0 0 .4rem; font: 800 clamp(2.4rem, 5vw, 3.2rem)/1.05 var(--sans); color: var(--tag); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.card .vbig span { display: block; margin-top: .3rem; font-size: .85rem; font-weight: 700; color: var(--sheet); opacity: .7; letter-spacing: 0; }
+.cvis.img img { object-position: top; }
+/* 도구 칸 — 이번 주 일어난 일이 제목, 도구 이름은 부제 · 돌려 본 결과 발췌(2026-11-27) */
+.plate header .sub { margin: .35rem 0 0; font-size: .95rem; font-weight: 700; color: var(--ink-3); }
+.cvis.code pre { margin: 0; padding: .9rem 1rem; background: rgba(255,255,255,.07); border-radius: 3px; overflow: hidden;
+  font: 12px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--sheet); white-space: pre-wrap; word-break: break-all; max-height: 15.5em; }
+.card .cvis.code { background: none; padding: 0; }
+</style></head><body>
+<header class="mast"><h1>AI 데일리</h1><p class="dateline">2026년 12월 14일 월요일 · 이번 주 4건</p><p class="lede">Claude Code 2.1.346이 샌드박스 git 저장소를 열고, worktree 삭제 버그를 고쳤다. GPT-6.3 Astra, Anthropic 보안 여섯 단계, Gemini PC 최적화 프롬프트도 더했다.</p>
+<div class="tabs" role="tablist" aria-label="날짜"><button type="button" role="tab" id="t2026-12-14" aria-controls="d2026-12-14" aria-selected="true">12월 14일 (월) <span>4건</span></button></div></header>
+<section class="day" id="d2026-12-14" role="tabpanel" aria-labelledby="t2026-12-14"><nav class="mast" aria-label="12월 14일 (월) 도판 목록"><ol class="index"><li><a href="#d2026-12-14-p1"><span class="tag">1</span><span class="nm">Claude Code 2.1.346: 샌드박스에서 git 저장소를 받고, worktree 삭제 버그를 고쳤다</span><span class="ol">샌드박스 clone 허용, 큰 MCP 결과는 파일로<span class="when">12월 11일</span></span></a></li><li><a href="#d2026-12-14-p2"><span class="tag">2</span><span class="nm">OpenAI GPT-6.3 Astra: 소리와 영상을 직접 읽고, 하루 넘게 혼자 일하는 지속 모드가 생겼다</span><span class="ol">영상 · 소리 직접 이해, Codex 지속 모드<span class="when">12월 11일</span></span></a></li><li><a href="#d2026-12-14-p3"><span class="tag">3</span><span class="nm">Anthropic 보안 책임자 「AI 공격도 막는 법은 새것이 아니다」, 지금 할 여섯 가지</span><span class="ol">노출 줄이기, 패스키, 상시 권한 끊기<span class="when">12월 11일</span></span></a></li></ol><h2 class="index-part">실무 가이드</h2><ol class="index"><li><a href="#d2026-12-14-p4"><span class="tag">4</span><span class="nm">Gemini 4 Neon이 PC를 최적화했다는 후기, 「진단 먼저, 승인 뒤 변경」 프롬프트로 쓰는 법</span><span class="ol">시스템 설정을 에이전트에 맡기기 전에 묻는 법</span></a></li></ol></nav><main><article class="plate" id="d2026-12-14-p1"><header><span class="tag">1</span><h2>Claude Code 2.1.346: 샌드박스에서 git 저장소를 받고, worktree 삭제 버그를 고쳤다</h2></header><div class="cols"><div class="main"><p class="lead">Claude Code 2.1.346이 12월 11일 나왔다. 바뀐 항목 83개 중 <strong>58개</strong>가 버그 수정이다.</p><figure class="specimen"><img src="https://opengraph.githubassets.com/1/anthropics/claude-code" alt="Claude Code 2.1.346: 샌드박스에서 git 저장소를 받고, worktree 삭제 버그를 고쳤다 미리보기 이미지" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>출처 미리보기 · opengraph.githubassets.com</figcaption></figure><p>macOS 샌드박스에 <code>sandbox.allowNewRepositories</code>가 생겼다. 켜면 샌드박스 명령이 프로젝트 안에서 <strong>git 저장소</strong>를 받거나 만든다.</p><p><code>claude agents</code>에서 세션을 지우면 다른 세션의 <strong>worktree</strong>도 지워졌다. 그 worktree의 커밋 안 한 변경도 함께 사라졌다.</p><p>데이터를 잃던 이 버그를 고쳤다. 이제는 쓰는 세션이 있으면 <strong>남긴다</strong>.</p><p>백그라운드 MCP 도구 결과가 5만 자를 넘으면 <strong>파일로</strong> 저장한다. 컨텍스트를 덜 쓰기 위해서다.</p><p><code>claude mcp get</code>은 토큰 같은 비밀 값을 <strong>가린다</strong>. 그 값을 읽던 스크립트는 <code>[REDACTED]</code>를 받는다.</p><p>샌드박스는 Claude Code 자신의 프로그램을 <strong>읽기 전용</strong>으로 둔다. 프로젝트가 Agent SDK를 깐다면 <code>npm ci</code>는 샌드박스 밖에서 돌린다.</p><h3>그래서 무엇을 하나</h3><p>Mac 샌드박스에서 clone이 막혔다면 <code>sandbox.allowNewRepositories</code>를 켠다.</p><ul class="steps"><li><code>claude mcp get</code> 출력을 읽는 스크립트는 <code>[REDACTED]</code>를 받아도 도는지 본다.</li><li>프로젝트가 Agent SDK를 깐다면 <code>npm ci</code>를 샌드박스 밖에서 돌린다.</li></ul></div><aside class="rail"><p class="cls">출시 · 업데이트</p><p class="when">원문 12월 11일</p><p class="claim official">공식 발표</p><ul><li><a href="https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md">github.com/anthropics/claude-code/blob/main/CHANGELOG.md</a></li><li><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.346">github.com/anthropics/claude-code/releases/tag/v2.1.346</a></li></ul></aside></div></article><article class="plate" id="d2026-12-14-p2"><header><span class="tag">2</span><h2>OpenAI GPT-6.3 Astra: 소리와 영상을 직접 읽고, 하루 넘게 혼자 일하는 지속 모드가 생겼다</h2></header><div class="cols"><div class="main"><p class="lead">OpenAI가 12월 11일 GPT-6.3 Astra를 냈다. 소리와 영상을 <strong>직접</strong> 읽는 첫 Astra다.</p><figure class="specimen"><img src="https://cdn.openai.com/mdx-assets/53ee3208-92f2-4220-bf6a-045fcc4ed950/d04bac52-f7d9-4cdb-8046-d4de651ee1ea.318c52cd.jpg" alt="OpenAI GPT-6.3 Astra: 소리와 영상을 직접 읽고, 하루 넘게 혼자 일하는 지속 모드가 생겼다 미리보기 이미지" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>출처 미리보기 · cdn.openai.com</figcaption></figure><p>코딩 에이전트 시험(Terminal-Bench 4.1)에서 67.3%를 받았다. Fable 5.2의 65.8%보다 <strong>조금</strong> 높다.</p><p>작업당 비용은 $4.40, Fable 5.2는 $49.98이다. 모두 <strong>OpenAI 자체</strong> 측정이다.</p><p>전에는 녹음을 받아쓰고, 영상은 장면을 잘라 읽었다. 이제는 소리를 <strong>토큰</strong>으로 받아 말투와 배경음까지 잡는다.</p><p>새 <strong>지속 모드</strong>는 요청 하나에 몇 시간씩 혼자 일한다. 때로는 하루를 넘긴다.</p><p>ChatGPT Plus · Pro · Business 사용량은 이전 판의 <strong>3배</strong>다. API 가격은 입력 $8, 출력 $40으로 그대로다.</p><p>Simon Willison은 ChatGPT 메모리를 짚었다. 묻지 않은 <strong>개인 맥락</strong>이 대화에 몰래 들어갔다.</p><h3>그래서 무엇을 하나</h3><p>버그가 나는 화면 녹화를 Astra에 넣고 원인을 물어본다. 같은 일을 Claude에는 캡처 몇 장으로 맡겨 답을 견준다.</p><ul class="steps"><li>ChatGPT나 Codex에 영상 · 녹음 파일을 그대로 넣고 질문한다.</li><li>ChatGPT 메모리를 쓰고 있다면 저장된 내용을 먼저 확인한다.</li></ul></div><aside class="rail"><p class="cls">출시 · 업데이트</p><p class="when">원문 12월 11일</p><p class="claim official">공식 발표</p><ul><li><a href="https://openai.com/index/introducing-gpt-6-3-astra">openai.com/index/introducing-gpt-6-3-astra</a></li><li><a href="https://simonwillison.net/2026/Dec/13/astra-is-a-beast/">simonwillison.net/2026/Dec/13/astra-is-a-beast</a></li><li><a href="https://simonwillison.net/2026/Dec/11/gpt-63-astra/">simonwillison.net/2026/Dec/11/gpt-63-astra</a></li></ul></aside></div></article><article class="plate" id="d2026-12-14-p3"><header><span class="tag">3</span><h2>Anthropic 보안 책임자 「AI 공격도 막는 법은 새것이 아니다」, 지금 할 여섯 가지</h2></header><div class="cols"><div class="main"><p class="lead"><span class="prov">의견 · 칼럼</span>Anthropic이 12월 11일 방어자용 연재 첫 글을 냈다. 주장은 하나, AI는 길게 보면 <strong>방어 편</strong>이다.</p><figure class="specimen"><img src="https://assets.claude.com/82dd60222408c011206142a9cde8015608e4407e.png?w=2400&amp;h=1260&amp;fit=crop" alt="Anthropic 보안 책임자 「AI 공격도 막는 법은 새것이 아니다」, 지금 할 여섯 가지 미리보기 이미지" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>출처 미리보기 · assets.claude.com</figcaption></figure><p>뚫린 곳은 대개 오래된 약점이었다. 올가을 AI 침입 다수가 <strong>이미 고칠 도구</strong>가 있는 약점을 썼다.</p><p>첫째는 인터넷 노출 줄이기다. 잊힌 서버와 관리 화면을 AI 에이전트가 <strong>한꺼번에</strong> 훑기 때문이다.</p><p>둘째는 인터넷에 열린 시스템부터 패치하기다. 침해의 <strong>31%</strong>가 알려진 취약점에서 시작했다(Verizon).</p><p>셋째는 패스키나 보안 키다. 문자 · 전화 인증은 끄고, 계정 <strong>재설정</strong>도 확인 절차를 거친다.</p><p>넷째는 앱과 키의 상시 권한 끊기다. 오래된 키는 바꾸고 <strong>짧게 사는 토큰</strong>으로 옮긴다.</p><p>다섯째는 모든 기기에 EDR(침입 탐지 · 대응 도구)이다. 여섯째는 로그를 모아 <strong>에이전트</strong>가 읽게 하는 것이다.</p><h3>그래서 무엇을 하나</h3><p>GitHub · 클라우드 계정을 패스키로 바꾸고 문자 인증을 끈다. 설명할 수 없는 토큰과 오래된 키를 지운다.</p><ul class="steps"><li>GitHub의 개인 토큰과 연결된 앱 목록을 열어 안 쓰는 것을 지운다.</li><li>에이전트에게 로그를 읽힐 땐 따로 만든 읽기 전용 계정으로 붙인다.</li></ul></div><aside class="rail"><p class="cls">실무 · 관점</p><p class="when">원문 12월 11일</p><p class="claim opinion">의견 · 칼럼</p><ul><li><a href="https://claude.com/resources/articles/giving-defenders-the-advantage-in-the-ai-transition">claude.com/resources/articles/giving-defenders-the-advantage</a></li></ul></aside></div></article><header class="part" id="d2026-12-14-guides"><h2>실무 가이드</h2><p>이번 주 직접 해 볼 만한 것. 설치부터 실습, 막힐 때까지.</p></header><article class="plate" id="d2026-12-14-p4"><header><span class="tag">4</span><h2>Gemini 4 Neon이 PC를 최적화했다는 후기, 「진단 먼저, 승인 뒤 변경」 프롬프트로 쓰는 법</h2></header><div class="cols"><div class="main"><figure class="specimen"><img src="https://pbs.twimg.com/profile_images/2114727366660694016/sEFYzgxz_400x400.jpg" alt="Gemini 4 Neon이 PC를 최적화했다는 후기, 「진단 먼저, 승인 뒤 변경」 프롬프트로 쓰는 법 미리보기 이미지" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>출처 미리보기 · pbs.twimg.com</figcaption></figure><p class="summary">「Gemini 4 Neon으로 최적화했더니 PC가 신이 됐다.」 12월 7일 일본 사용자의 X 글이다.
+
+조회는 <strong>292만</strong>, 좋아요는 2만 4천을 넘었다. 다음 날 영어로 옮긴 글도 돌았다.
+
+효과로 든 것은 인터넷 속도, 마우스 반응, 브라우저 메모리다. 모두 <strong>개인 체감</strong>이고 잰 수치는 없다.
+
+눈여겨볼 것은 프롬프트의 짜임이다. 처음엔 <strong>읽기만</strong> 하고, 바꾸기 전에 반드시 승인을 받게 한다.
+
+원 프롬프트는 Windows용이다. 그래도 짜임은 에이전트가 <strong>시스템 설정</strong>을 건드리는 모든 일에 통한다.</p><h3>설치 · 설정</h3><ol class="steps"><li>진단 범위를 먼저 적는다. 원 프롬프트는 PC 상태 · 통신 · 브라우저 · 입력 · 자동 실행 · 저장 공간 6개를 봤다.</li><li>보안 기능과 업데이트는 끄지 말라고 적는다.</li><li>개인 데이터 · 로그인 정보 · 쿠키는 지우지 말라고 적는다.</li><li>바꾸기 전에 백업과 복원 스크립트를 만들게 한다.</li><li>네트워크 설정은 연결이 끊기면 저절로 되돌리게 한다.</li><li>진단 결과는 「위험 없음 · 확인 필요 · 손으로 할 것」 세 칸으로 받는다.</li><li>적용한 뒤에는 같은 조건에서 전후 수치를 비교하게 한다.</li></ol><h3>실습</h3><p>저장 공간 정리 하나를 「진단만 먼저」 방식으로 에이전트에게 맡겨 본다.</p><ol class="steps"><li>바꿀 대상을 하나만 정한다. 예: 저장 공간.</li><li>아래 첫 프롬프트를 붙여 넣고 진단 결과만 받는다.</li><li>세 칸 중 「위험 없음」 칸에서 항목을 골라 번호로 승인한다.</li><li>적용 전에 백업 파일과 되돌리는 방법이 어디 있는지 확인한다.</li><li>적용 뒤 같은 방식으로 다시 재서 전후를 비교한다.</li></ol><figure class="diagram"><pre class="mermaid">flowchart TD
+  A[읽기 전용 진단] --&gt; B[세 칸 제안 목록]
+  B --&gt; C{내 승인}
+  C --&gt; D[백업 · 복원 준비]
+  D --&gt; E[승인한 것만 적용]
+  E --&gt; F[전후 수치 비교]</pre></figure><h3>바로 쓰는 프롬프트</h3><p class="plabel">진단만 받기</p><div class="cmd"><pre class="prompt"><code>내 컴퓨터의 &lt;저장 공간 / 네트워크 / 시작 프로그램&gt;을 진단해 줘. 처음에는 읽기만 하고 아무것도 바꾸지 마. 결과는 「위험 없음 · 확인 필요 · 손으로 할 것」 세 칸으로 나눠 보여 주고, 내 승인을 기다려.</code></pre><button type="button" class="copy">복사</button></div><p class="plabel">승인한 것만 적용</p><div class="cmd"><pre class="prompt"><code>방금 목록에서 &lt;항목 번호&gt;만 적용해 줘. 적용 전에 지금 설정을 백업하고, 되돌리는 방법을 먼저 보여 줘. 보안 기능 · 업데이트 · 로그인 정보 · 쿠키는 건드리지 마.</code></pre><button type="button" class="copy">복사</button></div><p class="plabel">전후 비교와 되돌리기</p><div class="cmd"><pre class="prompt"><code>적용 전과 같은 조건으로 다시 재서 전후를 표로 비교해 줘. 나아지지 않은 항목은 &lt;원래대로 되돌리고&gt;, 무엇을 되돌렸는지 목록으로 남겨 줘.</code></pre><button type="button" class="copy">복사</button></div><p class="caution"><strong>주의.</strong> 에이전트가 네트워크 · 전원 · 시작 프로그램 같은 <strong>시스템 설정</strong>을 바꾸게 된다. 실행 전에 백업이나 복원 지점을 꼭 만든다.
+
+원작자도 BIOS를 건드리는 최적화는 <strong>위험</strong>해서 프롬프트에서 뺐다고 밝혔다. 회사 컴퓨터는 IT 정책을 먼저 따른다.
+
+「빨라졌다」는 측정 근거가 없는 <strong>개인 후기</strong>다. 원 프롬프트 전문은 출처 글에서 확인한다.</p></div><aside class="rail"><p class="cls">실무 가이드</p><dl class="who"><dt>이런 분께</dt><dd>에이전트에게 내 컴퓨터 설정까지 맡겨 보고 싶은 분께.</dd><dt>읽고 나면</dt><dd>에이전트가 무엇을 바꿀지 먼저 보고, 되돌릴 길을 쥔 채 맡긴다.</dd></dl><ul><li><a href="https://x.com/studio_yebisu/status/2129865272408604831">x.com/studio_yebisu/status/2129865272408604831</a></li><li><a href="https://x.com/ethan11O1/status/2130361781084369282">x.com/ethan11O1/status/2130361781084369282</a></li></ul></aside></div></article></main></section>
+<footer class="memo"><h2>수집 메모</h2><ul><li>출처 오류: Anthropic News: IncompleteRead(274456 bytes read)</li><li>출처 오류: changelog: &lt;urlopen error [Errno 51] Network is unreachable&gt;</li><li>출처 오류: github trending: &lt;urlopen error [Errno 8] nodename nor servname provided, or not known&gt;</li><li>출처 오류: star risers: &lt;urlopen error [Errno 8] nodename nor servname provided, or not known&gt;</li><li>출처 오류: hn: &lt;urlopen error [Errno 8] nodename nor servname provided, or not known&gt;</li><li>출처 오류: show hn: &lt;urlopen error [Errno 8] nodename nor servname provided, or not known&gt;</li><li>스킬 순위 데이터: Best Skills (https://github.com/LinklyAI/best-skills) by @BlueeonY — CC BY 4.0</li><li>그림은 각 출처의 공개 미리보기 이미지(Open Graph)다. 막대 그림은 skills.sh 주간 설치 수로 그렸다.</li><li>&#x27;검증&#x27;은 설치 명령이 공식 문서 · README 본문에 글자 그대로 있는지 확인했다는 뜻이다. 실행해 본 것은 아니다.</li></ul></footer>
+<script>
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function show(t,focus){tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;
+  document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});if(focus)t.focus();dispatchEvent(new Event('daychange'));}
+if(tabs.length){  // 주소의 #도판이 든 날을 연다. 없으면 가장 최근 날
+  const h=decodeURIComponent(location.hash.slice(1)),sec=h&&document.getElementById(h)?.closest('.day');
+  show(sec?tabs.find(t=>t.getAttribute('aria-controls')===sec.id):tabs[0]);
+  tabs.forEach((t,i)=>{t.addEventListener('click',()=>{show(t);history.replaceState(null,'','#'+t.getAttribute('aria-controls'));});
+    t.addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k)show(tabs[(i+k+tabs.length)%tabs.length],true);});});
+}
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(b.previousElementSibling.innerText);b.textContent='복사됨';}
+  catch(e){b.textContent='복사 안 됨';}
+  setTimeout(()=>b.textContent='복사',1600);}));
+document.documentElement.classList.add('js');
+document.querySelectorAll('.cards').forEach(c=>{const tr=c.querySelector('.track'),go=d=>tr.scrollBy({left:d*tr.clientWidth*.9,behavior:'smooth'});
+  c.querySelector('.cprev').addEventListener('click',()=>go(-1));c.querySelector('.cnext').addEventListener('click',()=>go(1));
+  tr.addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();go(k);}});});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target);}}),{threshold:.5});
+document.querySelectorAll('.chart').forEach(c=>io.observe(c));
+</script>
+<script type="module">
+if(document.querySelector('.mermaid')){
+  const dark=matchMedia('(prefers-color-scheme: dark)').matches;
+  try{const m=(await import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs')).default;
+    m.initialize({startOnLoad:false,theme:'base',flowchart:{useMaxWidth:false},themeVariables:{edgeLabelBackground:dark?'#1B201C':'#FBFCF9',fontFamily:'Pretendard, Noto Sans KR, sans-serif',fontSize:'14px',
+      primaryColor:dark?'#232A25':'#FBFCF9',primaryBorderColor:dark?'#DDE3DC':'#1D241F',primaryTextColor:dark?'#EEF1EC':'#1D241F',
+      lineColor:dark?'#AEB8AF':'#3E4A42',secondaryColor:dark?'#232A25':'#E6EAE3',tertiaryColor:dark?'#161A17':'#F1F3EE'}});
+    // 숨은 탭 안의 그림은 크기를 못 재서 깨진다 — 보이는 것만 그리고, 탭을 열 때 마저 그린다
+    const run=()=>m.run({nodes:[...document.querySelectorAll('.mermaid:not([data-processed])')].filter(e=>e.offsetParent)});
+    await run();addEventListener('daychange',run);}catch(e){document.documentElement.classList.add('no-mermaid');}
+}
+</script></body></html>
