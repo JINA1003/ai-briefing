@@ -1,0 +1,286 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>트렌드 + AI 종합 — 12월 18일 (금)</title><style>/* 주간 보고서 — 도감(field guide) 도판. 방향: ../.impeccable/surfaces/02-report-css.md */
+:root {
+  --paper: #F1F3EE; --sheet: #FBFCF9; --ink: #1D241F; --ink-2: #3E4A42; --ink-3: #5E6A61;
+  --rule: #CBD2CA; --tag: #E9C64B; --tag-ink: #1D241F; --link: #1F5E7A;
+  --code-bg: #E6EAE3;
+  --sans: "Pretendard Variable", "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", "D2Coding", Menlo, Consolas, monospace;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #151916; --sheet: #1B201C; --ink: #EEF1EC; --ink-2: #C9D1C8; --ink-3: #9AA59C;
+    --rule: #333C35; --link: #8CC4DB; --code-bg: #232A25;
+  }
+}
+
+* { box-sizing: border-box; }
+html { background: var(--paper); scrollbar-color: var(--ink-3) var(--paper); }
+body {
+  margin: 0; color: var(--ink); font: 400 17px/1.8 var(--sans);
+  word-break: keep-all; overflow-wrap: anywhere; text-align: left;
+  -webkit-font-smoothing: antialiased; caret-color: var(--tag);
+}
+::selection { background: var(--tag); color: var(--tag-ink); }
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: .22em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+code { font: 500 .88em/1.5 var(--mono); }
+strong { font-weight: 700; }
+
+/* 표제 — 도감의 속표지 */
+.mast { max-width: 76rem; margin: 0 auto; padding: 4.5rem 2rem 3rem; }
+.mast h1 { font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1.1; letter-spacing: -0.035em; font-weight: 800; margin: 0 0 .6rem; }
+.dateline { margin: 0 0 1.8rem; font-weight: 700; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.lede { font-size: 1.22rem; line-height: 1.7; color: var(--ink-2); max-width: 44rem; margin: 0 0 3rem; }
+
+/* 도판 목록 */
+.index { list-style: none; margin: 0; padding: .3rem 0 0; border-top: 1.5px solid var(--ink); max-width: 56rem; }
+.index a { display: grid; grid-template-columns: 2.6rem minmax(0, 1.5fr) minmax(0, 1fr); gap: 1rem; align-items: baseline;
+  padding: .85rem .25rem; border-bottom: 1px solid var(--rule); color: inherit; text-decoration: none; }
+.index a:hover .nm { text-decoration: underline; text-underline-offset: .22em; }
+.index .nm { font-weight: 700; }
+.index .ol { color: var(--ink-3); font-size: .95rem; }
+.index .when { margin-left: .6em; font-variant-numeric: tabular-nums; color: var(--ink-2); font-weight: 700; }
+.rail .when { font-weight: 700; color: var(--ink); }
+
+/* 날짜 탭 — 매일 판은 한 주 한 페이지, 날마다 탭 하나 */
+.tabs { display: flex; flex-wrap: wrap; gap: .25rem 1rem; border-bottom: 1.5px solid var(--ink); }
+.tabs button { font: 700 1.05rem/1.3 var(--sans); color: var(--ink-3); background: none; border: 0; border-bottom: 3px solid transparent;
+  margin-bottom: -1.5px; padding: .7rem .1rem; cursor: pointer; }
+.tabs button:hover { color: var(--ink); }
+.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+.tabs button span { font-weight: 400; font-variant-numeric: tabular-nums; }
+.day > .mast { padding-top: 2.5rem; padding-bottom: 2rem; }
+
+/* 도판 번호표 — 노란 표지는 여기와 식별 포인트에만 쓴다 */
+.tag { display: inline-grid; place-items: center; min-width: 1.9rem; height: 1.9rem; padding: 0 .4rem;
+  background: var(--tag); color: var(--tag-ink); font: 800 .95rem/1 var(--sans); font-variant-numeric: tabular-nums; border-radius: 2px; }
+
+/* 도판 */
+main { max-width: 76rem; margin: 0 auto; padding: 0 2rem; }
+.plate { padding: 4.5rem 0 3.5rem; border-top: 1.5px solid var(--ink); scroll-margin-top: 1rem; }
+.plate > header { display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem; }
+.plate h2 { font-size: clamp(1.6rem, 2.8vw, 2.2rem); line-height: 1.25; letter-spacing: -0.02em; font-weight: 800; margin: 0; }
+.cols { display: grid; grid-template-columns: minmax(0, 42rem) minmax(13rem, 17rem); gap: 4rem; }
+.main h3 { font-size: 1.3rem; font-weight: 800; letter-spacing: -0.01em; margin: 2.4rem 0 .5rem; }
+.main p { margin: 0 0 1rem; }
+.summary { font-size: 1.08rem; }
+.summary.external, .summary.opinion { color: var(--ink-3); }
+.prov { font-weight: 700; color: var(--ink); margin-right: .5em; }
+
+/* 표본 사진 */
+.specimen { margin: 0 0 2rem; }
+.specimen img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover;
+  background: var(--code-bg); border: 1px solid var(--rule); border-radius: 3px; }
+figcaption { font-size: .8rem; color: var(--ink-3); margin-top: .5rem; }
+
+/* 식별 포인트 — 주간 설치 막대 */
+.chart { margin: 1.4rem 0 .4rem; }
+.chart svg { width: 100%; height: auto; display: block; }
+.chart .mark { stroke-dasharray: 200; stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .chart:not(.seen) .mark { stroke-dashoffset: 200; }
+  .chart .mark { transition: stroke-dashoffset 900ms cubic-bezier(.16, 1, .3, 1); }
+  .chart:not(.seen) .lab { opacity: 0; }
+  .chart .lab { transition: opacity 500ms 500ms ease-out; }
+}
+
+/* 설치 명령 */
+.cmd { position: relative; }
+pre { margin: 0 0 1rem; padding: 1rem 1.1rem; background: var(--code-bg); border-radius: 4px; overflow-x: auto; }
+pre code { font-size: .9rem; white-space: pre-wrap; word-break: normal; overflow-wrap: anywhere; }
+.prompt code { font-family: var(--sans); }
+.cmd pre { padding-right: 5rem; }
+.copy { position: absolute; top: .55rem; right: .55rem; font: 700 .82rem/1 var(--sans); color: var(--ink);
+  background: var(--sheet); border: 1px solid var(--rule); border-radius: 3px; padding: .5rem .7rem; cursor: pointer; }
+.copy:hover { border-color: var(--ink-3); }
+.copy:active { transform: translateY(1px); }
+.prompt { background: transparent; border: 1px dashed var(--rule); }
+
+.steps { margin: 0 0 1rem; padding-left: 1.4rem; }
+.steps li { margin-bottom: .45rem; padding-left: .2rem; }
+.steps li::marker { font-weight: 800; color: var(--ink-3); }
+.caution { margin-top: 1.6rem !important; padding-top: 1rem; border-top: 1px solid var(--rule); color: var(--ink-2); font-size: .95rem; }
+
+/* 다이어그램 */
+.diagram { margin: 1.8rem 0; padding: 1.4rem 1rem; background: var(--sheet); border: 1px solid var(--rule); border-radius: 4px; overflow-x: auto; }
+.diagram pre.mermaid { background: none; margin: 0; padding: 0; text-align: center; font: 500 .85rem/1.5 var(--mono); color: var(--ink-3); }
+.diagram svg { display: block; margin: 0 auto; max-width: none; height: auto; }
+.diagram pre.mermaid:not([data-processed]) { visibility: hidden; }
+.no-mermaid .diagram { display: none; }
+
+/* 여백 난 — 숫자와 출처 */
+.rail { font-size: .88rem; line-height: 1.6; color: var(--ink-2); padding-top: .3rem; }
+.rail > * { margin: 0 0 1.1rem; }
+.rail .cls { font-weight: 800; color: var(--ink); font-size: .95rem; }
+.rail dl { display: grid; grid-template-columns: auto 1fr; gap: .35rem 1rem; padding: .9rem 0; border-block: 1px solid var(--rule); }
+.rail dt { color: var(--ink-3); }
+.rail dd { margin: 0; text-align: right; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.rail .claim.external, .rail .claim.opinion { display: inline-block; padding: .1rem .5rem; border: 1px solid var(--ink-3); border-radius: 2px; }
+.rail .claim.official { font-weight: 700; color: var(--ink); }
+.rail .vf { color: var(--ink-3); }
+.rail ul { list-style: none; padding: 0; }
+.rail li { margin-bottom: .4rem; }
+.rail a { overflow-wrap: anywhere; }
+
+/* 실무 가이드 */
+.part { padding: 5rem 0 1rem; border-top: 3px solid var(--ink); }
+.part h2 { font-size: clamp(2rem, 3.6vw, 2.8rem); line-height: 1.15; letter-spacing: -0.03em; font-weight: 800; margin: 0 0 .6rem; }
+.part p { margin: 0; color: var(--ink-2); font-size: 1.08rem; }
+.index-part { font-size: 1.3rem; font-weight: 800; margin: 2.4rem 0 .8rem; }
+.plabel { font-weight: 700; margin: 1.4rem 0 .4rem !important; }
+.trouble { margin: 0 0 1rem; }
+.trouble dt { font-weight: 700; margin-top: 1rem; }
+.trouble dd { margin: .2rem 0 0; color: var(--ink-2); }
+.rail .who { display: block; }
+.rail .who dd { text-align: left; font-weight: 400; color: var(--ink-2); margin-bottom: .6rem; }
+
+/* 수집 메모 */
+.memo { max-width: 72rem; margin: 2rem auto 0; padding: 2.5rem 0 5rem; border-top: 1.5px solid var(--ink); color: var(--ink-3); font-size: .88rem; }
+.memo h2 { font-size: 1.6rem; color: var(--ink); margin: 0 0 .8rem; }
+.memo ul { padding-left: 1.1rem; max-width: 52rem; }
+
+@media (max-width: 860px) {
+  body { font-size: 16px; }
+  .mast { padding: 2.6rem 1.25rem 2rem; }
+  main { padding-left: 1.25rem; padding-right: 1.25rem; }
+  .memo { margin-inline: 1.25rem; }
+  .cols { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
+  .rail { border-top: 1px solid var(--rule); padding-top: 1.2rem; }
+  .index a { grid-template-columns: 2.4rem 1fr; }
+  .index .ol { grid-column: 2; }
+  .plate { padding-top: 3rem; }
+}
+@media print {
+  .copy, .tabs { display: none; }
+  .day[hidden] { display: block; }
+  .chart .mark { stroke-dashoffset: 0 !important; }
+  .chart .lab { opacity: 1 !important; }
+  .plate { break-before: page; }
+}
+
+/* 넘겨 보는 카드 — 머리 항목 위. JS가 없으면 세로 목록 */
+.cards { margin: 0 0 2.4rem; }
+.track { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; }
+.card { position: relative; background: var(--ink); color: var(--sheet); border-radius: 4px; padding: 2.2rem 1.6rem 1.4rem;
+  display: flex; flex-direction: column; justify-content: flex-start; min-height: 12rem; }
+.card .cno { position: absolute; top: .9rem; left: 1.1rem; font: 800 .8rem/1 var(--sans); color: var(--tag); font-variant-numeric: tabular-nums; }
+.card .big { font-size: clamp(1.35rem, 2.6vw, 1.75rem); line-height: 1.4; font-weight: 800; letter-spacing: -0.02em; margin: 0; }
+.card .txt { margin: .8rem 0 0; color: var(--sheet); opacity: .82; font-size: 1rem; }
+.card .src { margin: auto 0 0; padding-top: 1.2rem; font-size: .78rem; color: var(--sheet); opacity: .6; }
+.cctl { display: none; }
+.js .track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; gap: .8rem; }
+.js .track::-webkit-scrollbar { display: none; }
+.js .card { flex: 0 0 min(86%, 26rem); aspect-ratio: 4 / 5; min-height: 0; scroll-snap-align: start; }
+.js .cctl { display: flex; gap: .5rem; margin-top: .7rem; }
+.cctl button { font: 700 1rem/1 var(--sans); color: var(--ink); background: var(--sheet); border: 1.5px solid var(--ink);
+  border-radius: 2px; width: 2.6rem; height: 2.2rem; cursor: pointer; }
+.cctl button:hover { background: var(--ink); color: var(--sheet); }
+@media (prefers-reduced-motion: reduce) { .js .track { scroll-behavior: auto; } }
+
+/* 가독성 — 첫 단락은 갈고리로 크게, 본문은 짧은 줄 */
+.lead { font-size: 1.3rem; line-height: 1.6; font-weight: 700; letter-spacing: -0.01em; color: var(--ink); margin: 0 0 1.6rem; max-width: 36rem; }
+.lead .prov { display: block; font-size: .8rem; font-weight: 700; color: var(--ink-3); margin: 0 0 .4rem; }
+.main > p { max-width: 36rem; margin-bottom: 1.25rem; }
+.main p strong { font-weight: 800; color: var(--ink); }
+
+/* 카드 그림 — 막대 · 흐름 · 출처 그림. 먹 바탕 위라 선 · 글자는 바탕색, 강조는 노랑 */
+.cvis { margin: .6rem 0 1rem; }
+.cvis svg { display: block; width: 100%; height: auto; overflow: visible; }
+.cvis.img img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 3px; }
+.cvis .vl, .cvis .fl { font: 600 12px/1 var(--sans); fill: var(--sheet); }
+.cvis .vv { font: 800 13px/1 var(--sans); fill: var(--sheet); font-variant-numeric: tabular-nums; }
+.cvis .vb { fill: var(--sheet); opacity: .45; }
+.cvis .fb { fill: none; stroke: var(--sheet); stroke-width: 1.2; opacity: .7; }
+.cvis .fa { fill: none; stroke: var(--sheet); stroke-width: 1.4; }
+.cvis .acc { fill: var(--tag); opacity: 1; }
+.cvis .vv.acc { fill: var(--tag); }
+.cvis .fl.acc { fill: var(--tag-ink); font-weight: 800; }
+.cvis .fb.acc { fill: var(--tag); }
+.cvis .fb.acc { stroke: var(--tag); opacity: 1; }
+.vcap { margin: -.4rem 0 .8rem; font-size: .78rem; line-height: 1.5; color: var(--sheet); opacity: .7; }
+.js .card { aspect-ratio: auto; min-height: 28rem; }
+.cvis .fl.acc { fill: var(--tag-ink); font-weight: 800; }
+.cvis .fb.acc { fill: var(--tag); }
+
+/* 카드뉴스 — 그림이 카드 위쪽을 꽉 채우고, 첫 장은 그림 전체 표지 */
+.card .cvis.img { margin: -2.2rem -1.6rem 1.2rem; }
+.card .cvis.img img { aspect-ratio: 4 / 3; border-radius: 0; }
+.card .cvis:not(.img) { background: rgba(255,255,255,.06); padding: 1rem .9rem .6rem; border-radius: 3px; }
+.card .vcap { margin: -.6rem 0 1rem; font-size: .74rem; line-height: 1.5; color: var(--sheet); opacity: .65; }
+.card .cno { z-index: 1; }
+.card .cvis.img + .big, .card .cvis.img ~ .big { margin-top: 0; }
+.card.cover { justify-content: flex-end; color: #FBFCF9;
+  background: linear-gradient(to top, rgba(18,22,19,.96) 30%, rgba(18,22,19,.55) 62%, rgba(18,22,19,.1)), var(--bg) center / cover; }
+.card.cover .cno { background: rgba(18,22,19,.7); padding: .3rem .45rem; border-radius: 2px; }
+.card.cover .big { font-size: clamp(1.6rem, 3vw, 2.05rem); line-height: 1.3; }
+.card.cover .txt, .card.cover .src { color: #FBFCF9; }
+.card.cover .src { margin-top: 1rem; }
+.card .pt { margin: .7rem 0 0; font-weight: 800; color: var(--sheet); font-size: 1rem; line-height: 1.55; }
+.means { margin: 0 0 1rem; }
+.means h3 { margin-top: 0; }
+.means dl { display: grid; grid-template-columns: 5.5rem 1fr; gap: .5rem 1.2rem; margin: 0; }
+.means dt { font-weight: 800; color: var(--ink-3); }
+.means dd { margin: 0; font-weight: 600; }
+.card .vbig { margin: 0 0 .4rem; font: 800 clamp(2.4rem, 5vw, 3.2rem)/1.05 var(--sans); color: var(--tag); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.card .vbig span { display: block; margin-top: .3rem; font-size: .85rem; font-weight: 700; color: var(--sheet); opacity: .7; letter-spacing: 0; }
+.cvis.img img { object-position: top; }
+/* 도구 칸 — 이번 주 일어난 일이 제목, 도구 이름은 부제 · 돌려 본 결과 발췌(2026-11-27) */
+.plate header .sub { margin: .35rem 0 0; font-size: .95rem; font-weight: 700; color: var(--ink-3); }
+.cvis.code pre { margin: 0; padding: .9rem 1rem; background: rgba(255,255,255,.07); border-radius: 3px; overflow: hidden;
+  font: 12px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--sheet); white-space: pre-wrap; word-break: break-all; max-height: 15.5em; }
+.card .cvis.code { background: none; padding: 0; }
+</style></head><body>
+<header class="mast"><h1>트렌드 + AI 종합</h1><p class="dateline">2026년 12월 18일 금요일 · 6건</p><p class="lede">미국 4개 주가 Anthropic · OpenAI 등 AI 회사 9곳에 안전이 증명될 때까지 새 모델을 멈추라는 소송을 냈다. 같은 주 AI는 사람 화면을 직접 누르기 시작했고, 보험사 Allstate는 AI가 주도한 공격에 멈췄다.</p>
+<nav aria-label="도판 목록"><ol class="index"><li><a href="#p1"><span class="tag">1</span><span class="nm">미국 4개 주가 Anthropic · OpenAI 등 9곳을 고소했다, 「안전이 증명될 때까지 새 AI를 멈춰라」</span><span class="ol">주 정부가 법원에 최첨단 AI 개발을 멈춰 달라고 했다<span class="when">12월 16일</span></span></a></li><li><a href="#p2"><span class="tag">2</span><span class="nm">AI가 내 화면을 직접 누르기 시작했다, 한국은 Gemini 에이전트를 무료로 먼저 받았다</span><span class="ol">말로 시키면 AI가 클릭한다, 과제당 11분에서 2분으로<span class="when">12월 14일</span></span></a></li><li><a href="#p3"><span class="tag">3</span><span class="nm">Claude 에이전트가 두 달 만에 생물학 가설 수백 건을 냈다, Anthropic은 검증 연구비 1억 달러를 건다</span><span class="ol">AI가 낸 연구 가설을 과학자에게 넘긴다<span class="when">12월 17일</span></span></a></li><li><a href="#p4"><span class="tag">4</span><span class="nm">AI를 잘 쓰는 회사와 보통 회사의 격차가 8배로 벌어졌다, 개발자들은 「점점 멍청해진다」고 묻는다</span><span class="ol">회사는 에이전트에 더 맡기고, 사람은 감각을 걱정한다<span class="when">12월 15일</span></span></a></li><li><a href="#p5"><span class="tag">5</span><span class="nm">Mistral이 AI 칩 한 장에 도는 오픈 모델을 냈다, 사내 코딩 과제는 6%에서 77%로</span><span class="ol">회사 서버에 둘 만한 오픈 모델이 한 단계 올라왔다<span class="when">12월 17일</span></span></a></li></ol><h2 class="index-part">실무 가이드</h2><ol class="index"><li><a href="#p6"><span class="tag">6</span><span class="nm">Gemini 4 Neon이 PC를 최적화했다는 후기, 「진단 먼저, 승인 뒤 변경」 프롬프트로 쓰는 법</span><span class="ol">시스템 설정을 에이전트에 맡기기 전에 묻는 법</span></a></li></ol></nav></header>
+<main><article class="plate" id="p1"><header><span class="tag">1</span><h2>미국 4개 주가 Anthropic · OpenAI 등 9곳을 고소했다, 「안전이 증명될 때까지 새 AI를 멈춰라」</h2></header><div class="cards" role="region" aria-roledescription="carousel" aria-label="카드로 보기"><ol class="track" tabindex="0"><li class="card cover" aria-roledescription="slide" aria-label="1 / 6" style="--bg:url('https://d.techtimes.com/en/full/476667/ai.jpg')"><span class="cno">1 / 6</span><p class="big">법원이 다음 AI를 멈출 수 있을까?</p><p class="txt">미국 4개 주가 12월 16일 AI 회사 9곳을 고소했어요. 안전이 증명될 때까지 새 모델을 멈추라는 소송이에요.</p><p class="pt">AI 안전 문제가 처음으로 판사에게 넘어갔어요.</p><p class="src">CNBC 12월 16일</p></li><li class="card" aria-roledescription="slide" aria-label="2 / 6"><span class="cno">2 / 6</span><figure class="cvis img"><img src="img/a1s2.jpg" alt="피고는 미국 5곳, 중국 4곳" loading="lazy" decoding="async"></figure><p class="vcap">CBS News 2026-12-16</p><p class="big">피고는 미국 5곳, 중국 4곳</p><p class="txt">Anthropic · OpenAI · Google · Meta · SpaceX가 들어갔어요. Alibaba · DeepSeek · Moonshot · Z.ai도 이름이 올랐어요.</p><p class="pt">한 회사가 아니라 최첨단 개발 전체가 대상이에요.</p><p class="src">CBS News 12월 16일</p></li><li class="card" aria-roledescription="slide" aria-label="3 / 6"><span class="cno">3 / 6</span><figure class="cvis img"><img src="img/a1c3.jpg" alt="회사들이 말한 확률이 증거가 됐어요" loading="lazy" decoding="async"></figure><p class="big">회사들이 말한 확률이 증거가 됐어요</p><p class="txt">주들은 업계가 대참사 확률을 10~25%로 본다고 짚었어요. 그래서 이 경쟁을 「러시안룰렛」이라고 불렀어요.</p><p class="pt">위험을 경고한 쪽이 그 경고로 고소당했어요.</p><p class="src">CBS News, 로드아일랜드 법무장관 발표</p></li><li class="card" aria-roledescription="slide" aria-label="4 / 6"><span class="cno">4 / 6</span><figure class="cvis img"><img src="img/a1s4.jpg" alt="벌금 말고 멈춤을 요구해요" loading="lazy" decoding="async"></figure><p class="vcap">CNBC 2026-12-16</p><p class="big">벌금 말고 멈춤을 요구해요</p><p class="txt">주들은 돈을 요구하지 않았어요. 외부 감시인이 안전을 확인할 때까지 학습과 출시를 멈추라고 했어요.</p><p class="pt">돈이 아니라 출시 일정을 겨눈 소송이에요.</p><p class="src">CNBC 12월 16일</p></li><li class="card" aria-roledescription="slide" aria-label="5 / 6"><span class="cno">5 / 6</span><figure class="cvis img"><img src="img/a1s5.jpg" alt="지금 쓰는 AI는 대상이 아니에요" loading="lazy" decoding="async"></figure><p class="vcap">Tech Times 2026-12-17</p><p class="big">지금 쓰는 AI는 대상이 아니에요</p><p class="txt">널리 쓰이는 상용 모델은 막지 않겠다고 했어요. 긴급 가처분도 미국 회사 5곳의 다음 모델만 겨눠요.</p><p class="pt">ChatGPT · Claude는 오늘도 그대로예요.</p><p class="src">CNBC · Tech Times</p></li><li class="card" aria-roledescription="slide" aria-label="6 / 6"><span class="cno">6 / 6</span><figure class="cvis img"><img src="img/a1c6.jpg" alt="의회 대신 주가 먼저 나섰어요" loading="lazy" decoding="async"></figure><p class="big">의회 대신 주가 먼저 나섰어요</p><p class="txt">뉴멕시코 법무장관은 「연방의 리더십이 없으니 주가 나서야 한다」고 했어요. Anthropic은 주장엔 반대하지만 정부 감독은 지지했어요.</p><p class="pt">판사도, 심리 날짜도 아직 없어요.</p><p class="src">CNBC 12월 16일</p></li></ol><div class="cctl"><button type="button" class="cprev" aria-label="이전 카드">←</button><button type="button" class="cnext" aria-label="다음 카드">→</button></div></div><div class="cols"><div class="main"><section class="means"><h3>이 소식이 뜻하는 것</h3><dl><dt>원리</dt><dd>회사가 스스로 위험하다고 말하면, 그 말이 법정의 증거가 돼요.</dd><dt>해석</dt><dd>민주당 주 둘, 공화당 주 둘이 함께 냈어요. AI 안전이 당을 가리지 않아요.</dd><dt>아직 모름</dt><dd>판사도 심리 날짜도 아직 정해지지 않았어요.</dd></dl></section><h3>우리 팀에게는</h3><p>알아 둘 흐름이고, 지금 쓰는 Claude · ChatGPT는 소송 대상이 아니다.</p></div><aside class="rail"><p class="cls">머리기사</p><p class="when">원문 12월 16일</p><p class="claim external">외부 측정 · 보도</p><ul><li><a href="https://www.cnbc.com/2026/12/16/four-states-sue-anthropic-openai-meta-spacex-over-safety-concerns.html">cnbc.com/2026/12/16/four-states-sue-anthropic-openai-meta-sp</a></li><li><a href="https://www.cbsnews.com/news/states-sue-ai-companies-high-risk-ai-openai-anthropic-google/">cbsnews.com/news/states-sue-ai-companies-high-risk-ai-openai</a></li><li><a href="https://www.techtimes.com/articles/332684/20261217/state-attorneys-general-sue-five-us-ai-labs-emergency-motion-skips-four-chinese-developers.htm">techtimes.com/articles/332684/20261217/state-attorneys-gener</a></li></ul></aside></div></article><article class="plate" id="p2"><header><span class="tag">2</span><h2>AI가 내 화면을 직접 누르기 시작했다, 한국은 Gemini 에이전트를 무료로 먼저 받았다</h2></header><div class="cards" role="region" aria-roledescription="carousel" aria-label="카드로 보기"><ol class="track" tabindex="0"><li class="card cover" aria-roledescription="slide" aria-label="1 / 6" style="--bg:url('https://images.ctfassets.net/kftzwdyauwt9/6y5aYY5EyCijGgcWMLBTyH/741474c664d176a852c575a1244b08ef/meet-skydive-open-graph.png?w=1600&amp;h=900&amp;fit=fill')"><span class="cno">1 / 6</span><p class="big">AI가 내 마우스를 쥐어요</p><p class="txt">12월 14일 OpenAI와 Google이 컴퓨터를 대신 조작하는 AI를 냈어요. 말로 시키면 화면을 보고 누르고 입력해요.</p><p class="pt">AI가 답하는 쪽에서 직접 하는 쪽으로 옮겨 가요.</p><p class="src">OpenAI · Google 12월 14일</p></li><li class="card" aria-roledescription="slide" aria-label="2 / 6"><span class="cno">2 / 6</span><p class="vbig">2분<span>Skydive</span></p><figure class="cvis"><svg viewBox="0 0 320 76" role="img" aria-label=""><text x="0" y="23" class="vl">예전 방식</text><rect x="120" y="11" width="150" height="16" rx="2" class="vb"/><text x="276" y="23" class="vv">11분</text><text x="0" y="53" class="vl">Skydive</text><rect x="120" y="41" width="27" height="16" rx="2" class="vb acc"/><text x="153" y="53" class="vv acc">2분</text></svg></figure><p class="vcap">데스크톱 과제 하나에 걸린 시간(OpenAI 측정)</p><p class="big">같은 과제가 11분에서 2분으로</p><p class="txt">Skydive는 데스크톱 과제 하나를 2분 안팎에 끝냈어요. 예전 ChatGPT 컴퓨터 조작은 11분이 걸렸어요.</p><p class="pt">정확도는 비슷하고 속도만 5배 넘게 빨라졌어요.</p><p class="src">OpenAI, OSWorld 2.1</p></li><li class="card" aria-roledescription="slide" aria-label="3 / 6"><span class="cno">3 / 6</span><figure class="cvis img"><img src="img/a2f3.jpg" alt="스크린숏 대신 화면을 계속 봐요" loading="lazy" decoding="async"></figure><p class="big">스크린숏 대신 화면을 계속 봐요</p><p class="txt">예전엔 스크린숏을 찍어 보내고 답을 기다렸어요. Skydive는 화면 전체를 실시간 영상으로 계속 보내요.</p><p class="pt">기다림이 사라진 만큼 AI가 보는 것도 늘었어요.</p><p class="src">OpenAI 12월 14일</p></li><li class="card" aria-roledescription="slide" aria-label="4 / 6"><span class="cno">4 / 6</span><figure class="cvis img"><img src="img/a2s4.jpg" alt="한국도 처음부터 받은 Gemini 에이전트" loading="lazy" decoding="async"></figure><p class="vcap">Google 블로그 2026-12</p><p class="big">한국도 처음부터 받은 Gemini 에이전트</p><p class="txt">Google은 새 Gemini 에이전트를 미국 · 캐나다 · 호주 · 한국에 무료로 열었어요. 아침 브리핑, 메일 답장 초안, 일정 정리를 맡아요.</p><p class="pt">업체 전화와 Google Pay 결제는 아직 한국에서 안 돼요.</p><p class="src">Google 블로그</p></li><li class="card" aria-roledescription="slide" aria-label="5 / 6"><span class="cno">5 / 6</span><figure class="cvis img"><img src="img/a2c5.jpg" alt="되돌릴 수 없는 일 앞에선 멈춰요" loading="lazy" decoding="async"></figure><p class="big">되돌릴 수 없는 일 앞에선 멈춰요</p><p class="txt">메시지 전송 · 결제 · 영구 삭제 전에는 사람에게 확인을 받아요. Skydive는 마우스를 움직이면 바로 사람이 넘겨받아요.</p><p class="pt">위험한 동작만 사람이 승인하는 휴먼인더루프예요.</p><p class="src">OpenAI · Google</p></li><li class="card" aria-roledescription="slide" aria-label="6 / 6"><span class="cno">6 / 6</span><figure class="cvis img"><img src="img/a2s6.jpg" alt="공짜 대안은 화면을 더 챙겨야 해요" loading="lazy" decoding="async"></figure><p class="vcap">Opensky GitHub README</p><p class="big">공짜 대안은 화면을 더 챙겨야 해요</p><p class="txt">오픈소스 Opensky는 Mac · Windows · Linux에서 같은 일을 해요. 다만 Gemini Live를 쓰면 말하지 않을 때도 화면을 공유해요.</p><p class="pt">무엇을 보여 줄지는 결국 내가 정해요.</p><p class="src">Opensky README</p></li></ol><div class="cctl"><button type="button" class="cprev" aria-label="이전 카드">←</button><button type="button" class="cnext" aria-label="다음 카드">→</button></div></div><div class="cols"><div class="main"><section class="means"><h3>이 소식이 뜻하는 것</h3><dl><dt>원리</dt><dd>AI가 화면을 계속 볼수록 빨라지고, 그만큼 많이 보여 주게 돼요.</dd><dt>해석</dt><dd>Skydive는 화면 영상을 저장하지 않지만, 화면 요약은 남을 수 있다고 적었어요.</dd><dt>아직 모름</dt><dd>속도와 정확도 모두 회사가 직접 잰 값이에요.</dd></dl></section><h3>우리 팀에게는</h3><p>반복하는 클릭 작업 하나를 맡겨 보되, 민감한 창은 먼저 닫는다.</p><ul class="steps"><li>Gemini 앱 왼쪽 메뉴 맨 위의 Agent를 고른다.</li><li>Skydive는 마우스를 움직이면 바로 사람이 넘겨받는다.</li></ul></div><aside class="rail"><p class="cls">출시 · 업데이트</p><p class="when">원문 12월 14일</p><p class="claim official">공식 발표</p><ul><li><a href="https://openai.com/index/meet-skydive/">openai.com/index/meet-skydive</a></li><li><a href="https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/">blog.google/innovation-and-ai/products/gemini-app/new-gemini</a></li><li><a href="https://github.com/saadkamal/opensky">github.com/saadkamal/opensky</a></li><li><a href="https://api-docs.deepseek.com/updates/">api-docs.deepseek.com/updates</a></li></ul></aside></div></article><article class="plate" id="p3"><header><span class="tag">3</span><h2>Claude 에이전트가 두 달 만에 생물학 가설 수백 건을 냈다, Anthropic은 검증 연구비 1억 달러를 건다</h2></header><div class="cards" role="region" aria-roledescription="carousel" aria-label="카드로 보기"><ol class="track" tabindex="0"><li class="card cover" aria-roledescription="slide" aria-label="1 / 6" style="--bg:url('https://assets.claude.com/cf14c0d1a64956bd9e98ebce5e1789946ed4b72b.jpg')"><span class="cno">1 / 6</span><p class="big">AI가 과학자에게 숙제를 낸다면?</p><p class="txt">Anthropic이 12월 17일 생물학 추측 수백 건을 공개했어요. Claude 에이전트들이 찾은 연구 가설이에요.</p><p class="pt">검증할 과학자에게 연구비도 걸었어요.</p><p class="src">Anthropic 12월 17일</p></li><li class="card" aria-roledescription="slide" aria-label="2 / 6"><span class="cno">2 / 6</span><figure class="cvis img"><img src="img/a4s2.jpg" alt="두 달 만에 후보 수만 건" loading="lazy" decoding="async"></figure><p class="vcap">Anthropic Claude Conjectures 2026-12-17</p><p class="big">두 달 만에 후보 수만 건</p><p class="txt">에이전트 팀이 공개 유전체와 단백질 구조 데이터를 두 달 동안 뒤졌어요. 후보 발견이 수만 건 나왔어요.</p><p class="pt">사람이 못 할 넓이를 기계가 훑었어요.</p><p class="src">Anthropic 12월 17일</p></li><li class="card" aria-roledescription="slide" aria-label="3 / 6"><span class="cno">3 / 6</span><figure class="cvis img"><img src="img/a4c3.jpg" alt="세 글자 규칙에 도전하는 가설" loading="lazy" decoding="async"></figure><p class="big">세 글자 규칙에 도전하는 가설</p><p class="txt">생물은 유전 암호를 보통 세 글자씩 읽어요. 그런데 여덟 글자씩 읽는 암호가 있다는 추측이 목록에 올랐어요.</p><p class="pt">교과서 규칙에 질문을 던지는 수준이에요.</p><p class="src">Anthropic 12월 17일</p></li><li class="card" aria-roledescription="slide" aria-label="4 / 6"><span class="cno">4 / 6</span><figure class="cvis img"><img src="img/a4c4.jpg" alt="AI가 AI의 답을 먼저 검증해요" loading="lazy" decoding="async"></figure><p class="big">AI가 AI의 답을 먼저 검증해요</p><p class="txt">한 에이전트가 단서를 내면 다른 에이전트가 비판하고 재현해요. 살아남은 것만 과학자가 따져 묻고 다듬어요.</p><p class="pt">사람은 마지막 관문을 지켜요.</p><p class="src">Anthropic 12월 17일</p></li><li class="card" aria-roledescription="slide" aria-label="5 / 6"><span class="cno">5 / 6</span><figure class="cvis img"><img src="img/a4c5.jpg" alt="1년에 몇 개 나올 생각이 수백 개" loading="lazy" decoding="async"></figure><p class="big">1년에 몇 개 나올 생각이 수백 개</p><p class="txt">사내 과학자들은 이만한 생각이 보통 1년에 몇 개라고 했어요. 자체 실험에서는 4건이 예비 증거를 얻었어요.</p><p class="pt">이제 병목은 아이디어가 아니라 실험이에요.</p><p class="src">Anthropic 12월 17일</p></li><li class="card" aria-roledescription="slide" aria-label="6 / 6"><span class="cno">6 / 6</span><figure class="cvis img"><img src="img/a4s6.jpg" alt="검증에 최대 1억 달러를 걸어요" loading="lazy" decoding="async"></figure><p class="vcap">Hacker News 2026-12-17</p><p class="big">검증에 최대 1억 달러를 걸어요</p><p class="txt">대학 · 비영리 연구자가 추측 하나를 골라 신청해요. 과제마다 현금 12만 달러와 Claude 크레딧 10만 달러를 받아요.</p><p class="pt">일부는 틀릴 수 있다고 Anthropic도 밝혔어요.</p><p class="src">Anthropic 12월 17일</p></li></ol><div class="cctl"><button type="button" class="cprev" aria-label="이전 카드">←</button><button type="button" class="cnext" aria-label="다음 카드">→</button></div></div><div class="cols"><div class="main"><section class="means"><h3>이 소식이 뜻하는 것</h3><dl><dt>원리</dt><dd>후보는 AI가 싸게 만들고, 비싼 실험은 사람이 골라서 해요.</dd><dt>해석</dt><dd>수백 건 중 예비 증거 4건, 이 비율이 지금 AI 과학의 실제 속도예요.</dd><dt>아직 모름</dt><dd>몇 건이 실험에서 맞을지는 아직 아무도 몰라요.</dd></dl></section><h3>우리 팀에게는</h3><p>에이전트가 찾고 다른 에이전트가 반박하는 구조는 코드 리뷰에도 빌려 올 만하다.</p></div><aside class="rail"><p class="cls">출시 · 업데이트</p><p class="when">원문 12월 17일</p><p class="claim official">공식 발표</p><ul><li><a href="https://www.anthropic.com/conjectures">anthropic.com/conjectures</a></li><li><a href="https://news.ycombinator.com/item?id=50938868">news.ycombinator.com/item?id=50938868</a></li></ul></aside></div></article><article class="plate" id="p4"><header><span class="tag">4</span><h2>AI를 잘 쓰는 회사와 보통 회사의 격차가 8배로 벌어졌다, 개발자들은 「점점 멍청해진다」고 묻는다</h2></header><div class="cards" role="region" aria-roledescription="carousel" aria-label="카드로 보기"><ol class="track" tabindex="0"><li class="card cover" aria-roledescription="slide" aria-label="1 / 6" style="--bg:url('https://images.ctfassets.net/kftzwdyauwt9/6fxNSk4ecVDGBNzgE87Q96/c93ce5d7c13c3070617e7dd4626da8c6/ai-use-is-accelerating-social-violet.png?w=1600&amp;h=900&amp;fit=fill')"><span class="cno">1 / 6</span><p class="big">AI 격차, 반년 새 8배로</p><p class="txt">OpenAI가 AI를 잘 쓰는 회사와 보통 회사를 견줬어요. 한 사람이 뽑아낸 AI 출력량 차이가 8.1배였어요.</p><p class="pt">잘 쓰는 쪽이 더 빨리 멀어지고 있어요.</p><p class="src">OpenAI 12월 15일</p></li><li class="card" aria-roledescription="slide" aria-label="2 / 6"><span class="cno">2 / 6</span><p class="vbig">8.1배<span>11월</span></p><figure class="cvis"><svg viewBox="0 0 320 76" role="img" aria-label=""><text x="0" y="23" class="vl">5월</text><rect x="120" y="11" width="91" height="16" rx="2" class="vb"/><text x="217" y="23" class="vv">4.9배</text><text x="0" y="53" class="vl">11월</text><rect x="120" y="41" width="150" height="16" rx="2" class="vb acc"/><text x="276" y="53" class="vv acc">8.1배</text></svg></figure><p class="vcap">상위 10% 회사와 중간 회사의 1인당 출력 토큰 차이(OpenAI)</p><p class="big">4.9배였던 격차가 8.1배로</p><p class="txt">5월에는 4.9배였어요. 반년 만에 격차가 두 배 가까이 벌어졌어요.</p><p class="pt">따라잡기는 시간이 갈수록 어려워져요.</p><p class="src">OpenAI 12월 15일</p></li><li class="card" aria-roledescription="slide" aria-label="3 / 6"><span class="cno">3 / 6</span><figure class="cvis img"><img src="img/a5f3.jpg" alt="차이는 묻기냐 맡기기냐에서 나요" loading="lazy" decoding="async"></figure><p class="big">차이는 묻기냐 맡기기냐에서 나요</p><p class="txt">상위 회사는 웹과 프로그램을 다루는 에이전트를 7배 더 자주 썼어요. Asana는 5년 걸릴 일을 에이전트 넷으로 2주에 끝냈대요.</p><p class="pt">질문하는 회사와 일을 맡기는 회사로 갈려요.</p><p class="src">OpenAI 12월 15일</p></li><li class="card" aria-roledescription="slide" aria-label="4 / 6"><span class="cno">4 / 6</span><figure class="cvis img"><img src="img/a5s4.jpg" alt="그런데 개발자들은 무뎌질까 걱정해요" loading="lazy" decoding="async"></figure><p class="vcap">Hacker News 2026-12-15</p><p class="big">그런데 개발자들은 무뎌질까 걱정해요</p><p class="txt">Hacker News에 「어떻게 하면 덜 멍청해질까」라는 글이 올라왔어요. AI 로그를 훑기만 해서 남는 게 없다는 고백이에요.</p><p class="pt">668점, 많은 개발자가 같은 걱정을 했어요.</p><p class="src">Hacker News 12월 15일</p></li><li class="card" aria-roledescription="slide" aria-label="5 / 6"><span class="cno">5 / 6</span><figure class="cvis img"><img src="img/a5c5.jpg" alt="오래 맡기면 알아보는 힘이 줄어요" loading="lazy" decoding="async"></figure><p class="big">오래 맡기면 알아보는 힘이 줄어요</p><p class="txt">11월 한 논문은 이를 감각 퇴화(deskilling)라고 불렀어요. 일을 오래 맡길수록 오류를 알아볼 능력이 준다는 거예요.</p><p class="pt">맡기는 양이 늘수록 직접 하는 시간이 귀해져요.</p><p class="src">arXiv 2608.23642</p></li><li class="card" aria-roledescription="slide" aria-label="6 / 6"><span class="cno">6 / 6</span><figure class="cvis img"><img src="img/a5s6.jpg" alt="답은 「호기심을 유지하라」" loading="lazy" decoding="async"></figure><p class="vcap">Simon Willison 2026-12-15</p><p class="big">답은 「호기심을 유지하라」</p><p class="txt">Simon Willison은 스택의 아래층을 배우라고 답했어요. AI에게 설명 자료를 만들게 하면 배우는 속도도 빨라진대요.</p><p class="pt">AI는 대신 하는 도구이자 배우는 도구예요.</p><p class="src">Simon Willison 12월 15일</p></li></ol><div class="cctl"><button type="button" class="cprev" aria-label="이전 카드">←</button><button type="button" class="cnext" aria-label="다음 카드">→</button></div></div><div class="cols"><div class="main"><section class="means"><h3>이 소식이 뜻하는 것</h3><dl><dt>원리</dt><dd>맡기는 양은 성과를 키우고, 직접 하는 양은 감각을 지켜요.</dd><dt>해석</dt><dd>1년 전 에이전트 비중은 3%였어요. 1년 만에 76%가 됐어요.</dd><dt>아직 모름</dt><dd>토큰을 많이 쓴 것이 잘 쓴 것인지는 아직 근거가 없어요.</dd></dl></section><h3>우리 팀에게는</h3><p>에이전트에 끝까지 맡길 일 하나, 직접 짤 일 하나를 정한다.</p><ul class="steps"><li>큰 일은 worktree로 나눠 에이전트 둘을 동시에 돌린다.</li><li>「코드 말고 단계와 이유만 설명해 줘」로 하나는 직접 짠다.</li></ul></div><aside class="rail"><p class="cls">실무 · 관점</p><p class="when">원문 12월 15일</p><p class="claim official">공식 발표</p><ul><li><a href="https://openai.com/index/enterprise-ai-in-2027">openai.com/index/enterprise-ai-in-2027</a></li><li><a href="https://news.ycombinator.com/item?id=50906074">news.ycombinator.com/item?id=50906074</a></li><li><a href="https://simonwillison.net/2026/Dec/15/hn-50906511/">simonwillison.net/2026/Dec/15/hn-50906511</a></li></ul></aside></div></article><article class="plate" id="p5"><header><span class="tag">5</span><h2>Mistral이 AI 칩 한 장에 도는 오픈 모델을 냈다, 사내 코딩 과제는 6%에서 77%로</h2></header><div class="cards" role="region" aria-roledescription="carousel" aria-label="카드로 보기"><ol class="track" tabindex="0"><li class="card cover" aria-roledescription="slide" aria-label="1 / 5" style="--bg:url('https://mistral.ai/cms-media/api/media/file/Property%201%3DLandscape.jpg')"><span class="cno">1 / 5</span><p class="big">서버 한 대로 쓸 만한 AI를?</p><p class="txt">Mistral이 12월 17일 오픈 모델 Mistral 5를 미리 냈어요. 작은 Nano는 GPU 한 장에서 돌아가요.</p><p class="pt">가중치를 받아 회사 안에 둘 수 있어요.</p><p class="src">Mistral 12월 17일</p></li><li class="card" aria-roledescription="slide" aria-label="2 / 5"><span class="cno">2 / 5</span><p class="vbig">70억<span>한 번에 쓰는 양</span></p><figure class="cvis"><svg viewBox="0 0 320 76" role="img" aria-label=""><text x="0" y="23" class="vl">Nano 전체</text><rect x="120" y="11" width="150" height="16" rx="2" class="vb"/><text x="276" y="23" class="vv">950억</text><text x="0" y="53" class="vl">한 번에 쓰는 양</text><rect x="120" y="41" width="11" height="16" rx="2" class="vb acc"/><text x="137" y="53" class="vv acc">70억</text></svg></figure><p class="vcap">Nano의 전체 파라미터와 질문마다 켜는 파라미터(Mistral)</p><p class="big">950억 중 70억만 켜요</p><p class="txt">Nano와 Flash는 질문마다 모델 일부만 쓰는 MoE 구조예요. Flash도 4,220억 중 240억만 켜요.</p><p class="pt">덩치보다 적은 장비로 돌아가는 이유예요.</p><p class="src">Mistral 12월 17일</p></li><li class="card" aria-roledescription="slide" aria-label="3 / 5"><span class="cno">3 / 5</span><p class="vbig">77%<span>Mistral 5 Flash</span></p><figure class="cvis"><svg viewBox="0 0 320 106" role="img" aria-label=""><text x="0" y="23" class="vl">Devstral 2</text><rect x="120" y="11" width="12" height="16" rx="2" class="vb"/><text x="138" y="23" class="vv">6%</text><text x="0" y="53" class="vl">Large 4</text><rect x="120" y="41" width="117" height="16" rx="2" class="vb"/><text x="243" y="53" class="vv">60%</text><text x="0" y="83" class="vl">Mistral 5 Flash</text><rect x="120" y="71" width="150" height="16" rx="2" class="vb acc"/><text x="276" y="83" class="vv acc">77%</text></svg></figure><p class="vcap">Mistral 사내 PR 200개 중 푼 비율(자체 평가)</p><p class="big">사내 코딩 과제 6%에서 77%로</p><p class="txt">Mistral은 학습에 안 쓴 사내 PR 200개를 과제로 풀게 했어요. Devstral 2는 6%, 10월 Large 4는 60%를 풀었어요.</p><p class="pt">Flash는 77%를 풀었어요.</p><p class="src">Mistral 12월 17일, 자체 평가</p></li><li class="card" aria-roledescription="slide" aria-label="4 / 5"><span class="cno">4 / 5</span><figure class="cvis img"><img src="img/a6s4.jpg" alt="Opus 5.5에 가깝다는 자체 평가" loading="lazy" decoding="async"></figure><p class="vcap">Mistral 2026-12-17</p><p class="big">Opus 5.5에 가깝다는 자체 평가</p><p class="txt">Mistral은 Flash가 Claude Opus 5.5에 가깝다고 했어요. 다만 자기 저장소로 잰 값이라 외부 측정이 필요해요.</p><p class="pt">숫자는 출발점이고, 남의 코드에선 다시 재 봐야 해요.</p><p class="src">Mistral 12월 17일</p></li><li class="card" aria-roledescription="slide" aria-label="5 / 5"><span class="cno">5 / 5</span><figure class="cvis img"><img src="img/a6c5.jpg" alt="큰돈 버는 곳만 아니면 무료예요" loading="lazy" decoding="async"></figure><p class="big">큰돈 버는 곳만 아니면 무료예요</p><p class="txt">라이선스는 MIT를 고친 것이에요. 큰돈을 버는 곳이 아니면 무료로 쓸 수 있다고 했어요.</p><p class="pt">기준 금액은 발표문에 없어요.</p><p class="src">Mistral 12월 17일</p></li></ol><div class="cctl"><button type="button" class="cprev" aria-label="이전 카드">←</button><button type="button" class="cnext" aria-label="다음 카드">→</button></div></div><div class="cols"><div class="main"><section class="means"><h3>이 소식이 뜻하는 것</h3><dl><dt>원리</dt><dd>모델의 일부만 켜는 구조라, 덩치보다 적은 장비로 돌아가요.</dd><dt>해석</dt><dd>Flash는 4,220억 중 240억만 켜요. 크기보다 켜는 양이 비용을 정해요.</dd><dt>아직 모름</dt><dd>「큰돈을 버는 곳」의 기준 금액은 발표문에 없어요.</dd></dl></section><h3>우리 팀에게는</h3><p>회사 서버에 둘 오픈 모델을 찾고 있었다면 후보에 올려 둔다.</p></div><aside class="rail"><p class="cls">출시 · 업데이트</p><p class="when">원문 12월 17일</p><p class="claim official">공식 발표</p><ul><li><a href="https://mistral.ai/news/mistral-5/">mistral.ai/news/mistral-5</a></li><li><a href="https://docs.mistral.ai/models/mistral-5-flash">docs.mistral.ai/models/mistral-5-flash</a></li><li><a href="https://docs.mistral.ai/models/mistral-5-nano">docs.mistral.ai/models/mistral-5-nano</a></li></ul></aside></div></article><header class="part" id="guides"><h2>실무 가이드</h2><p>이번 주 직접 해 볼 만한 것. 설치부터 실습, 막힐 때까지.</p></header><article class="plate" id="p6"><header><span class="tag">6</span><h2>Gemini 4 Neon이 PC를 최적화했다는 후기, 「진단 먼저, 승인 뒤 변경」 프롬프트로 쓰는 법</h2></header><div class="cols"><div class="main"><p class="summary">「Gemini 4 Neon으로 최적화했더니 PC가 신이 됐다.」 12월 7일 일본 사용자의 X 글이다.
+
+조회는 <strong>292만</strong>, 좋아요는 2만 4천을 넘었다. 다음 날 영어로 옮긴 글도 돌았다.
+
+효과로 든 것은 인터넷 속도, 마우스 반응, 브라우저 메모리다. 모두 <strong>개인 체감</strong>이고 잰 수치는 없다.
+
+눈여겨볼 것은 프롬프트의 짜임이다. 처음엔 <strong>읽기만</strong> 하고, 바꾸기 전에 반드시 승인을 받게 한다.
+
+원 프롬프트는 Windows용이다. 그래도 짜임은 에이전트가 <strong>시스템 설정</strong>을 건드리는 모든 일에 통한다.</p><h3>설치 · 설정</h3><ol class="steps"><li>진단 범위를 먼저 적는다. 원 프롬프트는 PC 상태 · 통신 · 브라우저 · 입력 · 자동 실행 · 저장 공간 6개를 봤다.</li><li>보안 기능과 업데이트는 끄지 말라고 적는다.</li><li>개인 데이터 · 로그인 정보 · 쿠키는 지우지 말라고 적는다.</li><li>바꾸기 전에 백업과 복원 스크립트를 만들게 한다.</li><li>네트워크 설정은 연결이 끊기면 저절로 되돌리게 한다.</li><li>진단 결과는 「위험 없음 · 확인 필요 · 손으로 할 것」 세 칸으로 받는다.</li><li>적용한 뒤에는 같은 조건에서 전후 수치를 비교하게 한다.</li></ol><h3>실습</h3><p>저장 공간 정리 하나를 「진단만 먼저」 방식으로 에이전트에게 맡겨 본다.</p><ol class="steps"><li>바꿀 대상을 하나만 정한다. 예: 저장 공간.</li><li>아래 첫 프롬프트를 붙여 넣고 진단 결과만 받는다.</li><li>세 칸 중 「위험 없음」 칸에서 항목을 골라 번호로 승인한다.</li><li>적용 전에 백업 파일과 되돌리는 방법이 어디 있는지 확인한다.</li><li>적용 뒤 같은 방식으로 다시 재서 전후를 비교한다.</li></ol><h3>바로 쓰는 프롬프트</h3><p class="plabel">진단만 받기</p><div class="cmd"><pre class="prompt"><code>내 컴퓨터의 &lt;저장 공간 / 네트워크 / 시작 프로그램&gt;을 진단해 줘. 처음에는 읽기만 하고 아무것도 바꾸지 마. 결과는 「위험 없음 · 확인 필요 · 손으로 할 것」 세 칸으로 나눠 보여 주고, 내 승인을 기다려.</code></pre><button type="button" class="copy">복사</button></div><p class="plabel">승인한 것만 적용</p><div class="cmd"><pre class="prompt"><code>방금 목록에서 &lt;항목 번호&gt;만 적용해 줘. 적용 전에 지금 설정을 백업하고, 되돌리는 방법을 먼저 보여 줘. 보안 기능 · 업데이트 · 로그인 정보 · 쿠키는 건드리지 마.</code></pre><button type="button" class="copy">복사</button></div><p class="plabel">전후 비교와 되돌리기</p><div class="cmd"><pre class="prompt"><code>적용 전과 같은 조건으로 다시 재서 전후를 표로 비교해 줘. 나아지지 않은 항목은 &lt;원래대로 되돌리고&gt;, 무엇을 되돌렸는지 목록으로 남겨 줘.</code></pre><button type="button" class="copy">복사</button></div><p class="caution"><strong>주의.</strong> 에이전트가 네트워크 · 전원 · 시작 프로그램 같은 <strong>시스템 설정</strong>을 바꾸게 된다. 실행 전에 백업이나 복원 지점을 꼭 만든다.
+
+원작자도 BIOS를 건드리는 최적화는 <strong>위험</strong>해서 프롬프트에서 뺐다고 밝혔다. 회사 컴퓨터는 IT 정책을 먼저 따른다.
+
+「빨라졌다」는 측정 근거가 없는 <strong>개인 후기</strong>다. 원 프롬프트 전문은 출처 글에서 확인한다.</p></div><aside class="rail"><p class="cls">실무 가이드</p><dl class="who"><dt>이런 분께</dt><dd>에이전트에게 내 컴퓨터 설정까지 맡겨 보고 싶은 분께.</dd><dt>읽고 나면</dt><dd>에이전트가 무엇을 바꿀지 먼저 보고, 되돌릴 길을 쥔 채 맡긴다.</dd></dl><ul><li><a href="https://x.com/studio_yebisu/status/2129865272408604831">x.com/studio_yebisu/status/2129865272408604831</a></li><li><a href="https://x.com/ethan11O1/status/2130361781084369282">x.com/ethan11O1/status/2130361781084369282</a></li></ul></aside></div></article></main>
+<footer class="memo"><h2>수집 메모</h2><ul><li>검증에 실패해 뺀 항목(설치 명령이 출처 본문에 없거나 출처가 열리지 않음): AI가 주도한 공격에 보험사 Allstate가 멈췄다, 가장 센 방어 AI는 심사받은 곳만 쓴다</li><li>스킬 순위 데이터: Best Skills (https://github.com/LinklyAI/best-skills) by @BlueeonY — CC BY 4.0</li><li>그림은 각 출처의 공개 미리보기 이미지(Open Graph)다. 막대 그림은 skills.sh 주간 설치 수로 그렸다.</li><li>&#x27;검증&#x27;은 설치 명령이 공식 문서 · README 본문에 글자 그대로 있는지 확인했다는 뜻이다. 실행해 본 것은 아니다.</li></ul></footer>
+<script>
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function show(t,focus){tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;
+  document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});if(focus)t.focus();dispatchEvent(new Event('daychange'));}
+if(tabs.length){  // 주소의 #도판이 든 날을 연다. 없으면 가장 최근 날
+  const h=decodeURIComponent(location.hash.slice(1)),sec=h&&document.getElementById(h)?.closest('.day');
+  show(sec?tabs.find(t=>t.getAttribute('aria-controls')===sec.id):tabs[0]);
+  tabs.forEach((t,i)=>{t.addEventListener('click',()=>{show(t);history.replaceState(null,'','#'+t.getAttribute('aria-controls'));});
+    t.addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k)show(tabs[(i+k+tabs.length)%tabs.length],true);});});
+}
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(b.previousElementSibling.innerText);b.textContent='복사됨';}
+  catch(e){b.textContent='복사 안 됨';}
+  setTimeout(()=>b.textContent='복사',1600);}));
+document.documentElement.classList.add('js');
+document.querySelectorAll('.cards').forEach(c=>{const tr=c.querySelector('.track'),go=d=>tr.scrollBy({left:d*tr.clientWidth*.9,behavior:'smooth'});
+  c.querySelector('.cprev').addEventListener('click',()=>go(-1));c.querySelector('.cnext').addEventListener('click',()=>go(1));
+  tr.addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();go(k);}});});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target);}}),{threshold:.5});
+document.querySelectorAll('.chart').forEach(c=>io.observe(c));
+</script>
+<script type="module">
+if(document.querySelector('.mermaid')){
+  const dark=matchMedia('(prefers-color-scheme: dark)').matches;
+  try{const m=(await import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs')).default;
+    m.initialize({startOnLoad:false,theme:'base',flowchart:{useMaxWidth:false},themeVariables:{edgeLabelBackground:dark?'#1B201C':'#FBFCF9',fontFamily:'Pretendard, Noto Sans KR, sans-serif',fontSize:'14px',
+      primaryColor:dark?'#232A25':'#FBFCF9',primaryBorderColor:dark?'#DDE3DC':'#1D241F',primaryTextColor:dark?'#EEF1EC':'#1D241F',
+      lineColor:dark?'#AEB8AF':'#3E4A42',secondaryColor:dark?'#232A25':'#E6EAE3',tertiaryColor:dark?'#161A17':'#F1F3EE'}});
+    // 숨은 탭 안의 그림은 크기를 못 재서 깨진다 — 보이는 것만 그리고, 탭을 열 때 마저 그린다
+    const run=()=>m.run({nodes:[...document.querySelectorAll('.mermaid:not([data-processed])')].filter(e=>e.offsetParent)});
+    await run();addEventListener('daychange',run);}catch(e){document.documentElement.classList.add('no-mermaid');}
+}
+</script></body></html>
