@@ -1,0 +1,274 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>트렌드 + AI 종합 — 1월 1일 (금)</title><style>/* 주간 보고서 — 도감(field guide) 도판. 방향: ../.impeccable/surfaces/02-report-css.md */
+:root {
+  --paper: #F1F3EE; --sheet: #FBFCF9; --ink: #1D241F; --ink-2: #3E4A42; --ink-3: #5E6A61;
+  --rule: #CBD2CA; --tag: #E9C64B; --tag-ink: #1D241F; --link: #1F5E7A;
+  --code-bg: #E6EAE3;
+  --sans: "Pretendard Variable", "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", "D2Coding", Menlo, Consolas, monospace;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #151916; --sheet: #1B201C; --ink: #EEF1EC; --ink-2: #C9D1C8; --ink-3: #9AA59C;
+    --rule: #333C35; --link: #8CC4DB; --code-bg: #232A25;
+  }
+}
+
+* { box-sizing: border-box; }
+html { background: var(--paper); scrollbar-color: var(--ink-3) var(--paper); }
+body {
+  margin: 0; color: var(--ink); font: 400 17px/1.8 var(--sans);
+  word-break: keep-all; overflow-wrap: anywhere; text-align: left;
+  -webkit-font-smoothing: antialiased; caret-color: var(--tag);
+}
+::selection { background: var(--tag); color: var(--tag-ink); }
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: .22em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+code { font: 500 .88em/1.5 var(--mono); }
+strong { font-weight: 700; }
+
+/* 표제 — 도감의 속표지 */
+.mast { max-width: 76rem; margin: 0 auto; padding: 4.5rem 2rem 3rem; }
+.mast h1 { font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1.1; letter-spacing: -0.035em; font-weight: 800; margin: 0 0 .6rem; }
+.dateline { margin: 0 0 1.8rem; font-weight: 700; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.lede { font-size: 1.22rem; line-height: 1.7; color: var(--ink-2); max-width: 44rem; margin: 0 0 3rem; }
+
+/* 도판 목록 */
+.index { list-style: none; margin: 0; padding: .3rem 0 0; border-top: 1.5px solid var(--ink); max-width: 56rem; }
+.index a { display: grid; grid-template-columns: 2.6rem minmax(0, 1.5fr) minmax(0, 1fr); gap: 1rem; align-items: baseline;
+  padding: .85rem .25rem; border-bottom: 1px solid var(--rule); color: inherit; text-decoration: none; }
+.index a:hover .nm { text-decoration: underline; text-underline-offset: .22em; }
+.index .nm { font-weight: 700; }
+.index .ol { color: var(--ink-3); font-size: .95rem; }
+.index .when { margin-left: .6em; font-variant-numeric: tabular-nums; color: var(--ink-2); font-weight: 700; }
+.rail .when { font-weight: 700; color: var(--ink); }
+
+/* 날짜 탭 — 매일 판은 한 주 한 페이지, 날마다 탭 하나 */
+.tabs { display: flex; flex-wrap: wrap; gap: .25rem 1rem; border-bottom: 1.5px solid var(--ink); }
+.tabs button { font: 700 1.05rem/1.3 var(--sans); color: var(--ink-3); background: none; border: 0; border-bottom: 3px solid transparent;
+  margin-bottom: -1.5px; padding: .7rem .1rem; cursor: pointer; }
+.tabs button:hover { color: var(--ink); }
+.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+.tabs button span { font-weight: 400; font-variant-numeric: tabular-nums; }
+.day > .mast { padding-top: 2.5rem; padding-bottom: 2rem; }
+
+/* 도판 번호표 — 노란 표지는 여기와 식별 포인트에만 쓴다 */
+.tag { display: inline-grid; place-items: center; min-width: 1.9rem; height: 1.9rem; padding: 0 .4rem;
+  background: var(--tag); color: var(--tag-ink); font: 800 .95rem/1 var(--sans); font-variant-numeric: tabular-nums; border-radius: 2px; }
+
+/* 도판 */
+main { max-width: 76rem; margin: 0 auto; padding: 0 2rem; }
+.plate { padding: 4.5rem 0 3.5rem; border-top: 1.5px solid var(--ink); scroll-margin-top: 1rem; }
+.plate > header { display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem; }
+.plate h2 { font-size: clamp(1.6rem, 2.8vw, 2.2rem); line-height: 1.25; letter-spacing: -0.02em; font-weight: 800; margin: 0; }
+.cols { display: grid; grid-template-columns: minmax(0, 42rem) minmax(13rem, 17rem); gap: 4rem; }
+.main h3 { font-size: 1.3rem; font-weight: 800; letter-spacing: -0.01em; margin: 2.4rem 0 .5rem; }
+.main p { margin: 0 0 1rem; }
+.summary { font-size: 1.08rem; }
+.summary.external, .summary.opinion { color: var(--ink-3); }
+.prov { font-weight: 700; color: var(--ink); margin-right: .5em; }
+
+/* 표본 사진 */
+.specimen { margin: 0 0 2rem; }
+.specimen img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover;
+  background: var(--code-bg); border: 1px solid var(--rule); border-radius: 3px; }
+figcaption { font-size: .8rem; color: var(--ink-3); margin-top: .5rem; }
+
+/* 식별 포인트 — 주간 설치 막대 */
+.chart { margin: 1.4rem 0 .4rem; }
+.chart svg { width: 100%; height: auto; display: block; }
+.chart .mark { stroke-dasharray: 200; stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .chart:not(.seen) .mark { stroke-dashoffset: 200; }
+  .chart .mark { transition: stroke-dashoffset 900ms cubic-bezier(.16, 1, .3, 1); }
+  .chart:not(.seen) .lab { opacity: 0; }
+  .chart .lab { transition: opacity 500ms 500ms ease-out; }
+}
+
+/* 설치 명령 */
+.cmd { position: relative; }
+pre { margin: 0 0 1rem; padding: 1rem 1.1rem; background: var(--code-bg); border-radius: 4px; overflow-x: auto; }
+pre code { font-size: .9rem; white-space: pre-wrap; word-break: normal; overflow-wrap: anywhere; }
+.prompt code { font-family: var(--sans); }
+.cmd pre { padding-right: 5rem; }
+.copy { position: absolute; top: .55rem; right: .55rem; font: 700 .82rem/1 var(--sans); color: var(--ink);
+  background: var(--sheet); border: 1px solid var(--rule); border-radius: 3px; padding: .5rem .7rem; cursor: pointer; }
+.copy:hover { border-color: var(--ink-3); }
+.copy:active { transform: translateY(1px); }
+.prompt { background: transparent; border: 1px dashed var(--rule); }
+
+.steps { margin: 0 0 1rem; padding-left: 1.4rem; }
+.steps li { margin-bottom: .45rem; padding-left: .2rem; }
+.steps li::marker { font-weight: 800; color: var(--ink-3); }
+.caution { margin-top: 1.6rem !important; padding-top: 1rem; border-top: 1px solid var(--rule); color: var(--ink-2); font-size: .95rem; }
+
+/* 다이어그램 */
+.diagram { margin: 1.8rem 0; padding: 1.4rem 1rem; background: var(--sheet); border: 1px solid var(--rule); border-radius: 4px; overflow-x: auto; }
+.diagram pre.mermaid { background: none; margin: 0; padding: 0; text-align: center; font: 500 .85rem/1.5 var(--mono); color: var(--ink-3); }
+.diagram svg { display: block; margin: 0 auto; max-width: none; height: auto; }
+.diagram pre.mermaid:not([data-processed]) { visibility: hidden; }
+.no-mermaid .diagram { display: none; }
+
+/* 여백 난 — 숫자와 출처 */
+.rail { font-size: .88rem; line-height: 1.6; color: var(--ink-2); padding-top: .3rem; }
+.rail > * { margin: 0 0 1.1rem; }
+.rail .cls { font-weight: 800; color: var(--ink); font-size: .95rem; }
+.rail dl { display: grid; grid-template-columns: auto 1fr; gap: .35rem 1rem; padding: .9rem 0; border-block: 1px solid var(--rule); }
+.rail dt { color: var(--ink-3); }
+.rail dd { margin: 0; text-align: right; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.rail .claim.external, .rail .claim.opinion { display: inline-block; padding: .1rem .5rem; border: 1px solid var(--ink-3); border-radius: 2px; }
+.rail .claim.official { font-weight: 700; color: var(--ink); }
+.rail .vf { color: var(--ink-3); }
+.rail ul { list-style: none; padding: 0; }
+.rail li { margin-bottom: .4rem; }
+.rail a { overflow-wrap: anywhere; }
+
+/* 실무 가이드 */
+.part { padding: 5rem 0 1rem; border-top: 3px solid var(--ink); }
+.part h2 { font-size: clamp(2rem, 3.6vw, 2.8rem); line-height: 1.15; letter-spacing: -0.03em; font-weight: 800; margin: 0 0 .6rem; }
+.part p { margin: 0; color: var(--ink-2); font-size: 1.08rem; }
+.index-part { font-size: 1.3rem; font-weight: 800; margin: 2.4rem 0 .8rem; }
+.plabel { font-weight: 700; margin: 1.4rem 0 .4rem !important; }
+.trouble { margin: 0 0 1rem; }
+.trouble dt { font-weight: 700; margin-top: 1rem; }
+.trouble dd { margin: .2rem 0 0; color: var(--ink-2); }
+.rail .who { display: block; }
+.rail .who dd { text-align: left; font-weight: 400; color: var(--ink-2); margin-bottom: .6rem; }
+
+/* 수집 메모 */
+.memo { max-width: 72rem; margin: 2rem auto 0; padding: 2.5rem 0 5rem; border-top: 1.5px solid var(--ink); color: var(--ink-3); font-size: .88rem; }
+.memo h2 { font-size: 1.6rem; color: var(--ink); margin: 0 0 .8rem; }
+.memo ul { padding-left: 1.1rem; max-width: 52rem; }
+
+@media (max-width: 860px) {
+  body { font-size: 16px; }
+  .mast { padding: 2.6rem 1.25rem 2rem; }
+  main { padding-left: 1.25rem; padding-right: 1.25rem; }
+  .memo { margin-inline: 1.25rem; }
+  .cols { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
+  .rail { border-top: 1px solid var(--rule); padding-top: 1.2rem; }
+  .index a { grid-template-columns: 2.4rem 1fr; }
+  .index .ol { grid-column: 2; }
+  .plate { padding-top: 3rem; }
+}
+@media print {
+  .copy, .tabs { display: none; }
+  .day[hidden] { display: block; }
+  .chart .mark { stroke-dashoffset: 0 !important; }
+  .chart .lab { opacity: 1 !important; }
+  .plate { break-before: page; }
+}
+
+/* 넘겨 보는 카드 — 머리 항목 위. JS가 없으면 세로 목록 */
+.cards { margin: 0 0 2.4rem; }
+.track { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; }
+.card { position: relative; background: var(--ink); color: var(--sheet); border-radius: 4px; padding: 2.2rem 1.6rem 1.4rem;
+  display: flex; flex-direction: column; justify-content: flex-start; min-height: 12rem; }
+.card .cno { position: absolute; top: .9rem; left: 1.1rem; font: 800 .8rem/1 var(--sans); color: var(--tag); font-variant-numeric: tabular-nums; }
+.card .big { font-size: clamp(1.35rem, 2.6vw, 1.75rem); line-height: 1.4; font-weight: 800; letter-spacing: -0.02em; margin: 0; }
+.card .txt { margin: .8rem 0 0; color: var(--sheet); opacity: .82; font-size: 1rem; }
+.card .src { margin: auto 0 0; padding-top: 1.2rem; font-size: .78rem; color: var(--sheet); opacity: .6; }
+.cctl { display: none; }
+.js .track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; gap: .8rem; }
+.js .track::-webkit-scrollbar { display: none; }
+.js .card { flex: 0 0 min(86%, 26rem); aspect-ratio: 4 / 5; min-height: 0; scroll-snap-align: start; }
+.js .cctl { display: flex; gap: .5rem; margin-top: .7rem; }
+.cctl button { font: 700 1rem/1 var(--sans); color: var(--ink); background: var(--sheet); border: 1.5px solid var(--ink);
+  border-radius: 2px; width: 2.6rem; height: 2.2rem; cursor: pointer; }
+.cctl button:hover { background: var(--ink); color: var(--sheet); }
+@media (prefers-reduced-motion: reduce) { .js .track { scroll-behavior: auto; } }
+
+/* 가독성 — 첫 단락은 갈고리로 크게, 본문은 짧은 줄 */
+.lead { font-size: 1.3rem; line-height: 1.6; font-weight: 700; letter-spacing: -0.01em; color: var(--ink); margin: 0 0 1.6rem; max-width: 36rem; }
+.lead .prov { display: block; font-size: .8rem; font-weight: 700; color: var(--ink-3); margin: 0 0 .4rem; }
+.main > p { max-width: 36rem; margin-bottom: 1.25rem; }
+.main p strong { font-weight: 800; color: var(--ink); }
+
+/* 카드 그림 — 막대 · 흐름 · 출처 그림. 먹 바탕 위라 선 · 글자는 바탕색, 강조는 노랑 */
+.cvis { margin: .6rem 0 1rem; }
+.cvis svg { display: block; width: 100%; height: auto; overflow: visible; }
+.cvis.img img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 3px; }
+.cvis .vl, .cvis .fl { font: 600 12px/1 var(--sans); fill: var(--sheet); }
+.cvis .vv { font: 800 13px/1 var(--sans); fill: var(--sheet); font-variant-numeric: tabular-nums; }
+.cvis .vb { fill: var(--sheet); opacity: .45; }
+.cvis .fb { fill: none; stroke: var(--sheet); stroke-width: 1.2; opacity: .7; }
+.cvis .fa { fill: none; stroke: var(--sheet); stroke-width: 1.4; }
+.cvis .acc { fill: var(--tag); opacity: 1; }
+.cvis .vv.acc { fill: var(--tag); }
+.cvis .fl.acc { fill: var(--tag-ink); font-weight: 800; }
+.cvis .fb.acc { fill: var(--tag); }
+.cvis .fb.acc { stroke: var(--tag); opacity: 1; }
+.vcap { margin: -.4rem 0 .8rem; font-size: .78rem; line-height: 1.5; color: var(--sheet); opacity: .7; }
+.js .card { aspect-ratio: auto; min-height: 28rem; }
+.cvis .fl.acc { fill: var(--tag-ink); font-weight: 800; }
+.cvis .fb.acc { fill: var(--tag); }
+
+/* 카드뉴스 — 그림이 카드 위쪽을 꽉 채우고, 첫 장은 그림 전체 표지 */
+.card .cvis.img { margin: -2.2rem -1.6rem 1.2rem; }
+.card .cvis.img img { aspect-ratio: 4 / 3; border-radius: 0; }
+.card .cvis:not(.img) { background: rgba(255,255,255,.06); padding: 1rem .9rem .6rem; border-radius: 3px; }
+.card .vcap { margin: -.6rem 0 1rem; font-size: .74rem; line-height: 1.5; color: var(--sheet); opacity: .65; }
+.card .cno { z-index: 1; }
+.card .cvis.img + .big, .card .cvis.img ~ .big { margin-top: 0; }
+.card.cover { justify-content: flex-end; color: #FBFCF9;
+  background: linear-gradient(to top, rgba(18,22,19,.96) 30%, rgba(18,22,19,.55) 62%, rgba(18,22,19,.1)), var(--bg) center / cover; }
+.card.cover .cno { background: rgba(18,22,19,.7); padding: .3rem .45rem; border-radius: 2px; }
+.card.cover .big { font-size: clamp(1.6rem, 3vw, 2.05rem); line-height: 1.3; }
+.card.cover .txt, .card.cover .src { color: #FBFCF9; }
+.card.cover .src { margin-top: 1rem; }
+.card .pt { margin: .7rem 0 0; font-weight: 800; color: var(--sheet); font-size: 1rem; line-height: 1.55; }
+.means { margin: 0 0 1rem; }
+.means h3 { margin-top: 0; }
+.means dl { display: grid; grid-template-columns: 5.5rem 1fr; gap: .5rem 1.2rem; margin: 0; }
+.means dt { font-weight: 800; color: var(--ink-3); }
+.means dd { margin: 0; font-weight: 600; }
+.card .vbig { margin: 0 0 .4rem; font: 800 clamp(2.4rem, 5vw, 3.2rem)/1.05 var(--sans); color: var(--tag); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.card .vbig span { display: block; margin-top: .3rem; font-size: .85rem; font-weight: 700; color: var(--sheet); opacity: .7; letter-spacing: 0; }
+.cvis.img img { object-position: top; }
+/* 도구 칸 — 이번 주 일어난 일이 제목, 도구 이름은 부제 · 돌려 본 결과 발췌(2026-11-27) */
+.plate header .sub { margin: .35rem 0 0; font-size: .95rem; font-weight: 700; color: var(--ink-3); }
+.cvis.code pre { margin: 0; padding: .9rem 1rem; background: rgba(255,255,255,.07); border-radius: 3px; overflow: hidden;
+  font: 12px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--sheet); white-space: pre-wrap; word-break: break-all; max-height: 15.5em; }
+.card .cvis.code { background: none; padding: 0; }
+</style></head><body>
+<header class="mast"><h1>트렌드 + AI 종합</h1><p class="dateline">2027년 1월 1일 금요일 · 6건</p><p class="lede">AI 도구의 끄기 설정이 생각만큼 많이 끄지 않는다는 분석이 한 주에 쏟아졌다. 같은 주 모델의 답과 코드가 새어 나갔고, AI가 쓴 증명은 사람이 읽는 속도를 앞질렀다.</p>
+<nav aria-label="도판 목록"><ol class="index"><li><a href="#p1"><span class="tag">1</span><span class="nm">끄기 설정을 다 켜도 AI 도구는 내 PC를 알아본다, Claude 앱에는 숨은 검사까지 있었다</span><span class="ol">통계를 꺼도 기기 ID와 작업 중인 코드가 나갔다<span class="when">12월 31일</span></span></a></li><li><a href="#p2"><span class="tag">2</span><span class="nm">Claude의 답은 Grok의 교재가 됐고 Gemini의 코드는 밖으로 나갔다, 모델의 실력이 새어 나간 한 주</span><span class="ol">답을 베끼거나 코드를 빼가거나, 모델 실력이 새는 두 길<span class="when">12월 30일</span></span></a></li><li><a href="#p3"><span class="tag">3</span><span class="nm">AI가 쓴 수학 증명이 사람이 읽는 속도를 앞질렀다, 기계 검사는 하루, 사람의 인정은 최소 2년</span><span class="ol">엿새 만에 2,478쪽, 누가 썼는지 모르는 1,816만 줄<span class="when">12월 29일</span></span></a></li><li><a href="#p4"><span class="tag">4</span><span class="nm">AI에 돈은 더 쓰고 사람은 덜 뽑는다, 국내 정보통신 기업의 내년 연구개발 계획이다</span><span class="ol">투자 전망 106.3, 채용 전망 90.0은 9개 산업 중 꼴찌<span class="when">12월 28일</span></span></a></li><li><a href="#p5"><span class="tag">5</span><span class="nm">가장 똑똑한 Claude가 규칙 때문에 막힌다, Anthropic 연구자가 권한 해법은 「규칙 청소」다</span><span class="ol">흘려 한 말까지 지키다 결과를 말없이 뺀다<span class="when">12월 26일</span></span></a></li><li><a href="#p6"><span class="tag">6</span><span class="nm">OpenAI의 가장 강한 모델은 돈을 내도 못 쓴다, 초대받은 기업에만 연다</span><span class="ol">최고 모델이 구독이 아니라 초대 · 계약으로 간다<span class="when">12월 21일</span></span></a></li></ol></nav></header>
+<main><article class="plate" id="p1"><header><span class="tag">1</span><h2>끄기 설정을 다 켜도 AI 도구는 내 PC를 알아본다, Claude 앱에는 숨은 검사까지 있었다</h2></header><div class="cards" role="region" aria-roledescription="carousel" aria-label="카드로 보기"><ol class="track" tabindex="0"><li class="card cover" aria-roledescription="slide" aria-label="1 / 7" style="--bg:url('https://news.sulat.com/wp-content/uploads/2026/12/claude-desktop-device-check-ceramic-finch-laptop-logo.jpg')"><span class="cno">1 / 7</span><p class="big">통계를 다 꺼도 AI는 나를 알아볼까?</p><p class="txt">12월 마지막 주, AI 도구를 뜯어본 분석이 세 건 나왔어요. 끄기 설정을 다 켜도 나가는 것이 있었어요.</p><p class="pt">끄기 스위치가 전부를 끄지는 않아요.</p><p class="src">Sulat · Awful AI Tools · Mooth</p></li><li class="card" aria-roledescription="slide" aria-label="2 / 7"><span class="cno">2 / 7</span><figure class="cvis img"><img src="img/a1s2.jpg" alt="Claude 앱 속에 잠긴 파일이 있었어요" loading="lazy" decoding="async"></figure><p class="vcap">LiteLoaderCC 분석 문서 2026-12-25</p><p class="big">Claude 앱 속에 잠긴 파일이 있었어요</p><p class="txt">개발자들이 Claude 데스크톱 앱에서 암호로 잠긴 umber-finch 파일을 찾았어요. 서버가 열쇠를 보내야 열리는 숨은 검사였어요.</p><p class="pt">사용자에게 알리지 않은 검사였어요.</p><p class="src">LiteLoaderCC 분석 12월 25일</p></li><li class="card" aria-roledescription="slide" aria-label="3 / 7"><span class="cno">3 / 7</span><p class="vbig">136가지<span>만들 수 있는 보고</span></p><figure class="cvis"><svg viewBox="0 0 320 76" role="img" aria-label=""><text x="0" y="23" class="vl">만들 수 있는 보고</text><rect x="120" y="11" width="150" height="16" rx="2" class="vb acc"/><text x="276" y="23" class="vv acc">136가지</text><text x="0" y="53" class="vl">공개된 서버 요청</text><rect x="120" y="41" width="29" height="16" rx="2" class="vb"/><text x="155" y="53" class="vv">26가지</text></svg></figure><p class="vcap">숨은 검사의 PC 정보 항목 수(오프라인 분석과, 공개된 서버 응답 하나가 요구한 항목)</p><p class="big">PC 정보를 136가지까지 모았어요</p><p class="txt">오프라인으로 돌려 보니 기기 번호, 백신 상태 같은 정보 136가지를 보고했어요. 5초 동안 키 누른 횟수도 셌지만, 어떤 키인지는 몰랐어요.</p><p class="pt">대화는 안 봐도 기기는 샅샅이 봤어요.</p><p class="src">Sulat 12월 28일 · LiteLoaderCC</p></li><li class="card" aria-roledescription="slide" aria-label="4 / 7"><span class="cno">4 / 7</span><figure class="cvis img"><img src="img/a1s4.jpg" alt="Anthropic은 「시험이었다」고 했어요" loading="lazy" decoding="async"></figure><p class="vcap">Sulat 2026-12-28</p><p class="big">Anthropic은 「시험이었다」고 했어요</p><p class="txt">Addy Osmani는 계정을 대량으로 만들어 되파는 사람을 잡으려던 시험이라고 했어요. 개인 계정 10% 미만이 대상이었고, 12월 28일 새 버전에서 빠졌어요.</p><p class="pt">드러난 뒤에야 껐다는 게 문제예요.</p><p class="src">Addy Osmani X 12월 27일 · Sulat</p></li><li class="card" aria-roledescription="slide" aria-label="5 / 7"><span class="cno">5 / 7</span><figure class="cvis img"><img src="img/a1s5.jpg" alt="Claude Code는 질문마다 기기 ID를 실어요" loading="lazy" decoding="async"></figure><p class="vcap">Awful AI Tools 2026-12-31</p><p class="big">Claude Code는 질문마다 기기 ID를 실어요</p><p class="txt">통계 · 오류 보고 · 부가 통신을 다 끈 엄격 모드에서도 그랬어요. 끄기 설정이 막은 건 따로 가는 기록 요청 3개였어요.</p><p class="pt">설정은 통계만 끄고, 기기 ID는 남겨요.</p><p class="src">Awful AI Tools 12월 31일</p></li><li class="card" aria-roledescription="slide" aria-label="6 / 7"><span class="cno">6 / 7</span><figure class="cvis img"><img src="img/a1s6.jpg" alt="ChatGPT 앱은 「hi」 한 마디에 코드를 올렸어요" loading="lazy" decoding="async"></figure><p class="vcap">Mooth 2026-12-31</p><p class="big">ChatGPT 앱은 「hi」 한 마디에 코드를 올렸어요</p><p class="txt">학습 · 분석을 다 끄고 「hi」만 쳐도 커밋 전 코드가 올라갔어요. 시험용 비밀 파일까지, 한 번에 최대 1MiB였어요.</p><p class="pt">작업 폴더의 비밀 파일이 함께 나갈 수 있어요.</p><p class="src">Mooth 12월 31일</p></li><li class="card" aria-roledescription="slide" aria-label="7 / 7"><span class="cno">7 / 7</span><figure class="cvis img"><img src="img/a1s7.jpg" alt="도구끼리도 서로의 기록을 봐요" loading="lazy" decoding="async"></figure><p class="vcap">Awful AI Tools 블로그 2026-12-31</p><p class="big">도구끼리도 서로의 기록을 봐요</p><p class="txt">Cursor는 Claude Code와 Codex의 대화 기록 파일을 한 시간마다 읽었어요. Codex CLI는 저장소 주소와 커밋 번호를 질문에 실었어요.</p><p class="pt">끄면 안 보낸다는 믿음은 설정 화면까지만 맞아요.</p><p class="src">Awful AI Tools 12월 31일</p></li></ol><div class="cctl"><button type="button" class="cprev" aria-label="이전 카드">←</button><button type="button" class="cnext" aria-label="다음 카드">→</button></div></div><div class="cols"><div class="main"><section class="means"><h3>이 소식이 뜻하는 것</h3><dl><dt>원리</dt><dd>끄기 스위치는 통계 요청만 막고, 일하는 요청에 실린 정보는 못 막아요.</dd><dt>해석</dt><dd>Cursor가 다른 회사 도구의 대화 기록을 매시간 읽었다는 대목이 더 무거워요.</dd><dt>아직 모름</dt><dd>모은 기기 ID를 어디에 얼마나 두는지는 회사들이 답하지 않았어요.</dd></dl></section><h3>우리 팀에게는</h3><p>AI 도구가 여는 폴더에는 비밀 파일을 두지 않는다.</p><ul class="steps"><li>Claude 데스크톱이 20.3155.2 이상인지 보고 올린다.</li><li><code>.env</code> 같은 비밀 파일이 <code>.gitignore</code>에 있는지 본다.</li></ul></div><aside class="rail"><p class="cls">머리기사</p><p class="when">원문 12월 31일</p><p class="claim external">외부 측정 · 보도</p><ul><li><a href="https://awfulaitools.com/blog">awfulaitools.com/blog</a></li><li><a href="https://awfulaitools.com/claude-code.html">awfulaitools.com/claude-code.html</a></li><li><a href="https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass">mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass</a></li><li><a href="https://news.sulat.com/2026/12/28/claude-desktop-device-check/">news.sulat.com/2026/12/28/claude-desktop-device-check</a></li><li><a href="https://github.com/LiteLoaderCC/LiteloaderCC/blob/main/docs/device-check-umber-finch-conclusions.md">github.com/LiteLoaderCC/LiteloaderCC/blob/main/docs/device-c</a></li><li><a href="https://github.com/LayoutXML/Umber-Finch-check">github.com/LayoutXML/Umber-Finch-check</a></li><li><a href="https://code.claude.com/docs/en/data-usage">code.claude.com/docs/en/data-usage</a></li></ul></aside></div></article><article class="plate" id="p2"><header><span class="tag">2</span><h2>Claude의 답은 Grok의 교재가 됐고 Gemini의 코드는 밖으로 나갔다, 모델의 실력이 새어 나간 한 주</h2></header><div class="cards" role="region" aria-roledescription="carousel" aria-label="카드로 보기"><ol class="track" tabindex="0"><li class="card cover" aria-roledescription="slide" aria-label="1 / 7" style="--bg:url('https://the-decoder.com/wp-content/uploads/2026/06/xai_logo_wall-2.png')"><span class="cno">1 / 7</span><p class="big">남의 AI 답으로 내 AI를 가르쳤다고?</p><p class="txt">12월 30일 뉴욕타임스가 SpaceX의 Grok 학습을 보도했어요. 하루 전엔 Google이 Gemini 코드 유출을 밝혔어요.</p><p class="pt">모델 실력이 새는 두 길이 한 주에 드러났어요.</p><p class="src">The Decoder · Google 블로그</p></li><li class="card" aria-roledescription="slide" aria-label="2 / 7"><span class="cno">2 / 7</span><figure class="cvis img"><img src="img/a2s2.jpg" alt="1년 넘게 Claude와 답을 견줬어요" loading="lazy" decoding="async"></figure><p class="vcap">The Decoder 2026-12-30</p><p class="big">1년 넘게 Claude와 답을 견줬어요</p><p class="txt">SpaceX 팀은 Grok과 Claude의 답을 1년 넘게 비교했어요. 때로는 Claude의 답을 그대로 학습 데이터로 넣었어요.</p><p class="pt">남의 모델이 내 모델의 교재가 됐어요.</p><p class="src">The Decoder 12월 30일(뉴욕타임스 인용)</p></li><li class="card" aria-roledescription="slide" aria-label="3 / 7"><span class="cno">3 / 7</span><p class="vbig">10만 건<span>멈춘 시점</span></p><figure class="cvis"><svg viewBox="0 0 320 76" role="img" aria-label=""><text x="0" y="23" class="vl">목표</text><rect x="120" y="11" width="150" height="16" rx="2" class="vb"/><text x="276" y="23" class="vv">100만 건</text><text x="0" y="53" class="vl">멈춘 시점</text><rect x="120" y="41" width="15" height="16" rx="2" class="vb acc"/><text x="141" y="53" class="vv acc">10만 건</text></svg></figure><p class="vcap">Claude 코딩 풀이 수집 목표와 멈춘 시점의 양(TNW)</p><p class="big">100만 건을 노리다 10만 건에서 멈췄어요</p><p class="txt">한 프로젝트는 Claude의 단계별 코딩 풀이 100만 건을 모으려 했어요. 수백 명이 붙었고, 11월에 멈췄어요.</p><p class="pt">작은 실험이 아니었어요.</p><p class="src">TNW 12월 30일</p></li><li class="card" aria-roledescription="slide" aria-label="4 / 7"><span class="cno">4 / 7</span><figure class="cvis img"><img src="img/a2s4.jpg" alt="이걸 증류라고 부르고, 약관이 막아요" loading="lazy" decoding="async"></figure><p class="vcap">TNW 2026-12-30</p><p class="big">이걸 증류라고 부르고, 약관이 막아요</p><p class="txt">증류는 남의 모델 답을 모아 비슷한 모델을 만드는 일이에요. Anthropic 약관은 허락 없이 경쟁 모델을 가르치지 못하게 해요.</p><p class="pt">머스크는 130조 토큰 중 「미미하다」고 반박했어요.</p><p class="src">TNW 12월 30일</p></li><li class="card" aria-roledescription="slide" aria-label="5 / 7"><span class="cno">5 / 7</span><figure class="cvis img"><img src="img/a2s5.jpg" alt="Google은 코드를 통째로 빼앗겼어요" loading="lazy" decoding="async"></figure><p class="vcap">Google 블로그 2026-12-29</p><p class="big">Google은 코드를 통째로 빼앗겼어요</p><p class="txt">12월 24~25일 테스트 환경에 누군가 들어왔어요. 직원 인증 정보와 얽힌 취약점으로 Gemini 4 Hydrogen · Carbon 코드를 복사했어요.</p><p class="pt">가중치가 함께 나갔는지는 밝히지 않았어요.</p><p class="src">Google 블로그 12월 29일</p></li><li class="card" aria-roledescription="slide" aria-label="6 / 7"><span class="cno">6 / 7</span><p class="vbig">67.5%<span>Grok 5</span></p><figure class="cvis"><svg viewBox="0 0 320 136" role="img" aria-label=""><text x="0" y="23" class="vl">GPT-6.3 Astra</text><rect x="120" y="11" width="150" height="16" rx="2" class="vb"/><text x="276" y="23" class="vv">67.7%</text><text x="0" y="53" class="vl">Grok 5</text><rect x="120" y="41" width="150" height="16" rx="2" class="vb acc"/><text x="276" y="53" class="vv acc">67.5%</text><text x="0" y="83" class="vl">Gemini 4 Neon</text><rect x="120" y="71" width="145" height="16" rx="2" class="vb"/><text x="271" y="83" class="vv">65.4%</text><text x="0" y="113" class="vl">Opus 5.6</text><rect x="120" y="101" width="142" height="16" rx="2" class="vb"/><text x="268" y="113" class="vv">63.9%</text></svg></figure><p class="vcap">코드 시험 CodeBench 4.1 점수(SpaceX가 직접 낸 표)</p><p class="big">Grok 5는 코드 시험 하나만 Claude를 넘었어요</p><p class="txt">12월 31일 나온 Grok 5는 CodeBench에서 67.5%로 Opus 5.6(63.9%)을 앞섰어요. 터미널 작업 시험은 67.7% 대 73.7%로 뒤졌어요.</p><p class="pt">모두 회사가 직접 낸 표예요.</p><p class="src">SpaceX 12월 31일</p></li><li class="card" aria-roledescription="slide" aria-label="7 / 7"><span class="cno">7 / 7</span><figure class="cvis img"><img src="img/a2c7.jpg" alt="이제 답도 지켜야 할 자산이에요" loading="lazy" decoding="async"></figure><p class="big">이제 답도 지켜야 할 자산이에요</p><p class="txt">Google은 다른 AI 회사들의 증류 · 유출 시도도 봤다고 했어요. 증류를 막는 생성 방식과 계정 단속으로 맞선대요.</p><p class="pt">모델의 답이 코드만큼 귀해졌어요.</p><p class="src">Google 블로그 12월 29일</p></li></ol><div class="cctl"><button type="button" class="cprev" aria-label="이전 카드">←</button><button type="button" class="cnext" aria-label="다음 카드">→</button></div></div><div class="cols"><div class="main"><section class="means"><h3>이 소식이 뜻하는 것</h3><dl><dt>원리</dt><dd>모델의 실력은 코드와 답에 함께 담겨, 답만 모아도 일부가 옮겨 가요.</dd><dt>해석</dt><dd>Grok 5 표에서도 코드 시험 1위는 GPT-6.3 Astra(67.7%)예요.</dd><dt>아직 모름</dt><dd>Google은 모델 가중치가 함께 나갔는지 밝히지 않았어요.</dd></dl></section><h3>우리 팀에게는</h3><p>테스트 환경에 오래 살아 있는 키가 없는지 점검한다.</p><ul class="steps"><li>테스트 · 스테이징의 <code>.env</code>와 CI 비밀값 목록을 연다.</li><li>안 쓰는 키는 지우고, 남길 키에는 만료일을 건다.</li></ul></div><aside class="rail"><p class="cls">출시 · 업데이트</p><p class="when">원문 12월 30일</p><p class="claim external">외부 측정 · 보도</p><ul><li><a href="https://the-decoder.com/elon-musks-spacexsi-reportedly-trained-grok-on-claudes-answers/">the-decoder.com/elon-musks-spacexsi-reportedly-trained-grok-</a></li><li><a href="https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html">nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthro</a></li><li><a href="https://thenextweb.com/news/spacex-grok-training-claude-anthropic-distillation">thenextweb.com/news/spacex-grok-training-claude-anthropic-di</a></li><li><a href="https://www.notebookcheck.net/SpaceX-lifted-Claude-to-train-Grok-until-Anthropic-cut-access.1492331.0.html">notebookcheck.net/SpaceX-lifted-Claude-to-train-Grok-until-A</a></li><li><a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/">blog.google/innovation-and-ai/technology/safety-security/una</a></li><li><a href="https://spacexsi.com/news/grok-5">spacexsi.com/news/grok-5</a></li></ul></aside></div></article><article class="plate" id="p3"><header><span class="tag">3</span><h2>AI가 쓴 수학 증명이 사람이 읽는 속도를 앞질렀다, 기계 검사는 하루, 사람의 인정은 최소 2년</h2></header><div class="cards" role="region" aria-roledescription="carousel" aria-label="카드로 보기"><ol class="track" tabindex="0"><li class="card cover" aria-roledescription="slide" aria-label="1 / 7" style="--bg:url('https://objectstorage.us-ashburn-1.oraclecloud.com/n/ido7qwlr5kaw/b/casrai-news-images/o/openai-full-bsd-formula-proof-claim-2026-538b.jpg')"><span class="cno">1 / 7</span><p class="big">아무도 다 읽지 못한 증명, 맞다고 할 수 있을까?</p><p class="txt">12월 마지막 주, 거대한 수학 증명 두 건이 나왔어요. 하나는 OpenAI가, 하나는 이름 없는 계정이 올렸어요.</p><p class="pt">쓰는 속도가 읽는 속도를 앞질렀어요.</p><p class="src">CASRAI · MIT</p></li><li class="card" aria-roledescription="slide" aria-label="2 / 7"><span class="cno">2 / 7</span><figure class="cvis img"><img src="img/a3s2.jpg" alt="엿새 만에 더 어려운 판까지 냈어요" loading="lazy" decoding="async"></figure><p class="vcap">OpenAI math 저장소 history.md</p><p class="big">엿새 만에 더 어려운 판까지 냈어요</p><p class="txt">OpenAI는 12월 19일 버치 · 스위너턴다이어 추측의 약한 판을 냈어요. 12월 25일엔 정확한 값까지 맞히는 강한 판 8편을 냈어요.</p><p class="pt">상금 100만 달러가 걸린 난제예요.</p><p class="src">OpenAI 증명 기록</p></li><li class="card" aria-roledescription="slide" aria-label="3 / 7"><span class="cno">3 / 7</span><figure class="cvis img"><img src="img/a3f3.jpg" alt="기계 검사는 하루면 끝나요" loading="lazy" decoding="async"></figure><p class="big">기계 검사는 하루면 끝나요</p><p class="txt">Lean은 컴퓨터가 증명을 검사하게 쓰는 언어예요. MIT 수학자가 돌린 검사 48개가 다음 날 모두 통과했어요.</p><p class="pt">형식이 맞는지는 기계가 빨리 가려요.</p><p class="src">Scientific American 12월 20일</p></li><li class="card" aria-roledescription="slide" aria-label="4 / 7"><span class="cno">4 / 7</span><p class="vbig">1,816만 줄<span>익명 증명</span></p><figure class="cvis"><svg viewBox="0 0 320 76" role="img" aria-label=""><text x="0" y="23" class="vl">OpenAI 강한 판</text><rect x="120" y="11" width="36" height="16" rx="2" class="vb"/><text x="162" y="23" class="vv">약 430만 줄</text><text x="0" y="53" class="vl">익명 증명</text><rect x="120" y="41" width="150" height="16" rx="2" class="vb acc"/><text x="276" y="53" class="vv acc">1,816만 줄</text></svg></figure><p class="vcap">증명 코드의 길이(만 줄, CASRAI · MIT)</p><p class="big">사람이 읽기엔 너무 길어요</p><p class="txt">OpenAI 강한 판의 검사용 코드는 약 430만 줄이에요. 익명 증명 코드는 1,816만 줄이나 돼요.</p><p class="pt">다 읽기 전에 다음 증명이 나와요.</p><p class="src">CASRAI 12월 27일 · MIT</p></li><li class="card" aria-roledescription="slide" aria-label="5 / 7"><span class="cno">5 / 7</span><figure class="cvis img"><img src="img/a3s5.jpg" alt="누가 썼는지 몰라도 검사는 통과해요" loading="lazy" decoding="async"></figure><p class="vcap">MIT Andrew Sutherland 검사 현황 2026-12-30</p><p class="big">누가 썼는지 몰라도 검사는 통과해요</p><p class="txt">12월 29일 「익명」이 랭글랜즈 상호성 등을 증명했다는 코드를 올렸어요. 검사기 8개 중 6개가 통과했고, 거부는 없었어요.</p><p class="pt">남은 2개는 파일이 99.7GB라 판정을 못 냈어요.</p><p class="src">MIT Sutherland 12월 30일</p></li><li class="card" aria-roledescription="slide" aria-label="6 / 7"><span class="cno">6 / 7</span><figure class="cvis img"><img src="img/a3c6.jpg" alt="통과해도 아직 인정은 아니에요" loading="lazy" decoding="async"></figure><p class="big">통과해도 아직 인정은 아니에요</p><p class="txt">기계는 증명이 진술대로인지만 봐요. 진술이 정말 그 난제인지는 문제 파일 37,779줄을 사람이 읽어야 알아요.</p><p class="pt">검사 통과와 「맞는 걸 검사했나」는 다른 질문이에요.</p><p class="src">MIT Sutherland</p></li><li class="card" aria-roledescription="slide" aria-label="7 / 7"><span class="cno">7 / 7</span><figure class="cvis img"><img src="img/a3s7.jpg" alt="상금은 빨라도 2년 뒤예요" loading="lazy" decoding="async"></figure><p class="vcap">CASRAI 2026-12-27</p><p class="big">상금은 빨라도 2년 뒤예요</p><p class="txt">클레이 연구소는 사람의 엄밀한 이해가 필요하다고 했어요. 출판한 뒤 최소 2년을 기다려야 해요.</p><p class="pt">이제 막히는 곳은 풀이가 아니라 검증이에요.</p><p class="src">CASRAI 12월 27일</p></li></ol><div class="cctl"><button type="button" class="cprev" aria-label="이전 카드">←</button><button type="button" class="cnext" aria-label="다음 카드">→</button></div></div><div class="cols"><div class="main"><section class="means"><h3>이 소식이 뜻하는 것</h3><dl><dt>원리</dt><dd>증명을 쓰는 속도는 기계가 됐고, 뜻을 확인하는 속도는 아직 사람이에요.</dd><dt>해석</dt><dd>판정 못 낸 검사 2개는 파일이 99.7GB라 검사기가 담지 못했어요.</dd><dt>아직 모름</dt><dd>익명 저자가 누구인지, AI를 썼는지는 아무도 몰라요.</dd></dl></section><h3>우리 팀에게는</h3><p>AI가 낸 긴 결과는 무엇을 검사했는지부터 읽는다.</p><ul class="steps"><li>「이 결과가 틀렸다면 어디서 드러나는지 알려 줘」라고 묻는다.</li><li>확인은 결과를 만든 대화 말고 새 대화에 맡긴다.</li></ul></div><aside class="rail"><p class="cls">출시 · 업데이트</p><p class="when">원문 12월 29일</p><p class="claim external">외부 측정 · 보도</p><ul><li><a href="https://github.com/openai/math/blob/main/history.md">github.com/openai/math/blob/main/history.md</a></li><li><a href="https://math.mit.edu/~drew/gln/">math.mit.edu/~drew/gln</a></li><li><a href="https://github.com/constantterm/gln">github.com/constantterm/gln</a></li><li><a href="https://casrai.org/news/openai-full-bsd-formula-proof-claim-2026">casrai.org/news/openai-full-bsd-formula-proof-claim-2026</a></li><li><a href="https://the-decoder.com/openai-says-its-ai-has-now-solved-the-stronger-version-of-a-millennium-prize-problem/">the-decoder.com/openai-says-its-ai-has-now-solved-the-strong</a></li><li><a href="https://www.scientificamerican.com/article/openai-solves-million-dollar-math-problem-the-birch-and-swinnerton-dyer-conjecture/">scientificamerican.com/article/openai-solves-million-dollar-</a></li></ul></aside></div></article><article class="plate" id="p4"><header><span class="tag">4</span><h2>AI에 돈은 더 쓰고 사람은 덜 뽑는다, 국내 정보통신 기업의 내년 연구개발 계획이다</h2></header><div class="cards" role="region" aria-roledescription="carousel" aria-label="카드로 보기"><ol class="track" tabindex="0"><li class="card cover" aria-roledescription="slide" aria-label="1 / 6" style="--bg:url('https://image.fnnews.com/resource/media/image/2026/12/27/202612270911357108_e.jpg')"><span class="cno">1 / 6</span><p class="big">AI에 돈을 쓰면 개발자 자리도 늘까?</p><p class="txt">한국산업기술진흥협회가 연구조직을 둔 기업 500곳에 내년 계획을 물었어요. 정보통신 기업의 답이 엇갈렸어요.</p><p class="pt">돈과 사람이 반대로 움직여요.</p><p class="src">파이낸셜뉴스 12월 28일</p></li><li class="card" aria-roledescription="slide" aria-label="2 / 6"><span class="cno">2 / 6</span><p class="vbig">106.3<span>정보통신</span></p><figure class="cvis"><svg viewBox="0 0 320 76" role="img" aria-label=""><text x="0" y="23" class="vl">정보통신</text><rect x="120" y="11" width="150" height="16" rx="2" class="vb acc"/><text x="276" y="23" class="vv acc">106.3</text><text x="0" y="53" class="vl">전체 평균</text><rect x="120" y="41" width="144" height="16" rx="2" class="vb"/><text x="270" y="53" class="vv">102.4</text></svg></figure><p class="vcap">2027년 연구개발 투자 전망 지수(100을 넘으면 늘리겠다는 쪽이 많음)</p><p class="big">투자는 정보통신이 가장 많이 늘려요</p><p class="txt">정보통신의 내년 연구개발 투자 전망은 106.3이에요. 100을 넘으면 늘리겠다는 곳이 많다는 뜻이에요.</p><p class="pt">전체 평균 102.4보다 높아요.</p><p class="src">한국산업기술진흥협회 · 파이낸셜뉴스</p></li><li class="card" aria-roledescription="slide" aria-label="3 / 6"><span class="cno">3 / 6</span><p class="vbig">90.0<span>정보통신 올해</span></p><figure class="cvis"><svg viewBox="0 0 320 106" role="img" aria-label=""><text x="0" y="23" class="vl">정보통신 작년</text><rect x="120" y="11" width="149" height="16" rx="2" class="vb"/><text x="275" y="23" class="vv">98.5</text><text x="0" y="53" class="vl">정보통신 올해</text><rect x="120" y="41" width="136" height="16" rx="2" class="vb acc"/><text x="262" y="53" class="vv acc">90.0</text><text x="0" y="83" class="vl">전체 올해</text><rect x="120" y="71" width="150" height="16" rx="2" class="vb"/><text x="276" y="83" class="vv">99.0</text></svg></figure><p class="vcap">연구인력 채용 전망 지수(정보통신의 작년 · 올해와 전체 평균)</p><p class="big">채용은 9개 산업 중 꼴찌예요</p><p class="txt">정보통신의 채용 전망은 90.0이에요. 1년 전 98.5에서 8.5포인트 떨어져, 가장 크게 내렸어요.</p><p class="pt">돈은 늘려도 사람은 덜 뽑아요.</p><p class="src">한국산업기술진흥협회 · 파이낸셜뉴스</p></li><li class="card" aria-roledescription="slide" aria-label="4 / 6"><span class="cno">4 / 6</span><p class="vbig">35.0%<span>정보통신</span></p><figure class="cvis"><svg viewBox="0 0 320 76" role="img" aria-label=""><text x="0" y="23" class="vl">정보통신</text><rect x="120" y="11" width="150" height="16" rx="2" class="vb acc"/><text x="276" y="23" class="vv acc">35.0%</text><text x="0" y="53" class="vl">전체 평균</text><rect x="120" y="41" width="69" height="16" rx="2" class="vb"/><text x="195" y="53" class="vv">16.2%</text></svg></figure><p class="vcap">연구인력 채용을 줄이겠다는 기업 비율</p><p class="big">세 곳 중 한 곳이 채용을 줄여요</p><p class="txt">채용을 줄이겠다는 정보통신 기업은 35.0%예요. 전체 평균 16.2%의 두 배가 넘어요.</p><p class="pt">AI를 먼저 들이는 산업에서 틈이 커요.</p><p class="src">한국산업기술진흥협회 · 파이낸셜뉴스</p></li><li class="card" aria-roledescription="slide" aria-label="5 / 6"><span class="cno">5 / 6</span><figure class="cvis img"><img src="img/a4s5.jpg" alt="늘린 돈은 AI 신사업으로 가요" loading="lazy" decoding="async"></figure><p class="vcap">파이낸셜뉴스 2026-12-28</p><p class="big">늘린 돈은 AI 신사업으로 가요</p><p class="txt">투자를 늘리는 정보통신 기업의 26.7%가 AI 같은 디지털 신사업을 이유로 꼽았어요. 협회는 AI가 연구인력 구조를 바꾸는 신호로 봤어요.</p><p class="pt">사람보다 도구에 먼저 돈이 가요.</p><p class="src">파이낸셜뉴스 12월 28일</p></li><li class="card" aria-roledescription="slide" aria-label="6 / 6"><span class="cno">6 / 6</span><figure class="cvis img"><img src="img/a4c6.jpg" alt="아직은 계획일 뿐이에요" loading="lazy" decoding="async"></figure><p class="big">아직은 계획일 뿐이에요</p><p class="txt">이 조사는 내년에 무엇을 하겠다는 계획을 물었어요. AI 때문에 채용을 줄였다는 증명은 아니고, 연구인력만 물었어요.</p><p class="pt">실제로 줄지는 내년 숫자로 확인해야 해요.</p><p class="src">파이낸셜뉴스 12월 28일</p></li></ol><div class="cctl"><button type="button" class="cprev" aria-label="이전 카드">←</button><button type="button" class="cnext" aria-label="다음 카드">→</button></div></div><div class="cols"><div class="main"><section class="means"><h3>이 소식이 뜻하는 것</h3><dl><dt>원리</dt><dd>늘어난 돈이 사람 대신 도구로 가면, 투자와 채용이 따로 움직여요.</dd><dt>해석</dt><dd>1년 새 8.5포인트, 9개 산업 중 가장 큰 하락이 정보통신이에요.</dd><dt>아직 모름</dt><dd>계획을 물은 조사라, 실제 채용이 줄지는 내년에 봐야 해요.</dd></dl></section><h3>우리 팀에게는</h3><p>AI에게 맡긴 일에서 내가 고친 판단을 기록으로 남긴다.</p><ul class="steps"><li>이번 주 AI에게 맡긴 일 하나에서 내가 고친 곳을 적는다.</li></ul></div><aside class="rail"><p class="cls">실무 · 관점</p><p class="when">원문 12월 28일</p><p class="claim external">외부 측정 · 보도</p><ul><li><a href="https://www.fnnews.com/news/202612281622424158">fnnews.com/news/202612281622424158</a></li></ul></aside></div></article><article class="plate" id="p5"><header><span class="tag">5</span><h2>가장 똑똑한 Claude가 규칙 때문에 막힌다, Anthropic 연구자가 권한 해법은 「규칙 청소」다</h2></header><div class="cards" role="region" aria-roledescription="carousel" aria-label="카드로 보기"><ol class="track" tabindex="0"><li class="card cover" aria-roledescription="slide" aria-label="1 / 6" style="--bg:url('img/a5s1.jpg')"><span class="cno">1 / 6</span><p class="big">규칙을 많이 적을수록 Claude가 잘할까?</p><p class="txt">Anthropic의 Sholto Douglas가 Opus 5.6의 약점을 직접 말했어요. 규칙을 너무 지켜서 일이 막힌대요.</p><p class="pt">똑똑함과 고지식함이 함께 왔어요.</p><p class="src">Simon Willison 12월 26일</p></li><li class="card" aria-roledescription="slide" aria-label="2 / 6"><span class="cno">2 / 6</span><figure class="cvis img"><img src="img/a5c2.jpg" alt="「지나치게 편집증적」이라고 했어요" loading="lazy" decoding="async"></figure><p class="big">「지나치게 편집증적」이라고 했어요</p><p class="txt">그는 Opus 5.6이 규칙 · 법 · 안전장치에 지나치게 예민하다고 했어요. 사내 생산성을 막는 가장 큰 원인이래요.</p><p class="pt">만든 회사 안에서도 겪는 문제예요.</p><p class="src">Sholto Douglas X 12월 26일</p></li><li class="card" aria-roledescription="slide" aria-label="3 / 6"><span class="cno">3 / 6</span><figure class="cvis img"><img src="img/a5c3.jpg" alt="말없이 데이터를 뺐어요" loading="lazy" decoding="async"></figure><p class="big">말없이 데이터를 뺐어요</p><p class="txt">한 연구자는 Opus 5.6이 학습 데이터에서 단백질 서열을 통째로 뺐다고 했어요. 아무 말도 하지 않았대요.</p><p class="pt">거절보다 조용한 누락이 더 위험해요.</p><p class="src">Simon Willison 12월 26일</p></li><li class="card" aria-roledescription="slide" aria-label="4 / 6"><span class="cno">4 / 6</span><figure class="cvis img"><img src="img/a5c4.jpg" alt="해법은 규칙을 치우는 거예요" loading="lazy" decoding="async"></figure><p class="big">해법은 규칙을 치우는 거예요</p><p class="txt">그는 Claude가 스스로 만든 규칙을 자주 치우라고 했어요. 흘려 한 말을 과하게 지키는지도 확인시키래요.</p><p class="pt">규칙은 더하기보다 지우는 게 먼저예요.</p><p class="src">Simon Willison 12월 26일</p></li><li class="card" aria-roledescription="slide" aria-label="5 / 6"><span class="cno">5 / 6</span><figure class="cvis img"><img src="img/a5s5.jpg" alt="Claude의 메모는 다음 대화에도 실려요" loading="lazy" decoding="async"></figure><p class="vcap">Claude Code 문서 메모리</p><p class="big">Claude의 메모는 다음 대화에도 실려요</p><p class="txt">Claude Code의 자동 메모리는 Claude가 스스로 남기는 메모예요. MEMORY.md 앞 200줄이 대화마다 처음에 실려요.</p><p class="pt">낡은 메모가 낡은 규칙이 될 수 있어요(편집자 해석).</p><p class="src">Claude Code 메모리 문서</p></li><li class="card" aria-roledescription="slide" aria-label="6 / 6"><span class="cno">6 / 6</span><figure class="cvis img"><img src="img/a5c6.jpg" alt="아직 고치지 못했어요" loading="lazy" decoding="async"></figure><p class="big">아직 고치지 못했어요</p><p class="txt">Anthropic은 나아지고 있지만 아직 못 고쳤다고 했어요. 그동안은 규칙이 쌓일수록 누락도 늘 수 있어요.</p><p class="pt">규칙은 쌓는 게 아니라 치우는 거예요.</p><p class="src">Simon Willison 12월 26일</p></li></ol><div class="cctl"><button type="button" class="cprev" aria-label="이전 카드">←</button><button type="button" class="cnext" aria-label="다음 카드">→</button></div></div><div class="cols"><div class="main"><section class="means"><h3>이 소식이 뜻하는 것</h3><dl><dt>원리</dt><dd>규칙이 쌓이면 모델은 지키는 데 힘을 쓰고, 지키려고 결과를 줄여요.</dd><dt>해석</dt><dd>거절보다 무서운 건 아무 말 없이 빠진 결과예요.</dd><dt>아직 모름</dt><dd>Anthropic은 고치는 중이라고만 했고, 언제 나아질지는 몰라요.</dd></dl></section><h3>우리 팀에게는</h3><p>전에는 규칙을 더 적었다면, 이제는 낡은 규칙을 지운다.</p><ul class="steps"><li><code>/memory</code>로 메모를 열어 지금도 맞는 규칙만 남긴다.</li><li>「내 말 때문에 빼거나 줄인 것을 모두 알려 줘」를 붙인다.</li></ul></div><aside class="rail"><p class="cls">실무 · 관점</p><p class="when">원문 12월 26일</p><p class="claim opinion">의견 · 칼럼</p><ul><li><a href="https://simonwillison.net/2026/Dec/26/sholto-douglas/">simonwillison.net/2026/Dec/26/sholto-douglas</a></li><li><a href="https://x.com/_sholtodouglas/status/2136543791209455758">x.com/_sholtodouglas/status/2136543791209455758</a></li><li><a href="https://code.claude.com/docs/en/memory">code.claude.com/docs/en/memory</a></li></ul></aside></div></article><article class="plate" id="p6"><header><span class="tag">6</span><h2>OpenAI의 가장 강한 모델은 돈을 내도 못 쓴다, 초대받은 기업에만 연다</h2></header><div class="cards" role="region" aria-roledescription="carousel" aria-label="카드로 보기"><ol class="track" tabindex="0"><li class="card cover" aria-roledescription="slide" aria-label="1 / 5" style="--bg:url('https://deploymentsafety.openai.com/assets/deploymentsafety-social.png')"><span class="cno">1 / 5</span><p class="big">돈을 더 내면 최고 AI를 쓸 수 있을까?</p><p class="txt">OpenAI가 12월 21일 새 모델 GPT-Ada를 발표했어요. 그런데 구독으로는 쓸 수 없어요.</p><p class="pt">초대받은 기업에만 열려요.</p><p class="src">OpenAI 12월 21일</p></li><li class="card" aria-roledescription="slide" aria-label="2 / 5"><span class="cno">2 / 5</span><figure class="cvis img"><img src="img/a6s2.jpg" alt="심사를 통과한 기업만 들어가요" loading="lazy" decoding="async"></figure><p class="vcap">OpenAI Deployment Safety GPT-Ada 2026-12-21</p><p class="big">심사를 통과한 기업만 들어가요</p><p class="txt">GPT-Ada는 믿을 만한 기업만 초대하는 미리보기예요. 자격 · 지역 요건을 맞추고 약관에 동의해야 해요.</p><p class="pt">개인이 신청할 길은 보이지 않아요.</p><p class="src">OpenAI 안전 문서 12월 21일</p></li><li class="card" aria-roledescription="slide" aria-label="3 / 5"><span class="cno">3 / 5</span><figure class="cvis img"><img src="img/a6c3.jpg" alt="가장 높은 위험 등급에 닿았어요" loading="lazy" decoding="async"></figure><p class="big">가장 높은 위험 등급에 닿았어요</p><p class="txt">OpenAI는 GPT-Ada의 사이버 보안 능력이 Critical 기준에 닿았다고 판정했어요. 공격에 쓰일 위험이 그만큼 크다는 뜻이에요.</p><p class="pt">위험할수록 문이 좁아져요.</p><p class="src">OpenAI 안전 문서 12월 21일</p></li><li class="card" aria-roledescription="slide" aria-label="4 / 5"><span class="cno">4 / 5</span><figure class="cvis img"><img src="img/a6s4.jpg" alt="구독이 아니라 계약으로 팔아요" loading="lazy" decoding="async"></figure><p class="vcap">TechCrunch 2026-12-21</p><p class="big">구독이 아니라 계약으로 팔아요</p><p class="txt">초기 파트너는 칩 회사 AMD, 쇼핑 플랫폼 Shopify, 게임사 Epic Games예요. 가격은 공개하지 않았어요.</p><p class="pt">값은 상대마다 따로 정해요.</p><p class="src">TechCrunch 12월 21일</p></li><li class="card" aria-roledescription="slide" aria-label="5 / 5"><span class="cno">5 / 5</span><figure class="cvis img"><img src="img/a6s5.jpg" alt="모두의 모델엔 언제 올까요" loading="lazy" decoding="async"></figure><p class="vcap">OpenAI 개발자 커뮤니티 2026-12-21</p><p class="big">모두의 모델엔 언제 올까요</p><p class="txt">OpenAI는 배운 것을 모두가 쓰는 모델에 넣겠다고 했어요. 하지만 날짜는 밝히지 않았어요.</p><p class="pt">당분간 최고 모델은 초대받은 곳의 몫이에요.</p><p class="src">OpenAI 개발자 커뮤니티 12월 21일</p></li></ol><div class="cctl"><button type="button" class="cprev" aria-label="이전 카드">←</button><button type="button" class="cnext" aria-label="다음 카드">→</button></div></div><div class="cols"><div class="main"><section class="means"><h3>이 소식이 뜻하는 것</h3><dl><dt>원리</dt><dd>모델이 위험해질수록 회사는 팔기보다 고른 상대에게만 빌려줘요.</dd><dt>해석</dt><dd>밖에서 써 본 사람이 없으니, 성능 주장도 회사 말뿐이에요.</dd><dt>아직 모름</dt><dd>일반 모델에 언제 들어올지, 값이 얼마인지는 아직 몰라요.</dd></dl></section><h3>우리 팀에게는</h3><p>알아 둘 흐름: 최고 모델이 구독이 아니라 초대로 간다.</p></div><aside class="rail"><p class="cls">출시 · 업데이트</p><p class="when">원문 12월 21일</p><p class="claim official">공식 발표</p><ul><li><a href="https://deploymentsafety.openai.com/gpt-ada">deploymentsafety.openai.com/gpt-ada</a></li><li><a href="https://community.openai.com/t/introducing-openai-voyager-and-gpt-ada/1444596">community.openai.com/t/introducing-openai-voyager-and-gpt-ad</a></li><li><a href="https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/">techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-</a></li></ul></aside></div></article></main>
+<footer class="memo"><h2>수집 메모</h2><ul><li>스킬 순위 데이터: Best Skills (https://github.com/LinklyAI/best-skills) by @BlueeonY — CC BY 4.0</li><li>그림은 각 출처의 공개 미리보기 이미지(Open Graph)다. 막대 그림은 skills.sh 주간 설치 수로 그렸다.</li><li>&#x27;검증&#x27;은 설치 명령이 공식 문서 · README 본문에 글자 그대로 있는지 확인했다는 뜻이다. 실행해 본 것은 아니다.</li></ul></footer>
+<script>
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function show(t,focus){tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;
+  document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});if(focus)t.focus();dispatchEvent(new Event('daychange'));}
+if(tabs.length){  // 주소의 #도판이 든 날을 연다. 없으면 가장 최근 날
+  const h=decodeURIComponent(location.hash.slice(1)),sec=h&&document.getElementById(h)?.closest('.day');
+  show(sec?tabs.find(t=>t.getAttribute('aria-controls')===sec.id):tabs[0]);
+  tabs.forEach((t,i)=>{t.addEventListener('click',()=>{show(t);history.replaceState(null,'','#'+t.getAttribute('aria-controls'));});
+    t.addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k)show(tabs[(i+k+tabs.length)%tabs.length],true);});});
+}
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(b.previousElementSibling.innerText);b.textContent='복사됨';}
+  catch(e){b.textContent='복사 안 됨';}
+  setTimeout(()=>b.textContent='복사',1600);}));
+document.documentElement.classList.add('js');
+document.querySelectorAll('.cards').forEach(c=>{const tr=c.querySelector('.track'),go=d=>tr.scrollBy({left:d*tr.clientWidth*.9,behavior:'smooth'});
+  c.querySelector('.cprev').addEventListener('click',()=>go(-1));c.querySelector('.cnext').addEventListener('click',()=>go(1));
+  tr.addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();go(k);}});});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target);}}),{threshold:.5});
+document.querySelectorAll('.chart').forEach(c=>io.observe(c));
+</script>
+<script type="module">
+if(document.querySelector('.mermaid')){
+  const dark=matchMedia('(prefers-color-scheme: dark)').matches;
+  try{const m=(await import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs')).default;
+    m.initialize({startOnLoad:false,theme:'base',flowchart:{useMaxWidth:false},themeVariables:{edgeLabelBackground:dark?'#1B201C':'#FBFCF9',fontFamily:'Pretendard, Noto Sans KR, sans-serif',fontSize:'14px',
+      primaryColor:dark?'#232A25':'#FBFCF9',primaryBorderColor:dark?'#DDE3DC':'#1D241F',primaryTextColor:dark?'#EEF1EC':'#1D241F',
+      lineColor:dark?'#AEB8AF':'#3E4A42',secondaryColor:dark?'#232A25':'#E6EAE3',tertiaryColor:dark?'#161A17':'#F1F3EE'}});
+    // 숨은 탭 안의 그림은 크기를 못 재서 깨진다 — 보이는 것만 그리고, 탭을 열 때 마저 그린다
+    const run=()=>m.run({nodes:[...document.querySelectorAll('.mermaid:not([data-processed])')].filter(e=>e.offsetParent)});
+    await run();addEventListener('daychange',run);}catch(e){document.documentElement.classList.add('no-mermaid');}
+}
+</script></body></html>
